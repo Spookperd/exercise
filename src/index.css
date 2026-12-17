@@ -300,8 +300,8 @@ body {
 }
 
 .btn-icon {
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   padding: 0;
   border-radius: 50%;
   background-color: var(--surface2);
@@ -1045,8 +1045,8 @@ body {
 }
 
 .week-btn {
-  width: 36px;
-  height: 36px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   background-color: var(--surface2);
   color: var(--text);
