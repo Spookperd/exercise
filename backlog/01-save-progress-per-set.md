@@ -1,6 +1,6 @@
 # 01 — Save progress per set, not on finish (critical)
 
-**Status:** todo
+**Status:** done (store + Code.gs; sync indicator UI pending)
 
 ## Problem
 Data only reaches the Google Sheet when **Finish & Save** is tapped. If the app is reset, the PWA cache is evicted (iOS does this), the phone dies, or **Finish & Save** is never tapped, the session never leaves the phone. The request is fire-and-forget, so if the gym has no signal at the moment of finishing, the workout never reaches the sheet and nothing retries.
@@ -21,3 +21,8 @@ Data only reaches the Google Sheet when **Finish & Save** is tapped. If the app 
 - Log 2 sets, kill the app: the sheet already shows the session with 2 sets and status `in_progress`.
 - Airplane mode, log sets, reconnect: the sheet catches up with no duplicate rows.
 - Finishing flips status to `complete` and doesn't add a second row.
+
+## Store API (agent A)
+- Every `logSet`/skip/undo/edit/finishEarly/finish enqueues a sync; `Code.gs` upserts by id (tabs `Sheet1` + `Sets`, columns incl. `status`, `updatedAt`, `meta`). Redeploy the Apps Script.
+- State: `pendingSync: id[]`, `syncState: {[sessionId]: 'synced'|'pending'|'offline'}`, `abandonedPending`. Action `flushSync()`. Retries on `online`, foreground and app open.
+- UI: read `syncState[session.id]` for the indicator.
