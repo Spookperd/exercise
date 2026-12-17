@@ -45,7 +45,7 @@ export default function Settings() {
       for (const [exId, sets] of Object.entries(s.logs || {})) {
         const ex = EXERCISES[exId]
         const sub = s.substitutions?.[exId]
-        const nm = sub !== undefined && ex?.subs?.[sub] ? ex.subs[sub] : ex?.name || exId
+        const nm = sub !== undefined && ex?.subs?.[sub] ? ex.subs[sub] : ex ? `${ex.name}${ex.variant ? ` (${ex.variant})` : ''}` : exId
         sets.forEach((st, i) => rows.push([date, s.workoutId, nm, st.setNumber ?? i + 1, st.weight, st.reps, st.rpe, st.isDropset ? 'yes' : '']))
       }
     }
