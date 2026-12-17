@@ -1,6 +1,6 @@
 # 07 — Smarter steppers and set inputs
 
-**Status:** todo
+**Status:** store done (UI pending)
 
 ## Stefan's feedback
 > Reps: if you click plus, it should go straight to the minimum of the rep range.
@@ -27,3 +27,6 @@
 - Typical set: arrive, (values already filled in), tap Log Set. One tap.
 - Changing reps from the target takes at most 1–2 taps.
 - A mistyped set can be fixed without leaving the workout.
+
+## Store API (agent A)
+- `undoLastSet()` returns the removed entry (or null) and steps queue/drop-set state back. `editSet(exerciseId, index, patch)` patches weight/reps/rpe.

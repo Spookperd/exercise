@@ -1,6 +1,6 @@
 # 03 — Prefill last week's weight and reps
 
-**Status:** part 1 done
+**Status:** store done (UI pending)
 
 ## Stefan's feedback
 > When I'm in an exercise, I don't think the data from previous workouts is showing. Ideally I want last week's sets and weight there as the default. Some may have it shown.
@@ -28,3 +28,6 @@
 - Week 5 (block 2) still shows block-1 numbers for the same movement.
 - Subbing to Leg Press shows Leg Press history, not Hack Squat's.
 - Dropset exercises keep their top-set weight as the default.
+
+## Store API (agent A)
+- `logSet` no longer writes drop-set weights into `exerciseDefaults`.

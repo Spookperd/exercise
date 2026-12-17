@@ -1,6 +1,6 @@
 # 10 — Rotation and week progression
 
-**Status:** todo
+**Status:** done (store; Home/WorkoutComplete UI pending)
 
 ## Problems
 1. **The rotation ignores what you actually did.** `finishWorkout` always does `workoutRotation + 1`. If the suggestion is Full Body but you pick Lower on the overview page, the next suggestion is Upper, and you end up doing Lower twice.
@@ -17,3 +17,9 @@
 ## Done when
 - Picking a non-suggested workout moves the rotation forward correctly.
 - Finishing the week's third workout offers to move to the next week.
+
+## Store API (agent A)
+- `finishWorkout()` sets rotation to the index after `session.workoutId`'s type.
+- New state: `weekDone` (true when all 3 types done this week), `weekStartedAt`. Sessions now carry `week`.
+- `advanceWeek()`: week+1 (max 12), rotation 0, resets `weekDone`. `setCurrentWeek()` also resets them.
+- Not done (other files): resume banner name and Home card text.

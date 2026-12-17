@@ -1,6 +1,6 @@
 # 11 — History: progress per exercise, restore from sheet
 
-**Status:** todo
+**Status:** store done (UI pending)
 
 ## Problems
 1. History is a flat list of sessions. There's no way to answer "how has my incline press moved over 6 weeks?"
@@ -18,3 +18,6 @@
 ## Done when
 - Clearing site data and tapping Restore brings back full history, and prefill works again.
 - Any exercise's progress over time is visible in two taps.
+
+## Store API (agent A)
+- `restoreFromSheet()` -> Promise<{added}>; merges doGet sessions by id, keeps newer, skips `abandoned`/`in_progress` rows. Throws if offline/unconfigured.

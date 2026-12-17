@@ -1,6 +1,6 @@
 # 08 — Rest timer fixes
 
-**Status:** todo
+**Status:** store done (UI pending)
 
 ## Problems
 0. **The rest timer is hidden behind the warm-up screen (bug, found in the UX review).** `<RestTimer>` is only rendered in the set-logging branch of `ActiveWorkout.jsx` (~line 456), not in the warm-up branch (~198–246). Finishing the last set of one exercise jumps straight to the next exercise's warm-up screen with no timer, and tapping "Done Warming Up" then shows a ~3-minute rest. Fix: render the rest overlay above *every* branch, so rest happens first and the warm-up screen (ticket 15) comes after. The rest overlay's "Up next" card can preview the warm-up ramp.
@@ -17,3 +17,7 @@
 ## Done when
 - The ring drains smoothly from full to empty.
 - The phone vibrates or beeps at 0. The time can be adjusted. The next set's details show while resting.
+
+## Store API (agent A)
+- Session fields `restStartedAt`, `restDuration` (set by `logSet`). `adjustRest(deltaSeconds)` updates `restingUntil` and `restDuration`; clears the rest if it drops to 0.
+- Settings: `restSound` (default true), `setRestSound(bool)`.

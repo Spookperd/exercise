@@ -1,6 +1,6 @@
 # 04 — Rework skipping exercises
 
-**Status:** todo
+**Status:** store done (UI pending)
 
 ## Stefan's feedback
 > Sometimes you skip it (not doing that today), and sometimes you're deferring it because the machine is full, or you have cramps or pain, so you want to skip it fully. The skip mechanism is weird: I had to skip twice.
@@ -31,3 +31,7 @@ One tap on **Skip** opens a small bottom sheet (no separate confirm step):
 - One tap on Skip plus one tap on a reason, from any screen.
 - Skipped-today and pain exercises don't block finishing. Parked ones can be returned in any order and resume at the right set.
 - History shows skipped exercises with their reason.
+
+## Store API (agent A)
+- `skipExercise(reason = "later", note = "")`, reason `later|today|pain`. later parks; others drop remaining sets and set `session.skipped[id] = {reason, note, at, setsDone}` (superset partner included), and mark `completedAt` if the queue is exhausted.
+- `returnParked(id)` re-queues only remaining sets, and the superset partner if also parked.
