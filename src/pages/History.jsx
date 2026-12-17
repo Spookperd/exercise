@@ -1,12 +1,13 @@
 import React, { useState } from 'react'
-import { ChevronLeft, ChevronUp, ChevronDown, ClipboardList, Trash2, ArrowDown } from 'lucide-react'
+import { ChevronLeft, ChevronDown, ArrowDown } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import useStore from '../store/useStore.js'
 import { EXERCISES, WORKOUTS } from '../data/workouts.js'
+import { exerciseKey } from '../data/performance.js'
 
 function formatDate(ts) {
   const d = new Date(ts)
-  return d.toLocaleDateString('en-US', {
+  return d.toLocaleDateString(undefined, {
     weekday: 'short',
     month: 'short',
     day: 'numeric',
@@ -16,7 +17,7 @@ function formatDate(ts) {
 
 function formatTime(ts) {
   const d = new Date(ts)
-  return d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })
+  return d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })
 }
 
 function formatDuration(ms) {
@@ -60,10 +61,8 @@ export default function History() {
       <div className="page-content">
         {history.length === 0 ? (
           <div className="empty-state" style={{ marginTop: 48 }}>
-            <div className="empty-icon"><ClipboardList size={32} strokeWidth={1.75} /></div>
-            <div className="empty-title">No workouts yet</div>
             <div className="empty-body">
-              Complete a workout to see your history here.
+              No workouts yet. Your finished workouts show up here.
             </div>
           </div>
         ) : (
@@ -104,35 +103,11 @@ export default function History() {
                         {` • ${totalSets} sets`}
                       </div>
                     </div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                      {confirmDeleteId === session.id ? (
-                        <>
-                          <button
-                            className="btn btn-sm btn-danger"
-                            onClick={(e) => { e.stopPropagation(); deleteSession(session.id) }}
-                          >
-                            Delete
-                          </button>
-                          <button
-                            className="btn btn-sm btn-secondary"
-                            onClick={(e) => { e.stopPropagation(); setConfirmDeleteId(null) }}
-                          >
-                            Cancel
-                          </button>
-                        </>
-                      ) : (
-                        <button
-                          className="btn-icon"
-                          onClick={(e) => { e.stopPropagation(); setConfirmDeleteId(session.id) }}
-                          title="Delete workout"
-                        >
-                          <Trash2 size={22} strokeWidth={1.75} />
-                        </button>
-                      )}
-                      <span style={{ color: 'var(--text3)', fontSize: 18 }}>
-                        {isExpanded ? <ChevronUp size={20} strokeWidth={1.75} /> : <ChevronDown size={20} strokeWidth={1.75} />}
-                      </span>
-                    </div>
+                    <ChevronDown
+                      size={20}
+                      strokeWidth={1.75}
+                      className={`history-d-chevron${isExpanded ? ' open' : ''}`}
+                    />
                   </div>
 
                   {isExpanded && (
@@ -153,7 +128,12 @@ export default function History() {
 
                           return (
                             <div key={exId} className="history-exercise">
-                              <div className="history-exercise-name">{displayName}</div>
+                              <button
+                                className="history-d-exname"
+                                onClick={() => navigate('/exercise/' + encodeURIComponent(exerciseKey(ex, subIndex)))}
+                              >
+                                {displayName}
+                              </button>
                               <div className="history-sets">
                                 {sets.map((s, i) => (
                                   <div key={i} className="history-set-chip">
@@ -167,6 +147,28 @@ export default function History() {
                           )
                         })
                       )}
+                      {Object.entries(session.skipped || {}).map(([exId, sk]) => (
+                        <div key={exId} className="history-d-skipped">
+                          {EXERCISES[exId]?.name || exId} — skipped{sk?.reason ? ` (${sk.reason})` : ''}
+                        </div>
+                      ))}
+                      <div className="history-d-delete">
+                        {confirmDeleteId === session.id ? (
+                          <>
+                            <span>Delete this workout? This can't be undone.</span>
+                            <button className="btn btn-sm btn-danger" onClick={() => deleteSession(session.id)}>
+                              Delete
+                            </button>
+                            <button className="btn btn-sm btn-secondary" onClick={() => setConfirmDeleteId(null)}>
+                              Cancel
+                            </button>
+                          </>
+                        ) : (
+                          <button className="history-d-textbtn" onClick={() => setConfirmDeleteId(session.id)}>
+                            Delete workout
+                          </button>
+                        )}
+                      </div>
                     </div>
                   )}
                 </div>

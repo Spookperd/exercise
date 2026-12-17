@@ -28,3 +28,5 @@
 - `finishWorkoutEarly()`: sets `completedAt` + `endedEarly`, keeps logs; session stays active until `finishWorkout()` (call it from the complete screen).
 - `abandonWorkout()`: clears session, never in history; sheet row marked `abandoned` if it had synced.
 - `finishWorkout()` records never-returned parked exercises as `skipped[id] = {reason:"today"}`.
+
+done by D: Home only redirects on cold start (module flag).

@@ -21,3 +21,5 @@
 
 ## Store API (agent A)
 - `restoreFromSheet()` -> Promise<{added}>; merges doGet sessions by id, keeps newer, skips `abandoned`/`in_progress` rows. Throws if offline/unconfigured.
+
+done by D: UI parts (device-locale dates, Export CSV, Restore button if store action exists, skipped shown). Exercises tab not done.
