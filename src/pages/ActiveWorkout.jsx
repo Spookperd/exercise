@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight, Ellipsis, Minus, Pause, PlayCircle, Plus, Un
 import { useNavigate } from 'react-router-dom'
 import useStore from '../store/useStore.js'
 import { EXERCISES, WORKOUTS, getExerciseInfo } from '../data/workouts.js'
-import { exerciseKey, getLastPerformance, prefillFor, parseRepRange, getTarget, targetForSet, warmupRamp } from '../data/performance.js'
+import { exerciseKey, incrementFor, getLastPerformance, prefillFor, parseRepRange, getTarget, targetForSet, warmupRamp } from '../data/performance.js'
 import RestTimer from '../components/RestTimer.jsx'
 import NotesPanel from '../components/NotesPanel.jsx'
 import WorkoutComplete, { WorkoutSaved } from '../components/WorkoutComplete.jsx'
@@ -114,6 +114,8 @@ function ActiveSession({ session, onSave }) {
   const finishWorkoutEarly = useStore((s) => s.finishWorkoutEarly)
   const abandonWorkout = useStore((s) => s.abandonWorkout)
   const exerciseDefaults = useStore((s) => s.exerciseDefaults)
+  const incrementOverrides = useStore((s) => s.incrementOverrides) || {}
+  const incFor = (id) => incrementFor(EXERCISES[id], incrementOverrides)
 
   // Local state
   const [weight, setWeight] = useState('')
@@ -145,8 +147,9 @@ function ActiveSession({ session, onSave }) {
   const curKey = curEx ? exerciseKey(curEx, curSub) : ''
   const last = useMemo(() => (curKey ? getLastPerformance(history, curKey) : null), [history, curKey])
   const target = useMemo(
-    () => (curEx ? getTarget({ ex: curEx, last, increment: curEx.increment || 2.5 }) : null),
-    [curEx, last]
+    () => (curEx ? getTarget({ ex: curEx, last, increment: incFor(cur.exerciseId) }) : null),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [curEx, last, incrementOverrides]
   )
   const fillKey = cur
     ? `${cur.exerciseId}|${curSub ?? ''}|${cur.setNumber}|${session.dropsetPhase ? 'd' : 'w'}`
@@ -208,7 +211,7 @@ function ActiveSession({ session, onSave }) {
     const nTop = last?.working?.length ? Math.max(...last.working.map((x) => x.weight || 0)) : 0
     const nRamp =
       !session.dropsetPhase && cur.setNumber === 1 && !warmupAcknowledged[cur.exerciseId]
-        ? warmupRamp(curEx.warmupSets, nTop, curEx.increment || 2.5)
+        ? warmupRamp(curEx.warmupSets, nTop, incFor(cur.exerciseId))
         : []
     nextSetInfo = {
       name: titleFor(curEx, curSub),
@@ -379,7 +382,7 @@ function ActiveSession({ session, onSave }) {
     />
   )
 
-  const increment = ex.increment || 2.5
+  const increment = incFor(exerciseId)
   const repRange = parseRepRange(dropsetPhase ? ex.dropReps : ex.reps)
 
   const adjustWeight = (dir) => {
@@ -404,7 +407,7 @@ function ActiveSession({ session, onSave }) {
     const wInfo = getExerciseInfo(ex, subIndex ?? null)
     const wList = workout?.exercises || []
     const wNumber = Math.max(1, wList.indexOf(exerciseId) + 1)
-    const wInc = ex.increment || 2.5
+    const wInc = incFor(exerciseId)
     const topWeight = last?.working?.length ? Math.max(...last.working.map((x) => x.weight || 0)) : 0
     const ramp = warmupRamp(ex.warmupSets, topWeight, wInc)
     const nSets = parseInt(ex.warmupSets, 10) || 1
@@ -663,7 +666,7 @@ function ActiveSession({ session, onSave }) {
           exerciseId={editing.exerciseId}
           index={editing.index}
           entry={logs[editing.exerciseId][editing.index]}
-          increment={EXERCISES[editing.exerciseId]?.increment || 2.5}
+          increment={incFor(editing.exerciseId)}
           onClose={() => setEditing(null)}
         />
       )}

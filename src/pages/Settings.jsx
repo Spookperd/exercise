@@ -1,9 +1,11 @@
-import React, { useState } from 'react'
-import { ChevronLeft } from 'lucide-react'
+import React, { useState, useMemo } from 'react'
+import { ChevronLeft, ChevronDown } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import useStore from '../store/useStore.js'
 import { EXERCISES } from '../data/workouts.js'
+import { exerciseKey } from '../data/performance.js'
 
+const STEP_OPTIONS = [1, 1.25, 2, 2.5, 5, 10]
 const ROTATION_NAMES = ['Full Body', 'Upper', 'Lower']
 
 export default function Settings() {
@@ -23,6 +25,18 @@ export default function Settings() {
   const canRestore = typeof useStore.getState().restoreFromSheet === 'function'
   const [restoreMsg, setRestoreMsg] = useState('')
   const [restoring, setRestoring] = useState(false)
+
+  const overrides = useStore((s) => s.incrementOverrides) || {}
+  const setIncrementOverride = useStore((s) => s.setIncrementOverride)
+  const [stepsOpen, setStepsOpen] = useState(false)
+  const movements = useMemo(() => {
+    const seen = new Map()
+    for (const ex of Object.values(EXERCISES)) {
+      const key = exerciseKey(ex)
+      if (!seen.has(key)) seen.set(key, { key, name: `${ex.name}${ex.variant ? ` (${ex.variant})` : ''}`, def: ex.increment || 2.5 })
+    }
+    return [...seen.values()].sort((a, b) => a.name.localeCompare(b.name))
+  }, [])
 
   const handleRestore = async () => {
     setRestoring(true)
@@ -155,6 +169,39 @@ export default function Settings() {
               Reset to full body
             </span>
           </div>
+        </div>
+
+        {/* Weight steps */}
+        <div className="section-title">Weight steps</div>
+        <div className="settings-section">
+          <button
+            className="settings-row settings-d-btn"
+            aria-expanded={stepsOpen}
+            onClick={() => setStepsOpen((v) => !v)}
+          >
+            <span className="settings-row-label">Step per exercise</span>
+            <ChevronDown size={20} strokeWidth={1.75} className={`history-d-chevron${stepsOpen ? ' open' : ''}`} aria-hidden="true" />
+          </button>
+          {stepsOpen && movements.map((m) => {
+            const value = overrides[m.key] || m.def
+            const opts = STEP_OPTIONS.includes(value) ? STEP_OPTIONS : [...STEP_OPTIONS, value].sort((a, b) => a - b)
+            return (
+              <div key={m.key} className="settings-row">
+                <label className="settings-row-label settings-step-name" htmlFor={`step-${m.key}`}>{m.name}</label>
+                <select
+                  id={`step-${m.key}`}
+                  className="settings-select"
+                  value={value}
+                  onChange={(e) => {
+                    const n = parseFloat(e.target.value)
+                    setIncrementOverride(m.key, n === m.def ? null : n)
+                  }}
+                >
+                  {opts.map((o) => <option key={o} value={o}>{o} kg</option>)}
+                </select>
+              </div>
+            )
+          })}
         </div>
 
         {/* Data */}

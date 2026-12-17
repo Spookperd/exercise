@@ -98,6 +98,12 @@ export function parseRepRange(str) {
   return { min: Math.min(min, max), max: Math.max(min, max) }
 }
 
+/** Weight step for an exercise: the user's override (keyed by movement), else the program value. */
+export function incrementFor(ex, overrides = {}) {
+  if (!ex) return 2.5
+  return overrides[exerciseKey(ex)] || ex.increment || 2.5
+}
+
 export function roundToIncrement(w, inc = 2.5) {
   if (!Number.isFinite(w)) return 0
   return Math.round(w / inc) * inc

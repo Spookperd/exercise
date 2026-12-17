@@ -108,6 +108,17 @@ const useStore = create(
       // ─── Per-exercise defaults ────────────────────────────────
       exerciseDefaults: {},
 
+      // Per-exercise weight step overrides: { [exerciseKey]: kg } (movement key from exerciseKey). Absent = program default.
+      incrementOverrides: {},
+      setIncrementOverride: (key, kg) =>
+        set((st) => {
+          const next = { ...st.incrementOverrides }
+          const n = parseFloat(kg)
+          if (Number.isFinite(n) && n > 0) next[key] = n
+          else delete next[key]
+          return { incrementOverrides: next }
+        }),
+
       // ─── Actions ─────────────────────────────────────────────
 
       setCurrentWeek: (week) => {
