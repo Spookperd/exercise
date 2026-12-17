@@ -1,5 +1,9 @@
 # 06 — Warm-up with real numbers, and next week's target
 
+**Status:** todo
+
+> **Update:** the warm-up *screen* and its simpler starting-weight rule now live in **ticket 15**. Stefan asked for simple: no tick boxes, nothing tracked. Use 15's ramp table, not the one below. This ticket keeps: the **"Today" target / progression rule**, the per-exercise **`increment`** field, and the **drop-set weight**.
+
 ## Stefan's feedback
 > The warm-up says "do half your weight", but you don't know what your half weight is. Based on last week, say what the warm-up sets should be, and what the smallest increment up is for this week.
 

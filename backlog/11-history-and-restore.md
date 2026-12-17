@@ -1,5 +1,7 @@
 # 11 — History: progress per exercise, restore from sheet
 
+**Status:** todo
+
 ## Problems
 1. History is a flat list of sessions. There's no way to answer "how has my incline press moved over 6 weeks?"
 2. If localStorage is wiped (new phone, iOS eviction, clearing Safari data), all history is gone, so prefill (task 03) and targets (task 06) stop working. `Code.gs` already has a `doGet` that returns every session, but the app never calls it.

@@ -1,5 +1,7 @@
 # 10 — Rotation and week progression
 
+**Status:** todo
+
 ## Problems
 1. **The rotation ignores what you actually did.** `finishWorkout` always does `workoutRotation + 1`. If the suggestion is Full Body but you pick Lower on the overview page, the next suggestion is Upper, and you end up doing Lower twice.
 2. **The week never advances.** `currentWeek` only changes via the manual stepper. After Full/Upper/Lower it should offer to go to the next week. Block changes (weeks 5 and 9) switch the program, so this matters.

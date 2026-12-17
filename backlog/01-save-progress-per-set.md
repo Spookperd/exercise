@@ -1,5 +1,7 @@
 # 01 — Save progress per set, not on finish (critical)
 
+**Status:** todo
+
 ## Problem
 Data only reaches the Google Sheet when **Finish & Save** is tapped. If the app is reset, the PWA cache is evicted (iOS does this), the phone dies, or **Finish & Save** is never tapped, the session never leaves the phone. The request is fire-and-forget, so if the gym has no signal at the moment of finishing, the workout never reaches the sheet and nothing retries.
 

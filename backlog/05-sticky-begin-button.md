@@ -1,5 +1,7 @@
 # 05 — Sticky "Begin Workout" button
 
+**Status:** todo
+
 ## Stefan's feedback
 > You have to scroll down off-screen to click Begin Workout. The button should be fixed, and only the list should scroll.
 

@@ -1,5 +1,7 @@
 # 04 — Rework skipping exercises
 
+**Status:** todo
+
 ## Stefan's feedback
 > Sometimes you skip it (not doing that today), and sometimes you're deferring it because the machine is full, or you have cramps or pain, so you want to skip it fully. The skip mechanism is weird: I had to skip twice.
 

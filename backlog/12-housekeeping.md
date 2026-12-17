@@ -1,5 +1,7 @@
 # 12 — Housekeeping
 
+**Status:** todo
+
 Not user-facing, but these will mislead whoever (or whichever Claude) picks up the tasks above.
 
 1. **`CLAUDE.md` is out of date:**
@@ -14,3 +16,4 @@ Not user-facing, but these will mislead whoever (or whichever Claude) picks up t
 5. **Dead code** in `ActiveWorkout.jsx`: `effectiveWeight`, `skipRestTimer` and `WORKOUTS` are unused. The comment "we do this imperatively below via key trick" refers to code that isn't there. Clean this up as part of task 03.
 6. **Settings → Version** is hard-coded `1.0.0`. Read it from `package.json` via `import.meta.env` / a Vite `define`, so it's possible to check whether the PWA has picked up a new build. `registerType: 'autoUpdate'` can keep an old version around until the next launch.
 7. Add a tiny test setup (Vitest) for `buildSetQueue`, `getLastPerformance`, rep-range parsing and the progression rule. These are the pieces most likely to break quietly.
+8. Add `program/` to `.gitignore` **before** anyone drops the Jeff Nippard PDF in there (ticket 14). The repo is public and the PDF is copyrighted.

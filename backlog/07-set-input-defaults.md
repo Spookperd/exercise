@@ -1,5 +1,7 @@
 # 07 — Smarter steppers and set inputs
 
+**Status:** todo
+
 ## Stefan's feedback
 > Reps: if you click plus, it should go straight to the minimum of the rep range.
 

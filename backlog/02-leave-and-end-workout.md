@@ -1,5 +1,7 @@
 # 02 — Leaving, ending or abandoning a workout (blocker)
 
+**Status:** todo
+
 ## Problems (all checked on the live site)
 1. **"‹ Home" in a workout does nothing.** `Home.jsx` has a mount effect `if (session) navigate('/workout')`, so tapping Home lands on Home and bounces straight back. History and Settings can't be reached during a workout, and nothing on Home's resume banner can be used.
 2. **No way to end early or abandon.** There's no "Finish now" or "Discard workout". A session can only end by working through every queued set.
