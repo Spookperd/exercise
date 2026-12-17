@@ -28,30 +28,38 @@ function chunk(type, data) {
   return Buffer.concat([len, t, data, crcBuf])
 }
 
-function generatePNG(size, r, g, b) {
+// Turf-green tile with a white barbell mark (bar + two plates per side)
+function generatePNG(size) {
+  const bg = [0x0c, 0x7a, 0x5b]
+  const fg = [255, 255, 255]
+  const u = size / 100
+  const rects = [
+    [18, 47, 82, 53],   // bar
+    [24, 32, 30, 68],   // inner plate left
+    [70, 32, 76, 68],   // inner plate right
+    [14, 39, 20, 61],   // outer plate left
+    [80, 39, 86, 61],   // outer plate right
+  ]
+  const inMark = (x, y) => rects.some(([x0, y0, x1, y1]) => x >= x0 * u && x < x1 * u && y >= y0 * u && y < y1 * u)
   const ihdr = Buffer.allocUnsafe(13)
   ihdr.writeUInt32BE(size, 0)
   ihdr.writeUInt32BE(size, 4)
-  ihdr[8] = 8   // bit depth
-  ihdr[9] = 2   // color type RGB
-  ihdr[10] = 0  // compression
-  ihdr[11] = 0  // filter
-  ihdr[12] = 0  // interlace
+  ihdr[8] = 8; ihdr[9] = 2; ihdr[10] = 0; ihdr[11] = 0; ihdr[12] = 0
 
   const rowSize = 1 + size * 3
   const raw = Buffer.allocUnsafe(size * rowSize)
   for (let y = 0; y < size; y++) {
     const off = y * rowSize
-    raw[off] = 0 // filter byte: None
+    raw[off] = 0
     for (let x = 0; x < size; x++) {
-      raw[off + 1 + x * 3]     = r
-      raw[off + 1 + x * 3 + 1] = g
-      raw[off + 1 + x * 3 + 2] = b
+      const c = inMark(x, y) ? fg : bg
+      raw[off + 1 + x * 3] = c[0]
+      raw[off + 1 + x * 3 + 1] = c[1]
+      raw[off + 1 + x * 3 + 2] = c[2]
     }
   }
-
   return Buffer.concat([
-    Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), // PNG signature
+    Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
     chunk('IHDR', ihdr),
     chunk('IDAT', deflateSync(raw)),
     chunk('IEND', Buffer.alloc(0)),
@@ -60,9 +68,8 @@ function generatePNG(size, r, g, b) {
 
 mkdirSync('public', { recursive: true })
 
-// Orange accent colour: #ff9f0a = rgb(255, 159, 10)
-writeFileSync('public/icon-192.png', generatePNG(192, 255, 159, 10))
-writeFileSync('public/icon-512.png', generatePNG(512, 255, 159, 10))
+writeFileSync('public/icon-192.png', generatePNG(192))
+writeFileSync('public/icon-512.png', generatePNG(512))
 
 console.log('✓ public/icon-192.png')
 console.log('✓ public/icon-512.png')

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react'
+import { ChevronLeft, ChevronDown, Info, Pause } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import useStore from '../store/useStore.js'
 import { EXERCISES, WORKOUTS } from '../data/workouts.js'
@@ -64,7 +65,7 @@ export default function ActiveWorkout() {
       <div className="page">
         <div className="nav-bar">
           <button className="nav-back" onClick={() => navigate('/')}>
-            <span className="nav-back-icon">‹</span>
+            <ChevronLeft className="nav-back-icon" size={22} strokeWidth={1.75} />
             Home
           </button>
           <div className="nav-title">Workout</div>
@@ -72,11 +73,11 @@ export default function ActiveWorkout() {
         </div>
         <div className="page-content">
           <div className="empty-state">
-            <div className="empty-icon">⏸</div>
+            <div className="empty-icon"><Pause size={32} strokeWidth={1.75} /></div>
             <div className="empty-title">Main sets done</div>
             <div className="empty-body">You have {parkedExercises.length} skipped exercise(s) remaining.</div>
           </div>
-          <div className="section-title">Skipped Exercises</div>
+          <div className="section-title">Skipped exercises</div>
           {parkedExercises.map((exId) => {
             const ex = EXERCISES[exId]
             if (!ex) return null
@@ -200,7 +201,7 @@ export default function ActiveWorkout() {
       <div className="page">
         <div className="nav-bar">
           <button className="nav-back" onClick={() => navigate('/')}>
-            <span className="nav-back-icon">‹</span>
+            <ChevronLeft className="nav-back-icon" size={22} strokeWidth={1.75} />
             Home
           </button>
           <div className="nav-title">Warmup</div>
@@ -216,8 +217,7 @@ export default function ActiveWorkout() {
         />
 
         <div className="warmup-screen">
-          <div className="warmup-icon">🔥</div>
-          <div className="warmup-title">Warm Up First</div>
+                    <div className="warmup-title">Warm up first</div>
           <div className="warmup-exercise">{displayName}</div>
           <div className="warmup-sets">
             Perform <strong>{ex.warmupSets} warmup set{ex.warmupSets !== '1' ? 's' : ''}</strong> before
@@ -228,7 +228,7 @@ export default function ActiveWorkout() {
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12, width: '100%', maxWidth: 320 }}>
             <button className="btn btn-primary btn-full" onClick={handleAcknowledgeWarmup}>
-              Done Warming Up →
+              Done warming up
             </button>
             <button
               className="skip-btn"
@@ -256,14 +256,14 @@ export default function ActiveWorkout() {
       {/* Nav */}
       <div className="nav-bar">
         <button className="nav-back" onClick={() => navigate('/')}>
-          <span className="nav-back-icon">‹</span>
+          <ChevronLeft className="nav-back-icon" size={22} strokeWidth={1.75} />
           Home
         </button>
         <div className="nav-title">
-          {dropsetPhase ? 'Drop Set' : `Set ${currentItem.setNumber} / ${currentItem.totalSets}`}
+          {dropsetPhase ? 'Drop set' : `Set ${currentItem.setNumber} / ${currentItem.totalSets}`}
         </div>
         <button className="nav-action" onClick={() => setShowNotes(true)}>
-          ⓘ
+          <Info size={22} strokeWidth={1.75} aria-label="Exercise info" />
         </button>
       </div>
 
@@ -279,14 +279,14 @@ export default function ActiveWorkout() {
         {/* Superset banner */}
         {currentItem.isSuperset && (
           <div className="superset-banner">
-            SUPERSET {currentItem.supersetRole === 'A1' ? 'A1 → A2' : 'A2'} — no rest between
+            Superset {currentItem.supersetRole === 'A1' ? 'A1, then A2' : 'A2'}, no rest between
           </div>
         )}
 
         {/* Dropset banner */}
         {dropsetPhase && (
           <div className="dropset-banner">
-            ↓ DROP SET — Reduce weight ~50%
+            Drop set: reduce weight by about half
           </div>
         )}
 
@@ -298,7 +298,7 @@ export default function ActiveWorkout() {
             <span className="chip">{ex.muscle}</span>
             <span className="chip chip-accent">RPE {ex.rpe}</span>
             {ex.isDropset && !dropsetPhase && (
-              <span className="chip" style={{ color: 'var(--red)', background: 'rgba(255,69,58,0.12)' }}>
+              <span className="chip" style={{ color: 'var(--danger)' }}>
                 Dropset
               </span>
             )}
@@ -308,7 +308,7 @@ export default function ActiveWorkout() {
         {/* Inline cue */}
         <button className="cue-toggle" onClick={() => setShowCue((v) => !v)}>
           <span>Cues</span>
-          <span className={`cue-chevron${showCue ? ' open' : ''}`}>⌄</span>
+          <span className={`cue-chevron${showCue ? ' open' : ''}`}><ChevronDown size={18} strokeWidth={1.75} /></span>
         </button>
         {showCue && (
           <div className="cue-body">{ex.notes}</div>
@@ -317,7 +317,7 @@ export default function ActiveWorkout() {
         {/* Set info bar */}
         <div className="set-info-bar">
           <div className="set-counter">
-            {dropsetPhase ? 'Drop Set' : `Set ${currentItem.setNumber} / ${currentItem.totalSets}`}
+            {dropsetPhase ? 'Drop set' : `Set ${currentItem.setNumber} / ${currentItem.totalSets}`}
           </div>
           <div className="set-target">
             Target: {dropsetPhase ? ex.dropReps : ex.reps} reps
@@ -385,7 +385,7 @@ export default function ActiveWorkout() {
         {/* Previous sets for this exercise */}
         {logs[exerciseId] && logs[exerciseId].length > 0 && (
           <div style={{ marginTop: 20 }}>
-            <div className="section-title" style={{ marginTop: 0 }}>Previous Sets</div>
+            <div className="section-title" style={{ marginTop: 0 }}>Previous sets</div>
             <div className="card" style={{ padding: '8px 12px' }}>
               {logs[exerciseId].map((s, i) => (
                 <div key={i} className="set-row">
@@ -395,7 +395,7 @@ export default function ActiveWorkout() {
                   </span>
                   <span className="set-reps">× {s.reps} reps</span>
                   {s.rpe && <span className="set-rpe">RPE {s.rpe}</span>}
-                  {s.isDropset && <span className="set-dropset-badge">DROP</span>}
+                  {s.isDropset && <span className="set-dropset-badge">Drop</span>}
                 </div>
               ))}
             </div>
@@ -408,7 +408,7 @@ export default function ActiveWorkout() {
             className="btn btn-primary btn-full"
             onClick={handleLogSet}
           >
-            {dropsetPhase ? 'Log Drop Set' : 'Log Set'}
+            {dropsetPhase ? 'Log drop set' : 'Log set'}
           </button>
 
           {/* Parked pill */}

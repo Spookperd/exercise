@@ -6,23 +6,107 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-/* ===== Design System Variables ===== */
+/* ===== Design system: "Chalk & rubber" =====
+   Light is the default token set; dark applies via prefers-color-scheme,
+   and :root[data-theme] overrides either way (Settings -> Appearance). */
 :root {
-  --bg: #000000;
-  --surface: #1c1c1e;
-  --surface2: #2c2c2e;
-  --surface3: #3a3a3c;
-  --accent: #ff9f0a;
-  --accent-dim: rgba(255, 159, 10, 0.15);
-  --green: #30d158;
-  --red: #ff453a;
-  --blue: #0a84ff;
-  --text: #ffffff;
-  --text2: rgba(235, 235, 245, 0.6);
-  --text3: rgba(235, 235, 245, 0.3);
-  --separator: rgba(84, 84, 88, 0.65);
-  --radius: 12px;
-  --radius-sm: 8px;
+  color-scheme: light dark;
+
+  --bg: #EEF1EF;
+  --surface: #FFFFFF;
+  --surface2: #E3E8E5;
+  --line: #D3DAD6;
+  --text: #14201B;
+  --text2: #47544E;
+  --text3: #5F6B65;
+  --accent: #0A7355;
+  --on-accent: #FFFFFF;
+  --accent-soft: #0A73551A;
+  --up: var(--accent);
+  --warn: #A84A14;
+  --danger: #C0362C;
+  --on-danger: #FFFFFF;
+  --scrim: rgb(0 0 0 / 0.45);
+  --sheet-shadow: 0 -8px 24px rgb(0 0 0 / 0.08);
+
+  /* radius scale: sheets 20, wells 14, pills 999, list rows 0 */
+  --radius-sheet: 20px;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --radius-pill: 999px;
+
+  /* legacy aliases so existing classes keep working */
+  --surface3: var(--line);
+  --separator: var(--line);
+  --accent-dim: var(--accent-soft);
+  --green: var(--accent);
+  --red: var(--danger);
+  --blue: var(--text2);
+
+  --font: 'Archivo Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #101413;
+    --surface: #1A1F1D;
+    --surface2: #252B28;
+    --line: #2F3633;
+    --text: #ECF1EE;
+    --text2: #9BA7A1;
+    --text3: #7F8B85;
+    --accent: #4ED3A6;
+    --on-accent: #06261C;
+    --accent-soft: #4ED3A61F;
+    --warn: #F0965C;
+    --danger: #FF6B5E;
+    --on-danger: #2A0705;
+    --scrim: rgb(0 0 0 / 0.6);
+    --sheet-shadow: none;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #101413;
+  --surface: #1A1F1D;
+  --surface2: #252B28;
+  --line: #2F3633;
+  --text: #ECF1EE;
+  --text2: #9BA7A1;
+  --text3: #7F8B85;
+  --accent: #4ED3A6;
+  --on-accent: #06261C;
+  --accent-soft: #4ED3A61F;
+  --warn: #F0965C;
+  --danger: #FF6B5E;
+  --on-danger: #2A0705;
+  --scrim: rgb(0 0 0 / 0.6);
+  --sheet-shadow: none;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+/* Numbers that matter: the app's one bold element */
+.num-xl, .num-lg {
+  font-family: var(--font);
+  font-weight: 760;
+  font-stretch: 118%;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.num-xl { font-size: 56px; }
+.num-lg { font-size: 34px; }
+.num-timer { font-size: 72px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* ===== Base ===== */
@@ -33,11 +117,13 @@ html {
 body {
   background-color: var(--bg);
   color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-family: var(--font);
+  font-stretch: 100%;
   font-size: 16px;
   line-height: 1.4;
   overflow-x: hidden;
   min-height: 100vh;
+  min-height: 100dvh;
   min-height: -webkit-fill-available;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -45,12 +131,14 @@ body {
 
 #root {
   min-height: 100vh;
+  min-height: 100dvh;
   min-height: -webkit-fill-available;
 }
 
 /* ===== Page Layout ===== */
 .page {
   min-height: 100vh;
+  min-height: 100dvh;
   min-height: -webkit-fill-available;
   display: flex;
   flex-direction: column;
@@ -67,6 +155,16 @@ body {
   padding: 0 16px;
   padding-top: 16px;
   overflow-x: hidden;
+}
+
+/* Sticky footer for the primary action (ticket 05 wires it into pages) */
+.page-footer {
+  position: sticky;
+  bottom: 0;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+  z-index: 50;
 }
 
 /* ===== Nav Bar ===== */
@@ -99,8 +197,8 @@ body {
   background: none;
   border: none;
   cursor: pointer;
-  min-width: 44px;
-  min-height: 44px;
+  min-width: 48px;
+  min-height: 48px;
   padding: 0;
 }
 
@@ -115,15 +213,15 @@ body {
   color: var(--accent);
   font-size: 17px;
   cursor: pointer;
-  min-width: 44px;
-  min-height: 44px;
+  min-width: 48px;
+  min-height: 48px;
   display: flex;
   align-items: center;
   justify-content: flex-end;
 }
 
 .nav-spacer {
-  min-width: 44px;
+  min-width: 48px;
 }
 
 /* ===== Buttons ===== */
@@ -132,7 +230,7 @@ body {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 50px;
+  min-height: 52px;
   padding: 12px 20px;
   border-radius: var(--radius);
   font-size: 17px;
@@ -159,7 +257,7 @@ body {
 
 .btn-primary {
   background-color: var(--accent);
-  color: #000000;
+  color: var(--on-accent);
 }
 
 .btn-secondary {
@@ -190,8 +288,8 @@ body {
 }
 
 .btn-danger {
-  background-color: var(--red);
-  color: #ffffff;
+  background-color: var(--danger);
+  color: var(--on-danger);
 }
 
 .btn-sm {
@@ -247,7 +345,7 @@ body {
   align-items: center;
   justify-content: center;
   padding: 2px 8px;
-  border-radius: 100px;
+  border-radius: var(--radius-pill);
   font-size: 12px;
   font-weight: 600;
 }
@@ -258,12 +356,12 @@ body {
 }
 
 .badge-green {
-  background-color: rgba(48, 209, 88, 0.15);
+  background-color: var(--accent-soft);
   color: var(--green);
 }
 
 .badge-blue {
-  background-color: rgba(10, 132, 255, 0.15);
+  background-color: var(--surface2);
   color: var(--blue);
 }
 
@@ -271,7 +369,7 @@ body {
   display: inline-flex;
   align-items: center;
   padding: 3px 10px;
-  border-radius: 100px;
+  border-radius: var(--radius-pill);
   font-size: 12px;
   font-weight: 500;
   background-color: var(--surface2);
@@ -284,17 +382,15 @@ body {
 }
 
 .chip-green {
-  background-color: rgba(48, 209, 88, 0.12);
+  background-color: var(--accent-soft);
   color: var(--green);
 }
 
 /* ===== Section Title ===== */
 .section-title {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text3);
+  color: var(--text2);
   margin-bottom: 8px;
   margin-top: 20px;
 }
@@ -332,8 +428,11 @@ body {
 .big-input {
   flex: 1;
   min-width: 0;
-  font-size: 2rem;
-  font-weight: 700;
+  font-size: 34px;
+  font-weight: 760;
+  font-stretch: 118%;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
   text-align: center;
   background-color: var(--surface2);
   color: var(--text);
@@ -354,10 +453,10 @@ body {
 }
 
 .stepper-btn {
-  width: 44px;
-  height: 44px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
-  background-color: var(--surface3);
+  background-color: var(--surface2);
   color: var(--text);
   border: none;
   font-size: 22px;
@@ -371,7 +470,7 @@ body {
 
 .stepper-btn:active {
   background-color: var(--accent);
-  color: #000;
+  color: var(--on-accent);
 }
 
 /* ===== Exercise Header ===== */
@@ -480,21 +579,20 @@ body {
 /* ===== Superset Banner ===== */
 .superset-banner {
   background-color: var(--accent-dim);
-  border: 1px solid rgba(255, 159, 10, 0.3);
+  border: 1px solid var(--accent);
   border-radius: var(--radius-sm);
   padding: 8px 12px;
   font-size: 13px;
   font-weight: 600;
   color: var(--accent);
   text-align: center;
-  letter-spacing: 0.03em;
   margin-bottom: 12px;
 }
 
 /* ===== Dropset Banner ===== */
 .dropset-banner {
-  background-color: rgba(255, 69, 58, 0.12);
-  border: 1px solid rgba(255, 69, 58, 0.3);
+  background-color: var(--surface2);
+  border: 1px solid var(--danger);
   border-radius: var(--radius-sm);
   padding: 8px 12px;
   font-size: 13px;
@@ -511,7 +609,7 @@ body {
   gap: 6px;
   background-color: var(--surface2);
   border: 1px solid var(--separator);
-  border-radius: 100px;
+  border-radius: var(--radius-pill);
   padding: 6px 14px;
   font-size: 13px;
   color: var(--text2);
@@ -531,7 +629,7 @@ body {
   height: 20px;
   border-radius: 50%;
   background-color: var(--accent);
-  color: #000;
+  color: var(--on-accent);
   font-size: 11px;
   font-weight: 700;
 }
@@ -545,7 +643,7 @@ body {
   font-family: inherit;
   cursor: pointer;
   padding: 8px;
-  min-height: 44px;
+  min-height: 48px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -561,7 +659,7 @@ body {
 .rest-timer-overlay {
   position: fixed;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.92);
+  background-color: var(--bg);
   z-index: 200;
   display: flex;
   flex-direction: column;
@@ -575,8 +673,6 @@ body {
 .rest-timer-label {
   font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--text2);
   margin-bottom: 24px;
 }
@@ -615,10 +711,11 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 56px;
-  font-weight: 700;
+  font-size: 72px;
+  font-weight: 760;
+  font-stretch: 118%;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -2px;
+  letter-spacing: -0.02em;
 }
 
 .rest-timer-next {
@@ -639,7 +736,7 @@ body {
 .bottom-sheet-overlay {
   position: fixed;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.6);
+  background-color: var(--scrim);
   z-index: 300;
   display: flex;
   align-items: flex-end;
@@ -648,9 +745,10 @@ body {
 
 .bottom-sheet {
   background-color: var(--surface);
-  border-radius: var(--radius) var(--radius) 0 0;
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  box-shadow: var(--sheet-shadow);
   width: 100%;
-  max-height: 80vh;
+  max-height: 80dvh;
   overflow-y: auto;
   padding: 0 16px calc(32px + env(safe-area-inset-bottom));
   animation: slideUp 0.3s ease;
@@ -799,7 +897,14 @@ body {
 }
 
 .complete-icon {
-  font-size: 72px;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  color: var(--on-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   margin-bottom: 16px;
 }
 
@@ -956,7 +1061,7 @@ body {
 
 .week-btn:active {
   background-color: var(--accent);
-  color: #000;
+  color: var(--on-accent);
 }
 
 .week-num {
@@ -978,18 +1083,16 @@ body {
   gap: 6px;
   padding: 4px 10px;
   background-color: var(--accent-dim);
-  border-radius: 100px;
+  border-radius: var(--radius-pill);
   font-size: 12px;
   font-weight: 700;
   color: var(--accent);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   margin-bottom: 8px;
 }
 
 .next-workout-card {
-  background: linear-gradient(135deg, var(--surface) 0%, rgba(255, 159, 10, 0.05) 100%);
-  border: 1px solid rgba(255, 159, 10, 0.2);
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 20px 16px;
   margin-bottom: 12px;
@@ -1079,8 +1182,6 @@ body {
   font-size: 10px;
   font-weight: 500;
   color: var(--accent);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
 }
 
 /* ===== Overview Page ===== */
@@ -1295,7 +1396,9 @@ body {
 }
 
 .empty-icon {
-  font-size: 48px;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 8px;
   color: var(--text3);
 }
 
@@ -1339,3 +1442,30 @@ body {
 .gap-12 { gap: 12px; }
 .w-full { width: 100%; }
 .flex-1 { flex: 1; }
+
+/* ===== Segmented control (Settings -> Appearance) ===== */
+.segmented {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background-color: var(--surface2);
+  border-radius: var(--radius-pill);
+}
+
+.segmented-btn {
+  flex: 1;
+  min-height: 48px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text2);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.segmented-btn.selected {
+  background-color: var(--accent);
+  color: var(--on-accent);
+}

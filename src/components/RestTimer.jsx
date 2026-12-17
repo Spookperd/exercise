@@ -68,7 +68,7 @@ export default function RestTimer({ restingUntil, nextExerciseId }) {
 
   return (
     <div className="rest-timer-overlay">
-      <div className="rest-timer-label">REST</div>
+      <div className="rest-timer-label">Rest</div>
 
       <div className="rest-timer-ring">
         <svg width="220" height="220" viewBox="0 0 220 220">

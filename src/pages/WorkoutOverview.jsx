@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import useStore from '../store/useStore.js'
 import { getWorkoutForWeek, EXERCISES, WORKOUTS } from '../data/workouts.js'
@@ -43,27 +44,13 @@ export default function WorkoutOverview() {
   // Group by superset
   const rendered = new Set()
 
-  const getMuscleColor = (muscle) => {
-    const colors = {
-      Quads: 'var(--blue)',
-      Hamstrings: 'var(--green)',
-      Chest: 'var(--accent)',
-      Back: '#bf5af2',
-      Shoulders: '#64d2ff',
-      Biceps: '#ff375f',
-      Triceps: '#ff6961',
-      Calves: 'var(--green)',
-      Abs: '#ffd60a',
-    }
-    return colors[muscle] || 'var(--text2)'
-  }
 
   return (
     <div className="page">
       {/* Nav */}
       <div className="nav-bar">
         <button className="nav-back" onClick={() => navigate('/')}>
-          <span className="nav-back-icon">‹</span>
+          <ChevronLeft className="nav-back-icon" size={22} strokeWidth={1.75} />
           <span>Home</span>
         </button>
         <div className="nav-title">
@@ -95,7 +82,7 @@ export default function WorkoutOverview() {
         </div>
 
         <div className="section-title" style={{ marginTop: 8 }}>
-          Weeks {workout?.weeks} • {exercises.length} Exercises
+          Weeks {workout?.weeks} • {exercises.length} exercises
         </div>
 
         {exercises.map((ex) => {
@@ -129,7 +116,7 @@ export default function WorkoutOverview() {
             <div key={ex.id}>
               {ex.supersetGroup && partnerEx && (
                 <div className="superset-banner" style={{ marginBottom: 4 }}>
-                  SUPERSET — {ex.supersetGroup}
+                  Superset {ex.supersetGroup}
                 </div>
               )}
 
@@ -154,14 +141,14 @@ export default function WorkoutOverview() {
                   <div className="overview-exercise-right">
                     <span
                       className="chip"
-                      style={{ color: getMuscleColor(ex.muscle), background: 'var(--surface2)' }}
+                      style={{ color: 'var(--text2)' }}
                     >
                       {ex.muscle}
                     </span>
                     <span
                       className={`overview-expand-icon ${isExpanded ? 'expanded' : ''}`}
                     >
-                      ›
+                      <ChevronRight size={20} strokeWidth={1.75} />
                     </span>
                   </div>
                 </div>
@@ -170,7 +157,7 @@ export default function WorkoutOverview() {
                   <div className="overview-notes">
                     {ex.isDropset && (
                       <div style={{ color: 'var(--red)', fontWeight: 600, marginBottom: 8, fontSize: 13 }}>
-                        DROPSET — reduce weight ~50% after main set
+                        Drop set: reduce weight by about half after the main set
                       </div>
                     )}
                     {ex.warmupSets !== '0' && (
@@ -216,12 +203,12 @@ export default function WorkoutOverview() {
                       <div className="overview-exercise-right">
                         <span
                           className="chip"
-                          style={{ color: getMuscleColor(partnerEx.muscle), background: 'var(--surface2)' }}
+                          style={{ color: 'var(--text2)' }}
                         >
                           {partnerEx.muscle}
                         </span>
                         <span className={`overview-expand-icon ${partnerExpanded ? 'expanded' : ''}`}>
-                          ›
+                          <ChevronRight size={20} strokeWidth={1.75} />
                         </span>
                       </div>
                     </div>
@@ -245,7 +232,7 @@ export default function WorkoutOverview() {
         <div style={{ height: 24 }} />
 
         <button className="btn btn-primary btn-full" onClick={handleBegin}>
-          {session ? 'Resume Workout' : 'Begin Workout'}
+          {session ? 'Resume workout' : 'Begin workout'}
         </button>
         <div style={{ height: 32 }} />
       </div>

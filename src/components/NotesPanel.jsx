@@ -1,4 +1,5 @@
 import React from 'react'
+import { Dumbbell, Repeat, Check } from 'lucide-react'
 import useStore from '../store/useStore.js'
 
 export default function NotesPanel({ exercise, onClose }) {
@@ -26,17 +27,12 @@ export default function NotesPanel({ exercise, onClose }) {
 
         <div className="bottom-sheet-title">{exercise.name}</div>
 
-        {/* Coaching Notes */}
-        <div className="section-title">Coaching Notes</div>
+        {/* Coaching notes */}
+        <div className="section-title">Coaching notes</div>
         <p style={{ fontSize: 15, lineHeight: 1.6, color: 'var(--text2)', marginBottom: 16 }}>
           {exercise.notes}
         </p>
 
-        {/* Image Placeholder */}
-        <div className="image-placeholder">
-          <div className="image-placeholder-icon">📷</div>
-          <div>Image placeholder — add exercise photo</div>
-        </div>
 
         {/* Substitutions */}
         <div className="section-title">Substitutions</div>
@@ -46,13 +42,13 @@ export default function NotesPanel({ exercise, onClose }) {
             className={`sub-btn ${activeSubIndex === undefined ? 'active' : ''}`}
             onClick={handleUseOriginal}
           >
-            <span className="sub-btn-icon">🏋️</span>
+            <span className="sub-btn-icon"><Dumbbell size={22} strokeWidth={1.75} /></span>
             <span className="sub-btn-text">
               <div className="sub-btn-label">Original</div>
               <div className="sub-btn-name">{exercise.name}</div>
             </span>
             {activeSubIndex === undefined && (
-              <span style={{ color: 'var(--accent)', fontSize: 18 }}>✓</span>
+              <Check size={22} strokeWidth={1.75} color="var(--accent)" />
             )}
           </button>
 
@@ -62,13 +58,13 @@ export default function NotesPanel({ exercise, onClose }) {
               className={`sub-btn ${activeSubIndex === idx ? 'active' : ''}`}
               onClick={() => handleSub(idx)}
             >
-              <span className="sub-btn-icon">🔄</span>
+              <span className="sub-btn-icon"><Repeat size={22} strokeWidth={1.75} /></span>
               <span className="sub-btn-text">
                 <div className="sub-btn-label">Sub {idx + 1}</div>
                 <div className="sub-btn-name">{subName}</div>
               </span>
               {activeSubIndex === idx && (
-                <span style={{ color: 'var(--accent)', fontSize: 18 }}>✓</span>
+                <Check size={22} strokeWidth={1.75} color="var(--accent)" />
               )}
             </button>
           ))}

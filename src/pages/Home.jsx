@@ -47,7 +47,7 @@ export default function Home() {
 
       <div className="page-content">
         {/* Week Selector */}
-        <div className="section-title">Current Week</div>
+        <div className="section-title">Current week</div>
         <div className="card" style={{ marginBottom: 8 }}>
           <div className="week-row">
             <div>
@@ -110,7 +110,7 @@ export default function Home() {
 
         {/* Next Workout Card */}
         <div className="section-title">
-          {session ? 'After This Workout' : 'Next Workout'}
+          {session ? 'After this workout' : 'Next workout'}
         </div>
 
         <div className="next-workout-card">

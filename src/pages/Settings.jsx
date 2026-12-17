@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { ChevronLeft } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import useStore from '../store/useStore.js'
 
@@ -9,6 +10,8 @@ export default function Settings() {
   const currentWeek = useStore((s) => s.currentWeek)
   const workoutRotation = useStore((s) => s.workoutRotation)
   const history = useStore((s) => s.history)
+  const theme = useStore((s) => s.theme)
+  const setTheme = useStore((s) => s.setTheme)
   const setCurrentWeek = useStore((s) => s.setCurrentWeek)
   const clearHistory = useStore((s) => s.clearHistory)
 
@@ -30,7 +33,7 @@ export default function Settings() {
       {/* Nav */}
       <div className="nav-bar">
         <button className="nav-back" onClick={() => navigate('/')}>
-          <span className="nav-back-icon">‹</span>
+          <ChevronLeft className="nav-back-icon" size={22} strokeWidth={1.75} />
           Home
         </button>
         <div className="nav-title">Settings</div>
@@ -39,11 +42,27 @@ export default function Settings() {
 
       <div className="page-content">
 
+        {/* Appearance */}
+        <div className="section-title" style={{ marginTop: 8 }}>Appearance</div>
+        <div className="segmented" role="radiogroup" aria-label="Appearance">
+          {[['system', 'System'], ['light', 'Light'], ['dark', 'Dark']].map(([value, label]) => (
+            <button
+              key={value}
+              role="radio"
+              aria-checked={theme === value}
+              className={`segmented-btn${theme === value ? ' selected' : ''}`}
+              onClick={() => setTheme(value)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
         {/* Program Settings */}
-        <div className="section-title" style={{ marginTop: 8 }}>Program</div>
+        <div className="section-title">Program</div>
         <div className="settings-section">
           <div className="settings-row" style={{ borderRadius: 'var(--radius) var(--radius) 0 0' }}>
-            <span className="settings-row-label">Current Week</span>
+            <span className="settings-row-label">Current week</span>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               <button
                 className="week-btn"
@@ -66,7 +85,7 @@ export default function Settings() {
           </div>
 
           <div className="settings-row">
-            <span className="settings-row-label">Next Workout</span>
+            <span className="settings-row-label">Next workout</span>
             <span className="settings-row-value">{ROTATION_NAMES[workoutRotation]}</span>
           </div>
 
@@ -78,8 +97,8 @@ export default function Settings() {
             }}
             onClick={handleResetRotation}
           >
-            <span className="settings-row-label" style={{ color: 'var(--blue)' }}>
-              Reset to Full Body
+            <span className="settings-row-label" style={{ color: 'var(--accent)' }}>
+              Reset to full body
             </span>
           </div>
         </div>
@@ -88,7 +107,7 @@ export default function Settings() {
         <div className="section-title">Data</div>
         <div className="settings-section">
           <div className="settings-row" style={{ borderRadius: 'var(--radius) var(--radius) 0 0' }}>
-            <span className="settings-row-label">Workouts Logged</span>
+            <span className="settings-row-label">Workouts logged</span>
             <span className="settings-row-value">{history.length}</span>
           </div>
 
@@ -101,7 +120,7 @@ export default function Settings() {
             onClick={() => setShowClearConfirm(true)}
           >
             <span className="settings-row-label" style={{ color: 'var(--red)' }}>
-              Clear All History
+              Clear all history
             </span>
           </div>
         </div>
@@ -113,7 +132,7 @@ export default function Settings() {
             </div>
             <div style={{ display: 'flex', gap: 8 }}>
               <button className="btn btn-sm btn-danger" style={{ flex: 1 }} onClick={handleClearHistory}>
-                Delete All
+                Delete all
               </button>
               <button className="btn btn-sm btn-secondary" style={{ flex: 1 }} onClick={() => setShowClearConfirm(false)}>
                 Cancel
@@ -131,7 +150,7 @@ export default function Settings() {
           </div>
           <div className="settings-row">
             <span className="settings-row-label">Program</span>
-            <span className="settings-row-value">12-Week Hypertrophy</span>
+            <span className="settings-row-value">12-week hypertrophy</span>
           </div>
           <div className="settings-row">
             <span className="settings-row-label">Blocks</span>

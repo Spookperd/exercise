@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { ChevronLeft, ChevronUp, ChevronDown, ClipboardList, Trash2, ArrowDown } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import useStore from '../store/useStore.js'
 import { EXERCISES, WORKOUTS } from '../data/workouts.js'
@@ -49,7 +50,7 @@ export default function History() {
       {/* Nav */}
       <div className="nav-bar">
         <button className="nav-back" onClick={() => navigate('/')}>
-          <span className="nav-back-icon">‹</span>
+          <ChevronLeft className="nav-back-icon" size={22} strokeWidth={1.75} />
           Home
         </button>
         <div className="nav-title">History</div>
@@ -59,7 +60,7 @@ export default function History() {
       <div className="page-content">
         {history.length === 0 ? (
           <div className="empty-state" style={{ marginTop: 48 }}>
-            <div className="empty-icon">📋</div>
+            <div className="empty-icon"><ClipboardList size={32} strokeWidth={1.75} /></div>
             <div className="empty-title">No workouts yet</div>
             <div className="empty-body">
               Complete a workout to see your history here.
@@ -125,11 +126,11 @@ export default function History() {
                           onClick={(e) => { e.stopPropagation(); setConfirmDeleteId(session.id) }}
                           title="Delete workout"
                         >
-                          🗑
+                          <Trash2 size={22} strokeWidth={1.75} />
                         </button>
                       )}
                       <span style={{ color: 'var(--text3)', fontSize: 18 }}>
-                        {isExpanded ? '▲' : '▼'}
+                        {isExpanded ? <ChevronUp size={20} strokeWidth={1.75} /> : <ChevronDown size={20} strokeWidth={1.75} />}
                       </span>
                     </div>
                   </div>
@@ -158,7 +159,7 @@ export default function History() {
                                   <div key={i} className="history-set-chip">
                                     {s.weight > 0 ? `${s.weight}kg` : 'BW'} × {s.reps}
                                     {s.rpe ? ` @${s.rpe}` : ''}
-                                    {s.isDropset ? ' ↓' : ''}
+                                    {s.isDropset && <ArrowDown size={14} strokeWidth={1.75} style={{ verticalAlign: '-2px', marginLeft: 4 }} />}
                                   </div>
                                 ))}
                               </div>

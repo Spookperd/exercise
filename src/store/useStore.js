@@ -32,6 +32,8 @@ const useStore = create(
       // ─── Settings ───────────────────────────────────────────
       currentWeek: 1,
       workoutRotation: 0, // 0=fullbody, 1=upper, 2=lower
+      theme: 'system', // 'system' | 'light' | 'dark'
+      setTheme: (theme) => set({ theme }),
 
       // ─── Active session ──────────────────────────────────────
       session: null,
@@ -119,7 +121,7 @@ const useStore = create(
         }
 
         // Done with this queue item, determine rest and advance
-        const restAfter = dropsetPhase ? currentItem.restAfter : currentItem.restAfter
+        const restAfter = currentItem.restAfter
         const restingUntil = restAfter > 0 ? Date.now() + restAfter * 1000 : null
 
         // Check if we're done

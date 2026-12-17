@@ -1,4 +1,5 @@
 import React from 'react'
+import { Check, ArrowDown } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import useStore from '../store/useStore.js'
 import { EXERCISES, WORKOUTS } from '../data/workouts.js'
@@ -37,8 +38,8 @@ export default function WorkoutComplete({ session }) {
 
   return (
     <div className="workout-complete">
-      <div className="complete-icon">🏆</div>
-      <div className="complete-title">Workout Complete!</div>
+      <div className="complete-icon"><Check size={40} strokeWidth={2} /></div>
+      <div className="complete-title">Workout complete</div>
       <div className="complete-duration">{formatDuration(duration)}</div>
 
       <div className="card complete-stats" style={{ width: '100%' }}>
@@ -49,7 +50,7 @@ export default function WorkoutComplete({ session }) {
           </span>
         </div>
         <div className="stat-row">
-          <span className="stat-label">Total Sets</span>
+          <span className="stat-label">Total sets</span>
           <span className="stat-value">{totalSets}</span>
         </div>
         <div className="stat-row">
@@ -64,7 +65,7 @@ export default function WorkoutComplete({ session }) {
 
       {loggedExerciseIds.length > 0 && (
         <div className="card" style={{ width: '100%', marginBottom: 24 }}>
-          <div className="card-title" style={{ marginBottom: 12 }}>Sets Logged</div>
+          <div className="card-title" style={{ marginBottom: 12 }}>Sets logged</div>
           {loggedExerciseIds.map((exId) => {
             const ex = EXERCISES[exId]
             const sets = session.logs[exId] || []
@@ -81,7 +82,7 @@ export default function WorkoutComplete({ session }) {
                   {sets.map((s, i) => (
                     <div key={i} className="history-set-chip">
                       {s.weight > 0 ? `${s.weight}kg` : 'BW'} × {s.reps}
-                      {s.isDropset ? ' ↓' : ''}
+                      {s.isDropset && <ArrowDown size={14} strokeWidth={1.75} style={{ verticalAlign: '-2px', marginLeft: 4 }} />}
                     </div>
                   ))}
                 </div>
@@ -92,7 +93,7 @@ export default function WorkoutComplete({ session }) {
       )}
 
       <button className="btn btn-primary btn-full" onClick={handleFinish}>
-        Finish & Save
+        Finish and save
       </button>
     </div>
   )

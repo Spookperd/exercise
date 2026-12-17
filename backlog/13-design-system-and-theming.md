@@ -1,6 +1,6 @@
 # 13 — Design system: light/dark themes, new look, no emoji
 
-**Status:** todo
+**Status:** done
 
 **Do this before any other visual ticket (05, 08, 09, 14–17).** Every later ticket builds on these tokens.
 
