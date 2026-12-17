@@ -1763,3 +1763,50 @@ body {
   background: var(--surface2); color: var(--text); font: inherit; font-size: 16px;
 }
 .sheet-pain-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* --- set screen (ticket 17): nothing scrolls at 375x667 --- */
+.active-page { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; padding-bottom: 0; }
+.active-content {
+  display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow-y: auto;
+  padding-top: 8px; padding-bottom: 8px;
+}
+/* bigger hit area without changing layout */
+.tap { position: relative; }
+.tap::after { content: ''; position: absolute; inset: -12px -4px; }
+.set-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.set-name {
+  background: none; border: none; padding: 0; color: var(--text); font: inherit;
+  font-size: 22px; font-weight: 700; line-height: 1.2; text-align: left; cursor: pointer; min-width: 0;
+}
+.set-count { font-size: 15px; font-weight: 600; color: var(--text2); white-space: nowrap; }
+.set-what {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%;
+  background: none; border: none; padding: 0; color: var(--text2); font: inherit; font-size: 14px;
+  text-align: left; cursor: pointer;
+}
+.set-what span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.set-hint { font-size: 14px; font-weight: 600; color: var(--accent); }
+.hero { background: var(--surface); border-radius: var(--radius); padding: 8px 14px; display: flex; flex-direction: column; gap: 6px; }
+.hero-row {
+  display: flex; align-items: baseline; gap: 12px; width: 100%; background: none; border: none;
+  padding: 0; color: var(--text2); font: inherit; font-size: 15px; text-align: left; cursor: default;
+}
+button.hero-row { cursor: pointer; }
+.hero-label { width: 84px; flex-shrink: 0; font-size: 13px; color: var(--text2); }
+.hero-last { display: flex; flex-wrap: wrap; gap: 4px 14px; min-width: 0; font-variant-numeric: tabular-nums; }
+.hero-muted { color: var(--text2); }
+.hero-today-value { font-size: 22px; font-weight: 760; font-stretch: 112%; color: var(--accent); font-variant-numeric: tabular-nums; }
+.hero-reason { font-size: 13px; color: var(--text2); padding-left: 96px; margin-top: -2px; }
+.session-chip {
+  background: none; border: none; padding: 0; color: var(--text); font: inherit; font-size: 13px;
+  font-variant-numeric: tabular-nums; text-decoration: underline; text-decoration-color: var(--line);
+  text-underline-offset: 3px; cursor: pointer;
+}
+.active-content .stepper-row { margin-bottom: 0; }
+.active-content .stepper-input { font-size: 44px; max-width: 160px; }
+.active-content .stepper-btn { width: 56px; height: 56px; }
+.active-content .rpe-chips { margin-top: 2px; }
+.set-footer { padding-top: 10px; padding-bottom: calc(10px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 6px; }
+.btn-log { min-height: 64px; font-size: 20px; font-variant-numeric: tabular-nums; }
+.next-line { font-size: 13px; color: var(--text2); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.undo-toast { bottom: calc(124px + env(safe-area-inset-bottom)); }

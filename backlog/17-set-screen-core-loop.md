@@ -1,6 +1,6 @@
 # 17 — Set screen: one-glance layout, one-tap logging
 
-**Status:** todo
+**Status:** done (set branch of ActiveWorkout.jsx; verified at 375x667 light and dark, nothing scrolls)
 
 The core user story: **mid-workout, tired, phone in one hand. I want to see what this is, what I did last week, what to do today, and log it, without scrolling.**
 

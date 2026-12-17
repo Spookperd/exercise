@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react'
-import { ChevronLeft, ChevronDown, Ellipsis, Pause, Undo2 } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Ellipsis, Minus, Pause, Plus, Undo2 } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import useStore from '../store/useStore.js'
-import { EXERCISES, WORKOUTS } from '../data/workouts.js'
+import { EXERCISES, WORKOUTS, getExerciseInfo } from '../data/workouts.js'
 import { exerciseKey, getLastPerformance, prefillFor, parseRepRange, getTarget, targetForSet } from '../data/performance.js'
 import RestTimer from '../components/RestTimer.jsx'
 import NotesPanel from '../components/NotesPanel.jsx'
@@ -12,8 +12,18 @@ import SetEditSheet from '../components/SetEditSheet.jsx'
 import SkipSheet from '../components/SkipSheet.jsx'
 import ParkedSheet from '../components/ParkedSheet.jsx'
 
+const fmtNum = (n) => String(Math.round(n * 100) / 100)
+
+/** "32.5 × 9" (BW for bodyweight). */
 function fmtSet(s) {
-  return `${s.weight > 0 ? `${s.weight}kg` : 'BW'} × ${s.reps}${s.rpe ? ` @${s.rpe}` : ''}`
+  return `${s.weight > 0 ? fmtNum(s.weight) : 'BW'} × ${s.reps}`
+}
+
+/** '8-10' -> '8–10' */
+function fmtRange(str) {
+  const r = parseRepRange(str)
+  if (!r) return String(str ?? '')
+  return r.min === r.max ? String(r.min) : `${r.min}–${r.max}`
 }
 
 /** "Hack Squat (Heavy)", or the sub's name when a substitution is active. */
@@ -60,7 +70,7 @@ function ActiveSession({ session }) {
   const [rpe, setRpe] = useState('')
   const [warmupAcknowledged, setWarmupAcknowledged] = useState({}) // { exerciseId: true }
   const [showNotes, setShowNotes] = useState(false)
-  const [showCue, setShowCue] = useState(false)
+  const [showReason, setShowReason] = useState(false)
   const [showSkip, setShowSkip] = useState(false)
   const [showParked, setShowParked] = useState(false)
   const [showMenu, setShowMenu] = useState(false)
@@ -121,7 +131,8 @@ function ActiveSession({ session }) {
     }
   }
 
-  const { queue, queueIndex, parkedExercises, substitutions, logs, dropsetPhase, restingUntil, completedAt } = session
+  const { queue, queueIndex, parkedExercises, substitutions, logs, dropsetPhase, restingUntil } = session
+  const workout = WORKOUTS.find((w) => w.id === session.workoutId)
 
   // ─── Workout Complete ────────────────────────────────────────
   if (session.endedEarly || (queueIndex >= queue.length && parkedExercises.length === 0)) {
@@ -205,28 +216,6 @@ function ActiveSession({ session }) {
   // Get next exercise for rest timer
   const nextItem = queue[queueIndex]
   const nextEx = nextItem ? EXERCISES[nextItem.exerciseId] : null
-
-  // ─── Progress dots ───────────────────────────────────────────
-  // Get unique exercise IDs in order
-  const allExerciseIds = []
-  const seen = new Set()
-  for (const item of queue) {
-    if (!seen.has(item.exerciseId)) {
-      seen.add(item.exerciseId)
-      allExerciseIds.push(item.exerciseId)
-    }
-  }
-  // Add parked
-  for (const id of parkedExercises) {
-    if (!seen.has(id)) {
-      seen.add(id)
-      allExerciseIds.push(id)
-    }
-  }
-
-  const completedExIds = new Set(
-    queue.slice(0, queueIndex).map((item) => item.exerciseId)
-  )
 
   // ─── Handlers ────────────────────────────────────────────────
   const handleAcknowledgeWarmup = () => {
@@ -341,14 +330,6 @@ function ActiveSession({ session }) {
           </button>
         </div>
 
-        {/* Progress dots */}
-        <ProgressDots
-          allIds={allExerciseIds}
-          completedIds={completedExIds}
-          currentId={exerciseId}
-          parkedIds={parkedExercises}
-        />
-
         <div className="warmup-screen">
                     <div className="warmup-title">Warm up first</div>
           <div className="warmup-exercise">{displayName}</div>
@@ -381,217 +362,160 @@ function ActiveSession({ session }) {
   }
 
   // ─── Main Set Logging Screen ─────────────────────────────────
+  const exTitle = titleFor(ex, subIndex)
+  const info = getExerciseInfo(ex, subIndex ?? null)
+  const progressPath = '/exercise/' + encodeURIComponent(curKey)
+  const exList = workout?.exercises || []
+  const exNumber = Math.max(1, exList.indexOf(exerciseId) + 1)
+  const isLastSetOfEx = currentItem.setNumber === currentItem.totalSets
+  const willDrop = !dropsetPhase && ex.isDropset && (!ex.lastSetOnly || isLastSetOfEx)
+
+  const nextQ = queue[queueIndex + 1]
+  let nextText = 'finish workout'
+  if (willDrop) nextText = 'drop set'
+  else if (nextQ) {
+    nextText = nextQ.exerciseId === exerciseId
+      ? `set ${nextQ.setNumber} of ${nextQ.totalSets}`
+      : titleFor(EXERCISES[nextQ.exerciseId], substitutions[nextQ.exerciseId])
+  } else if (parkedExercises.length) nextText = 'skipped exercises'
+
+  let hint = null
+  if (dropsetPhase) {
+    hint = weight !== '' ? `Drop set: now ${fmtNum(parseFloat(weight) || 0)} kg` : 'Drop set: lower the weight'
+  } else if (currentItem.isSuperset) {
+    const partner = EXERCISES[currentItem.supersetPartner]
+    hint = currentItem.supersetRole === 'A1'
+      ? `Superset: go straight to ${titleFor(partner, substitutions[currentItem.supersetPartner])}`
+      : 'Superset: rest after this set'
+  }
+
+  const ts = !dropsetPhase ? targetForSet(target, currentItem.setNumber) : null
+  const todayText = dropsetPhase
+    ? `${fmtRange(ex.dropReps)} reps`
+    : ts
+      ? `${ts.weight > 0 ? `${fmtNum(ts.weight)} kg` : 'BW'} × ${fmtRange(ex.reps)}`
+      : `${fmtRange(ex.reps)} reps`
+  const lastSets = last ? (dropsetPhase ? last.drops : last.working) : []
+  const entries = logs[exerciseId] || []
+  const weightNum = parseFloat(weight) || 0
+  const logLabel = !canLog
+    ? 'Enter reps'
+    : `${dropsetPhase ? 'Log drop' : 'Log'} ${weightNum > 0 ? fmtNum(weightNum) : 'BW'} × ${repsValue}`
 
   return (
-    <div className="page">
-      {/* Nav */}
+    <div className="page active-page">
       <div className="nav-bar">
-        <button className="nav-back" onClick={() => navigate('/')}>
-          <ChevronLeft className="nav-back-icon" size={22} strokeWidth={1.75} />
-          Home
+        <button className="nav-back" onClick={() => navigate('/')} aria-label="Home">
+          <ChevronLeft className="nav-back-icon" size={26} strokeWidth={1.75} />
         </button>
-        <div className="nav-title">
-          {dropsetPhase ? 'Drop set' : `Set ${currentItem.setNumber} / ${currentItem.totalSets}`}
-        </div>
+        <div className="nav-title">{exNumber} of {exList.length || '?'} · {workout?.name}</div>
         <button className="nav-menu-btn" onClick={() => setShowMenu(true)} aria-label="Workout menu">
           <Ellipsis size={24} strokeWidth={1.75} />
         </button>
       </div>
 
-      {/* Progress dots */}
-      <ProgressDots
-        allIds={allExerciseIds}
-        completedIds={completedExIds}
-        currentId={exerciseId}
-        parkedIds={parkedExercises}
-      />
-
-      <div className="page-content">
-        {/* Superset banner */}
-        {currentItem.isSuperset && (
-          <div className="superset-banner">
-            Superset {currentItem.supersetRole === 'A1' ? 'A1, then A2' : 'A2'}, no rest between
-          </div>
-        )}
-
-        {/* Dropset banner */}
-        {dropsetPhase && (
-          <div className="dropset-banner">
-            Drop set: reduce weight by about half
-          </div>
-        )}
-
-        {/* Exercise Header */}
-        <div className="exercise-header">
-          <div className="exercise-name">{displayName}</div>
-          {ex.variant && <div className="exercise-variant">{ex.variant}</div>}
-          <div className="exercise-meta">
-            <span className="chip">{ex.muscle}</span>
-            <span className="chip chip-accent">RPE {ex.rpe}</span>
-            {ex.isDropset && !dropsetPhase && (
-              <span className="chip" style={{ color: 'var(--danger)' }}>
-                Dropset
-              </span>
-            )}
-          </div>
+      <div className="page-content active-content">
+        <div className="set-head">
+          <button className="set-name tap" onClick={() => navigate(progressPath)}>{exTitle}</button>
+          <div className="set-count">{dropsetPhase ? 'Drop set' : `Set ${currentItem.setNumber} of ${currentItem.totalSets}`}</div>
         </div>
-
-        {/* Inline cue */}
-        <button className="cue-toggle" onClick={() => setShowCue((v) => !v)}>
-          <span>Cues</span>
-          <span className={`cue-chevron${showCue ? ' open' : ''}`}><ChevronDown size={18} strokeWidth={1.75} /></span>
-        </button>
-        {showCue && (
-          <div className="cue-body">{ex.notes}</div>
-        )}
-
-        {/* Set info bar */}
-        <div className="set-info-bar">
-          <div className="set-counter">
-            {dropsetPhase ? 'Drop set' : `Set ${currentItem.setNumber} / ${currentItem.totalSets}`}
-          </div>
-          <div className="set-target">
-            Target: {dropsetPhase ? ex.dropReps : ex.reps} reps
-          </div>
-        </div>
-
-        {/* Last time */}
-        {last && (
-          <div className="last-line">
-            <span className="last-line-label">{lastLabel(last.date)}</span>{' '}
-            {dropsetPhase
-              ? (last.drops.length ? last.drops.map(fmtSet).join(', ') : 'no drop set')
-              : last.working.map(fmtSet).join(', ')}
-          </div>
-        )}
-
-        {/* Today's target (double progression) */}
-        {target && !dropsetPhase && (() => {
-          const ts = targetForSet(target, currentItem.setNumber)
-          return (
-            <div className="today-line">
-              <span className="last-line-label">Today</span>{' '}
-              {ts.weight > 0 ? `${ts.weight}kg` : 'BW'} × {target.repsMin === target.repsMax ? target.repsMin : `${target.repsMin}-${target.repsMax}`}
-              <div className="today-reason">{target.reason}</div>
-            </div>
-          )
-        })()}
-
-        {/* Inputs */}
-        <div className="input-row" style={{ marginTop: 16 }}>
-          {/* Weight */}
-          <div className="input-group">
-            <div className="input-label">Weight (kg)</div>
-            <div className="big-input-wrapper">
-              <button className="stepper-btn" onClick={() => adjustWeight(-1)} aria-label="Less weight">−</button>
-              <input
-                className="big-input"
-                type="number"
-                inputMode="decimal"
-                placeholder="0"
-                value={weight}
-                onFocus={(e) => e.target.select()}
-                onChange={(e) => setWeight(e.target.value)}
-              />
-              <button className="stepper-btn" onClick={() => adjustWeight(1)} aria-label="More weight">+</button>
-            </div>
-          </div>
-
-          {/* Reps */}
-          <div className="input-group">
-            <div className="input-label">Reps</div>
-            <div className="big-input-wrapper">
-              <button className="stepper-btn" onClick={() => adjustReps(-1)} aria-label="Fewer reps">−</button>
-              <input
-                className="big-input"
-                type="number"
-                inputMode="numeric"
-                placeholder="0"
-                value={reps}
-                onFocus={(e) => e.target.select()}
-                onChange={(e) => setReps(e.target.value)}
-              />
-              <button className="stepper-btn" onClick={() => adjustReps(1)} aria-label="More reps">+</button>
-            </div>
-          </div>
-        </div>
-
-        {/* RPE */}
-        <div className="rpe-section">
-          <div className="rpe-chips" role="group" aria-label="RPE, optional">
-            <span className="rpe-chips-label">RPE</span>
-            {[7, 8, 9, 10].map((v) => (
-              <button
-                key={v}
-                className={`rpe-chip${String(v) === rpe ? ' active' : ''}`}
-                aria-pressed={String(v) === rpe}
-                onClick={() => setRpe(String(v) === rpe ? '' : String(v))}
-              >
-                {v}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Previous sets for this exercise */}
-        {logs[exerciseId] && logs[exerciseId].length > 0 && (
-          <div style={{ marginTop: 20 }}>
-            <div className="section-title" style={{ marginTop: 0 }}>This session</div>
-            <div className="card" style={{ padding: '8px 12px' }}>
-              {logs[exerciseId].map((s, i) => (
-                <button key={i} className="set-row set-row-btn" onClick={() => setEditing({ exerciseId, index: i })} aria-label={`Edit set ${i + 1}`}>
-                  <span className="set-num">#{i + 1}</span>
-                  <span className="set-weight">
-                    {s.weight > 0 ? `${s.weight}kg` : 'BW'}
-                  </span>
-                  <span className="set-reps">× {s.reps} reps</span>
-                  {s.rpe && <span className="set-rpe">RPE {s.rpe}</span>}
-                  {s.isDropset && <span className="set-dropset-badge">Drop</span>}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Log button */}
-        <div style={{ marginTop: 24, display: 'flex', flexDirection: 'column', gap: 12 }}>
-          <button
-            className="btn btn-primary btn-full"
-            onClick={handleLogSet}
-            disabled={!canLog}
-          >
-            {dropsetPhase ? 'Log drop set' : 'Log set'}
+        {info.what && (
+          <button className="set-what tap" onClick={() => setShowNotes(true)}>
+            <span>{info.what}</span>
+            <ChevronRight size={18} strokeWidth={1.75} aria-hidden="true" />
           </button>
+        )}
+        {hint && <div className="set-hint">{hint}</div>}
 
-          {/* Parked pill */}
-          {parkedExercises.length > 0 && (
-            <div style={{ display: 'flex', justifyContent: 'center' }}>
-              <div
-                className="parked-pill"
-                onClick={() => setShowParked(true)}
-              >
-                <span className="parked-pill-count">{parkedExercises.length}</span>
-                <span>Skipped for later. Tap to add back</span>
-              </div>
+        <div className="hero">
+          <button className="hero-row tap" onClick={() => navigate(progressPath)}>
+            <span className="hero-label">{last ? lastLabel(last.date).split(' (')[0] : 'Last week'}</span>
+            <span className="hero-last">
+              {lastSets.length
+                ? lastSets.map((st, i) => <span key={i}>{fmtSet(st)}</span>)
+                : <span className="hero-muted">{last ? 'No drop set' : 'First time'}</span>}
+            </span>
+          </button>
+          <button
+            className="hero-row hero-today tap"
+            onClick={() => ts && setShowReason((v) => !v)}
+            aria-expanded={ts ? showReason : undefined}
+          >
+            <span className="hero-label">Today</span>
+            <span className="hero-today-value">{todayText}</span>
+          </button>
+          {showReason && ts && target && <div className="hero-reason">{target.reason}</div>}
+          {entries.length > 0 && (
+            <div className="hero-row">
+              <span className="hero-label">This session</span>
+              <span className="hero-last">
+                {entries.map((st, i) => (
+                  <button key={i} className="session-chip tap" onClick={() => setEditing({ exerciseId, index: i })} aria-label={`Edit set ${i + 1}`}>
+                    {fmtSet(st)}{st.isDropset ? ' drop' : ''}
+                  </button>
+                ))}
+              </span>
             </div>
           )}
-
-          {/* Skip */}
-          <button className="skip-btn" onClick={() => setShowSkip(true)}>
-            Skip exercise
-          </button>
         </div>
 
-        <div style={{ height: 40 }} />
+        <div className="stepper-row">
+          <button className="stepper-btn" onClick={() => adjustWeight(-1)} aria-label="Less weight"><Minus size={24} strokeWidth={1.75} /></button>
+          <div className="stepper-value">
+            <input
+              className="stepper-input"
+              type="number"
+              inputMode="decimal"
+              placeholder="0"
+              value={weight}
+              onFocus={(e) => e.target.select()}
+              onChange={(e) => setWeight(e.target.value)}
+              aria-label="Weight in kilograms"
+            />
+            <span className="stepper-unit">kg</span>
+          </div>
+          <button className="stepper-btn" onClick={() => adjustWeight(1)} aria-label="More weight"><Plus size={24} strokeWidth={1.75} /></button>
+        </div>
+
+        <div className="stepper-row">
+          <button className="stepper-btn" onClick={() => adjustReps(-1)} aria-label="Fewer reps"><Minus size={24} strokeWidth={1.75} /></button>
+          <div className="stepper-value">
+            <input
+              className="stepper-input"
+              type="number"
+              inputMode="numeric"
+              placeholder="0"
+              value={reps}
+              onFocus={(e) => e.target.select()}
+              onChange={(e) => setReps(e.target.value)}
+              aria-label="Reps"
+            />
+            <span className="stepper-unit">reps</span>
+          </div>
+          <button className="stepper-btn" onClick={() => adjustReps(1)} aria-label="More reps"><Plus size={24} strokeWidth={1.75} /></button>
+        </div>
+
+        <div className="rpe-chips" role="group" aria-label="RPE, optional">
+          <span className="rpe-chips-label">RPE</span>
+          {[7, 8, 9, 10].map((v) => (
+            <button
+              key={v}
+              className={`rpe-chip${String(v) === rpe ? ' active' : ''}`}
+              aria-pressed={String(v) === rpe}
+              onClick={() => setRpe(String(v) === rpe ? '' : String(v))}
+            >
+              {v}
+            </button>
+          ))}
+        </div>
       </div>
 
-      {/* Rest Timer Overlay */}
-      {isResting && (
-        <RestTimer
-          restingUntil={restingUntil}
-          nextExerciseId={nextEx?.id}
-        />
-      )}
+      <div className="page-footer set-footer">
+        <button className="btn btn-primary btn-full btn-log" onClick={handleLogSet} disabled={!canLog}>
+          {logLabel}
+        </button>
+        <div className="next-line">Next: {nextText}</div>
+      </div>
 
       {menu}
       {sheets}
@@ -613,29 +537,16 @@ function ActiveSession({ session }) {
         />
       )}
 
-      {/* Notes Panel */}
+      {isResting && (
+        <RestTimer
+          restingUntil={restingUntil}
+          nextExerciseId={nextEx?.id}
+        />
+      )}
+
       {showNotes && (
         <NotesPanel exercise={ex} onClose={() => setShowNotes(false)} />
       )}
-    </div>
-  )
-}
-
-// ─── Progress Dots Component ─────────────────────────────────
-
-function ProgressDots({ allIds, completedIds, currentId, parkedIds }) {
-  return (
-    <div className="progress-dots">
-      {allIds.map((id) => {
-        const isDone = completedIds.has(id) && id !== currentId
-        const isActive = id === currentId
-        const isParked = parkedIds.includes(id)
-        let cls = 'progress-dot'
-        if (isDone) cls += ' done'
-        else if (isActive) cls += ' active'
-        else if (isParked) cls += ' parked'
-        return <div key={id} className={cls} title={EXERCISES[id]?.name || id} />
-      })}
     </div>
   )
 }
