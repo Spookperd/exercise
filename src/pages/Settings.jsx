@@ -105,7 +105,7 @@ export default function Settings() {
               aria-checked={soundOn}
               aria-label="Rest timer sound"
               className={`switch${soundOn ? ' on' : ''}`}
-              onClick={() => useStore.setState({ restSound: !soundOn })}
+              onClick={() => useStore.getState().setRestSound(!soundOn)}
             >
               <span className="switch-knob" />
             </button>

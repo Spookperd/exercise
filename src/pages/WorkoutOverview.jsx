@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { ChevronLeft, ChevronRight, LineChart, PlayCircle } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import useStore from '../store/useStore.js'
-import { getWorkoutForWeek, EXERCISES, WORKOUTS } from '../data/workouts.js'
+import { getWorkoutForWeek, EXERCISES, WORKOUTS, getExerciseInfo } from '../data/workouts.js'
 import { exerciseKey, getLastPerformance } from '../data/performance.js'
 
 function getBlockForWeek(week) {
@@ -67,6 +67,7 @@ export default function WorkoutOverview() {
     const top = last?.working?.length
       ? last.working.reduce((b, s) => (s.weight > b.weight || (s.weight === b.weight && s.reps > b.reps) ? s : b))
       : null
+    const info = getExerciseInfo(ex)
     const setsLabel = ex.workingSets === 1 ? '1 set' : `${ex.workingSets} sets`
     return (
       <div className="ov-row" key={ex.id}>
@@ -81,7 +82,7 @@ export default function WorkoutOverview() {
                 {ex.name}
                 {ex.variant && <span className="ov-row-variant"> ({ex.variant})</span>}
               </span>
-              {ex.what && <span className="ov-row-what">{ex.what}</span>}
+              {info.what && <span className="ov-row-what">{info.what}</span>}
               <span className="ov-row-detail">
                 {setsLabel} × {ex.reps} reps · RPE {ex.rpe} · {ex.muscle}
               </span>
@@ -108,13 +109,13 @@ export default function WorkoutOverview() {
         </div>
         {isExpanded && (
           <div className="ov-row-more">
-            {ex.cues?.length > 0 && (
+            {info.cues.length > 0 && (
               <ul className="ov-row-cues">
-                {ex.cues.map((c, i) => <li key={i}>{c}</li>)}
+                {info.cues.map((c, i) => <li key={i}>{c}</li>)}
               </ul>
             )}
-            {ex.video && (
-              <a className="ov-row-link" href={ex.video} target="_blank" rel="noopener noreferrer">
+            {info.video && (
+              <a className="ov-row-link" href={info.video} target="_blank" rel="noopener noreferrer">
                 <PlayCircle size={20} strokeWidth={1.75} /> Watch form
               </a>
             )}
