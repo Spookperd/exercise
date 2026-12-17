@@ -4,6 +4,9 @@
 Poosh: a personal PWA workout tracker for Jeff Nippard's Essentials Program (12-week hypertrophy, 3x/week).
 React 18 + Vite. Data lives in localStorage. Optional Google Apps Script sync. Hosted on GitHub Pages (spookperd.github.io/exercise).
 
+## Decisions
+Why things are built the way they are: see `adr/` (start with `adr/README.md`). Add a new ADR for any significant change; don't rewrite accepted ones.
+
 ## Backlog
 Work is planned in `backlog/` (not `docs/`). Read `backlog/README.md` first: ticket list, subagent lanes and rules. Update the `**Status:**` line of the ticket you work on.
 
@@ -26,6 +29,7 @@ src/
   index.css              — Design system (CSS variables, component classes)
   App.jsx                — HashRouter routes, theme effect
 backlog/                 — Tickets (see backlog/README.md)
+adr/                     — Architecture decision records
 google-apps-script/Code.gs — Paste into Apps Script for sheet sync
 scripts/generate-icons.mjs — Regenerates public/icon-*.png
 program/                 — gitignored; local-only source PDFs (copyrighted)
@@ -37,7 +41,7 @@ program/                 — gitignored; local-only source PDFs (copyrighted)
 **Session** (store.session): queue (flat set-by-set list from buildSetQueue), queueIndex, logs `{ exerciseId: [{ setNumber, weight, reps, rpe, isDropset }] }`, parkedExercises, dropsetPhase, restingUntil, substitutions.
 
 ## Cloud sync (optional)
-`APPS_SCRIPT_URL` at top of `src/store/useStore.js`. Fire-and-forget POST currently on `finishWorkout()` (ticket 01 moves this to per-set). Works offline if empty. Source: `google-apps-script/Code.gs`.
+`APPS_SCRIPT_URL` at top of `src/store/useStore.js`. Every session change is queued in an outbox (`pendingSync`) and upserted by session id; see `adr/0003`. Redeploy `Code.gs` whenever its schema changes. Works offline if empty. Source: `google-apps-script/Code.gs`.
 
 ## Development
 ```bash
