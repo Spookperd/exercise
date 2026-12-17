@@ -7,8 +7,9 @@ import { getWorkoutForWeek, EXERCISES } from '../data/workouts.js'
 const ROTATION_NAMES = ['Full Body', 'Upper', 'Lower']
 
 // Module-level: true only until Home has mounted once, so we auto-resume on
-// a cold start but not when navigating back from a workout.
-let coldStart = true
+// a cold start but not when navigating back from a workout. A cold start that
+// lands on another route (reload on #/workout, then tap Home) must not bounce.
+let coldStart = typeof window === 'undefined' || ['', '#', '#/'].includes(window.location.hash)
 
 function getBlockForWeek(week) {
   if (week <= 4) return 1
