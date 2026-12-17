@@ -111,7 +111,9 @@ export default function RestTimer({ restingUntil, nextExerciseId, lastLogged, on
   const nextLine = nextSet
     ? [
         `Set ${nextSet.setNumber}/${nextSet.totalSets}`,
-        nextSet.weight != null && nextSet.reps != null ? `${nextSet.weight}kg × ${nextSet.reps}` : null,
+        nextSet.weight != null && nextSet.reps != null
+          ? `${nextSet.weight} kg × ${nextSet.reps}`
+          : nextSet.reps != null ? `${nextSet.reps} reps` : null,
       ].filter(Boolean).join(' · ')
     : null
 
@@ -119,7 +121,7 @@ export default function RestTimer({ restingUntil, nextExerciseId, lastLogged, on
     <div className="rest-timer-overlay" role="timer" aria-label="Rest timer">
       {lastLogged && (
         <div className="rest-timer-logged">
-          <span>Set logged: {lastLogged.weight}kg × {lastLogged.reps}</span>
+          <span>Set logged: {lastLogged.weight > 0 ? `${lastLogged.weight} kg` : 'BW'} × {lastLogged.reps}</span>
           {onUndo && (
             <button className="rest-timer-undo" onClick={onUndo}>
               <Undo2 size={18} strokeWidth={1.75} aria-hidden="true" />
