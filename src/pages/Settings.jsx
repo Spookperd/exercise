@@ -142,7 +142,7 @@ export default function Settings() {
             style={{ borderRadius: '0 0 var(--radius) var(--radius)' }}
           >
             <span className="settings-row-label">Version</span>
-            <span className="settings-row-value">1.0.0</span>
+            <span className="settings-row-value">{__APP_VERSION__}</span>
           </div>
         </div>
 

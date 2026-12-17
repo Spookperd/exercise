@@ -1,6 +1,6 @@
 # 12 — Housekeeping
 
-**Status:** todo
+**Status:** done (items 3 and 5 intentionally skipped)
 
 Not user-facing, but these will mislead whoever (or whichever Claude) picks up the tasks above.
 
