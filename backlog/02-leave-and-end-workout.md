@@ -1,6 +1,6 @@
 # 02 — Leaving, ending or abandoning a workout (blocker)
 
-**Status:** todo
+**Status:** store done (UI pending)
 
 ## Problems (all checked on the live site)
 1. **"‹ Home" in a workout does nothing.** `Home.jsx` has a mount effect `if (session) navigate('/workout')`, so tapping Home lands on Home and bounces straight back. History and Settings can't be reached during a workout, and nothing on Home's resume banner can be used.
@@ -23,3 +23,8 @@
 - Home works mid-workout, and Resume brings you back to the same set.
 - A workout can be finished or discarded at any point.
 - A workout with skipped exercises can be finished without doing them.
+
+## Store API (agent A)
+- `finishWorkoutEarly()`: sets `completedAt` + `endedEarly`, keeps logs; session stays active until `finishWorkout()` (call it from the complete screen).
+- `abandonWorkout()`: clears session, never in history; sheet row marked `abandoned` if it had synced.
+- `finishWorkout()` records never-returned parked exercises as `skipped[id] = {reason:"today"}`.
