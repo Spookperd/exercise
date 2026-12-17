@@ -1,6 +1,6 @@
 # 02 — Leaving, ending or abandoning a workout (blocker)
 
-**Status:** store done (UI pending)
+**Status:** done
 
 ## Problems (all checked on the live site)
 1. **"‹ Home" in a workout does nothing.** `Home.jsx` has a mount effect `if (session) navigate('/workout')`, so tapping Home lands on Home and bounces straight back. History and Settings can't be reached during a workout, and nothing on Home's resume banner can be used.
@@ -30,3 +30,5 @@
 - `finishWorkout()` records never-returned parked exercises as `skipped[id] = {reason:"today"}`.
 
 done by D: Home only redirects on cold start (module flag).
+
+UI done: nav menu (Swap, Skip, Finish workout now, Discard with confirm) in `WorkoutMenu.jsx`; "Finish without these" on the parked-only screen.

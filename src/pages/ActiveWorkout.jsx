@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react'
-import { ChevronLeft, ChevronDown, Info, Pause } from 'lucide-react'
+import { ChevronLeft, ChevronDown, Ellipsis, Pause } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import useStore from '../store/useStore.js'
 import { EXERCISES, WORKOUTS } from '../data/workouts.js'
 import RestTimer from '../components/RestTimer.jsx'
 import NotesPanel from '../components/NotesPanel.jsx'
 import WorkoutComplete from '../components/WorkoutComplete.jsx'
+import WorkoutMenu from '../components/WorkoutMenu.jsx'
 
 function getSuggestedDropWeight(weight) {
   if (!weight || weight <= 0) return ''
@@ -20,6 +21,8 @@ export default function ActiveWorkout() {
   const skipExercise = useStore((s) => s.skipExercise)
   const returnParked = useStore((s) => s.returnParked)
   const skipRestTimer = useStore((s) => s.skipRestTimer)
+  const finishWorkoutEarly = useStore((s) => s.finishWorkoutEarly)
+  const abandonWorkout = useStore((s) => s.abandonWorkout)
   const exerciseDefaults = useStore((s) => s.exerciseDefaults)
 
   // Local state
@@ -30,6 +33,7 @@ export default function ActiveWorkout() {
   const [showNotes, setShowNotes] = useState(false)
   const [showCue, setShowCue] = useState(false)
   const [showSkipConfirm, setShowSkipConfirm] = useState(false)
+  const [showMenu, setShowMenu] = useState(false)
 
   // Redirect if no session
   useEffect(() => {
@@ -43,7 +47,7 @@ export default function ActiveWorkout() {
   const { queue, queueIndex, parkedExercises, substitutions, logs, dropsetPhase, restingUntil, completedAt } = session
 
   // ─── Workout Complete ────────────────────────────────────────
-  if (queueIndex >= queue.length && parkedExercises.length === 0) {
+  if (session.endedEarly || (queueIndex >= queue.length && parkedExercises.length === 0)) {
     return (
       <div className="page" style={{ overflowY: 'auto' }}>
         <div className="nav-bar">
@@ -93,6 +97,11 @@ export default function ActiveWorkout() {
               </div>
             )
           })}
+        </div>
+        <div className="page-footer">
+          <button className="btn btn-secondary btn-full" onClick={finishWorkoutEarly}>
+            Finish without these
+          </button>
         </div>
       </div>
     )
@@ -177,6 +186,32 @@ export default function ActiveWorkout() {
     setWarmupAcknowledged((prev) => ({ ...prev, [exerciseId]: false }))
   }
 
+  const handleMenuSkip = () => {
+    setShowMenu(false)
+    handleSkip()
+  }
+
+  const handleFinishNow = () => {
+    setShowMenu(false)
+    finishWorkoutEarly()
+  }
+
+  const handleDiscard = () => {
+    setShowMenu(false)
+    abandonWorkout()
+    navigate('/')
+  }
+
+  const menu = showMenu && (
+    <WorkoutMenu
+      onClose={() => setShowMenu(false)}
+      onSwap={() => { setShowMenu(false); setShowNotes(true) }}
+      onSkip={handleMenuSkip}
+      onFinish={handleFinishNow}
+      onDiscard={handleDiscard}
+    />
+  )
+
   const adjustWeight = (delta) => {
     const current = parseFloat(weight) || 0
     const next = Math.max(0, Math.round((current + delta) * 10) / 10)
@@ -205,7 +240,9 @@ export default function ActiveWorkout() {
             Home
           </button>
           <div className="nav-title">Warmup</div>
-          <div className="nav-spacer" />
+          <button className="nav-menu-btn" onClick={() => setShowMenu(true)} aria-label="Workout menu">
+            <Ellipsis size={24} strokeWidth={1.75} />
+          </button>
         </div>
 
         {/* Progress dots */}
@@ -241,6 +278,10 @@ export default function ActiveWorkout() {
             </button>
           </div>
         </div>
+        {menu}
+        {showNotes && (
+          <NotesPanel exercise={ex} onClose={() => setShowNotes(false)} />
+        )}
       </div>
     )
   }
@@ -262,8 +303,8 @@ export default function ActiveWorkout() {
         <div className="nav-title">
           {dropsetPhase ? 'Drop set' : `Set ${currentItem.setNumber} / ${currentItem.totalSets}`}
         </div>
-        <button className="nav-action" onClick={() => setShowNotes(true)}>
-          <Info size={22} strokeWidth={1.75} aria-label="Exercise info" />
+        <button className="nav-menu-btn" onClick={() => setShowMenu(true)} aria-label="Workout menu">
+          <Ellipsis size={24} strokeWidth={1.75} />
         </button>
       </div>
 
@@ -459,6 +500,8 @@ export default function ActiveWorkout() {
           nextExerciseId={nextEx?.id}
         />
       )}
+
+      {menu}
 
       {/* Notes Panel */}
       {showNotes && (
