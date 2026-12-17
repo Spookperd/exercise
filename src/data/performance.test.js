@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { exerciseKey, getLastPerformance, getExerciseHistory, parseRepRange, roundToIncrement } from './performance.js'
+import { exerciseKey, getLastPerformance, getExerciseHistory, parseRepRange, roundToIncrement, prefillFor } from './performance.js'
 
 const EX = {
   'press-b1': { id: 'press-b1', name: 'Incline DB Press', variant: null, subs: ['Machine Press', { name: 'Push-up' }] },
@@ -84,5 +84,29 @@ describe('roundToIncrement extra', () => {
   it('supports custom increments', () => {
     expect(roundToIncrement(31.3)).toBe(32.5)
     expect(roundToIncrement(33, 5)).toBe(35)
+  })
+})
+
+describe('prefillFor', () => {
+  const last = {
+    working: [set(1, 30, 9), set(2, 30, 8), set(3, 27.5, 7)],
+    drops: [set(3, 15, 12, true)],
+  }
+  const ex = { dropReps: '8-10' }
+  it('uses the same set number from last time', () => {
+    expect(prefillFor({ ex, last, setNumber: 2 })).toEqual({ weight: 30, reps: 8 })
+  })
+  it('falls back to the last working set when there are more sets today', () => {
+    expect(prefillFor({ ex, last, setNumber: 4 })).toEqual({ weight: 27.5, reps: 7 })
+  })
+  it('falls back to the stored weight with no history', () => {
+    expect(prefillFor({ ex, last: null, setNumber: 1, fallbackWeight: 20 })).toEqual({ weight: 20, reps: '' })
+    expect(prefillFor({ ex, last: null, setNumber: 1 })).toEqual({ weight: '', reps: '' })
+  })
+  it('uses last time drop weight', () => {
+    expect(prefillFor({ ex, last, setNumber: 3, isDrop: true, workingWeight: 40 })).toEqual({ weight: 15, reps: 12 })
+  })
+  it('halves the working weight for a drop with no history, rounded to 2.5', () => {
+    expect(prefillFor({ ex, last: null, setNumber: 1, isDrop: true, workingWeight: 32.5 })).toEqual({ weight: 17.5, reps: 8 })
   })
 })

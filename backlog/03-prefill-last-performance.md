@@ -1,6 +1,6 @@
 # 03 — Prefill last week's weight and reps
 
-**Status:** store done (UI pending)
+**Status:** done (activity-lane UI: set-screen prefill + "Last week" line; overview "last" shown by C)
 
 ## Stefan's feedback
 > When I'm in an exercise, I don't think the data from previous workouts is showing. Ideally I want last week's sets and weight there as the default. Some may have it shown.

@@ -1722,3 +1722,5 @@ body {
   background: none; border: none; color: var(--accent); cursor: pointer;
   min-width: 48px; min-height: 48px; display: flex; align-items: center; justify-content: flex-end;
 }
+.last-line { font-size: 14px; color: var(--text2); margin: -4px 0 4px; line-height: 1.4; }
+.last-line-label { color: var(--text); font-weight: 600; }

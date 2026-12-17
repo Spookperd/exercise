@@ -1,22 +1,39 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useMemo } from 'react'
 import { ChevronLeft, ChevronDown, Ellipsis, Pause } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import useStore from '../store/useStore.js'
 import { EXERCISES, WORKOUTS } from '../data/workouts.js'
+import { exerciseKey, getLastPerformance, prefillFor } from '../data/performance.js'
 import RestTimer from '../components/RestTimer.jsx'
 import NotesPanel from '../components/NotesPanel.jsx'
 import WorkoutComplete from '../components/WorkoutComplete.jsx'
 import WorkoutMenu from '../components/WorkoutMenu.jsx'
 
-function getSuggestedDropWeight(weight) {
-  if (!weight || weight <= 0) return ''
-  const half = weight * 0.5
-  return Math.round(half / 2.5) * 2.5
+function fmtSet(s) {
+  return `${s.weight > 0 ? `${s.weight}kg` : 'BW'} × ${s.reps}${s.rpe ? ` @${s.rpe}` : ''}`
+}
+
+function lastLabel(date) {
+  const days = (Date.now() - date) / 86400000
+  if (days <= 10) return 'Last week'
+  return `Last time (${new Date(date).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })})`
 }
 
 export default function ActiveWorkout() {
   const navigate = useNavigate()
   const session = useStore((s) => s.session)
+
+  // Redirect if no session
+  useEffect(() => {
+    if (!session) navigate('/')
+  }, [session, navigate])
+
+  if (!session) return null
+  return <ActiveSession session={session} />
+}
+
+function ActiveSession({ session }) {
+  const navigate = useNavigate()
   const logSet = useStore((s) => s.logSet)
   const skipExercise = useStore((s) => s.skipExercise)
   const returnParked = useStore((s) => s.returnParked)
@@ -35,14 +52,33 @@ export default function ActiveWorkout() {
   const [showSkipConfirm, setShowSkipConfirm] = useState(false)
   const [showMenu, setShowMenu] = useState(false)
 
-  // Redirect if no session
-  useEffect(() => {
-    if (!session) {
-      navigate('/')
-    }
-  }, [session, navigate])
+  const history = useStore((s) => s.history)
 
-  if (!session) return null
+  // ─── Prefill inputs from last performance (ticket 03) ────────
+  const cur = session.queue[session.queueIndex]
+  const curEx = cur ? EXERCISES[cur.exerciseId] : null
+  const curSub = cur ? session.substitutions[cur.exerciseId] : undefined
+  const curKey = curEx ? exerciseKey(curEx, curSub) : ''
+  const last = useMemo(() => (curKey ? getLastPerformance(history, curKey) : null), [history, curKey])
+  const fillKey = cur
+    ? `${cur.exerciseId}|${curSub ?? ''}|${cur.setNumber}|${session.dropsetPhase ? 'd' : 'w'}`
+    : ''
+  const [filledFor, setFilledFor] = useState('')
+  if (fillKey && fillKey !== filledFor) {
+    setFilledFor(fillKey)
+    const done = (session.logs[cur.exerciseId] || []).filter((l) => !l.isDropset)
+    const p = prefillFor({
+      ex: curEx,
+      last,
+      setNumber: cur.setNumber,
+      isDrop: session.dropsetPhase,
+      workingWeight: done.length ? done[done.length - 1].weight : 0,
+      fallbackWeight: exerciseDefaults[cur.exerciseId]?.weight || 0,
+    })
+    setWeight(p.weight === '' ? '' : String(p.weight))
+    setReps(p.reps === '' ? '' : String(p.reps))
+    setRpe('')
+  }
 
   const { queue, queueIndex, parkedExercises, substitutions, logs, dropsetPhase, restingUntil, completedAt } = session
 
@@ -115,15 +151,6 @@ export default function ActiveWorkout() {
   const subIndex = substitutions[exerciseId]
   const displayName = subIndex !== undefined && ex.subs[subIndex] ? ex.subs[subIndex] : ex.name
 
-  // ─── Pre-fill weight on exercise change ──────────────────────
-  const lastWeight = exerciseDefaults[exerciseId]?.weight
-  const initialWeight = dropsetPhase
-    ? getSuggestedDropWeight(lastWeight || parseFloat(weight) || 0)
-    : (lastWeight ? String(lastWeight) : '')
-
-  // Use effect to prefill when exercise/set changes
-  // (we do this imperatively below via key trick)
-
   // ─── Warmup check ────────────────────────────────────────────
   const needsWarmup =
     !dropsetPhase &&
@@ -166,15 +193,11 @@ export default function ActiveWorkout() {
   }
 
   const handleLogSet = () => {
-    if (!weight && !rpe) return
+    if (!weight && !reps) return
     const w = parseFloat(weight) || 0
     const r = parseInt(reps) || 0
     const rpeVal = parseFloat(rpe) || null
     logSet(w, r, rpeVal)
-    // Clear inputs for next set
-    setWeight('')
-    setReps('')
-    setRpe('')
   }
 
   const handleSkip = () => {
@@ -288,10 +311,6 @@ export default function ActiveWorkout() {
 
   // ─── Main Set Logging Screen ─────────────────────────────────
 
-  // Pre-fill weight if empty and we have a default
-  const effectiveWeight = weight !== '' ? weight : (dropsetPhase ? String(initialWeight) : (lastWeight ? String(lastWeight) : ''))
-  const displayWeight = weight
-
   return (
     <div className="page">
       {/* Nav */}
@@ -365,6 +384,16 @@ export default function ActiveWorkout() {
           </div>
         </div>
 
+        {/* Last time */}
+        {last && (
+          <div className="last-line">
+            <span className="last-line-label">{lastLabel(last.date)}</span>{' '}
+            {dropsetPhase
+              ? (last.drops.length ? last.drops.map(fmtSet).join(', ') : 'no drop set')
+              : last.working.map(fmtSet).join(', ')}
+          </div>
+        )}
+
         {/* Inputs */}
         <div className="input-row" style={{ marginTop: 16 }}>
           {/* Weight */}
@@ -376,8 +405,8 @@ export default function ActiveWorkout() {
                 className="big-input"
                 type="number"
                 inputMode="decimal"
-                placeholder={dropsetPhase ? String(initialWeight || '') : '0'}
-                value={displayWeight}
+                placeholder="0"
+                value={weight}
                 onChange={(e) => setWeight(e.target.value)}
               />
               <button className="stepper-btn" onClick={() => adjustWeight(2.5)}>+</button>
@@ -426,7 +455,7 @@ export default function ActiveWorkout() {
         {/* Previous sets for this exercise */}
         {logs[exerciseId] && logs[exerciseId].length > 0 && (
           <div style={{ marginTop: 20 }}>
-            <div className="section-title" style={{ marginTop: 0 }}>Previous sets</div>
+            <div className="section-title" style={{ marginTop: 0 }}>This session</div>
             <div className="card" style={{ padding: '8px 12px' }}>
               {logs[exerciseId].map((s, i) => (
                 <div key={i} className="set-row">

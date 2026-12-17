@@ -102,3 +102,26 @@ export function roundToIncrement(w, inc = 2.5) {
   if (!Number.isFinite(w)) return 0
   return Math.round(w / inc) * inc
 }
+
+const lastOf = (arr) => (arr && arr.length ? arr[arr.length - 1] : null)
+
+/**
+ * Values to put in the weight/reps inputs for a set (ticket 03).
+ *  - Working set n: last session's set n, else its last working set, else `fallbackWeight`.
+ *  - Drop set: last session's drop, else 50% of `workingWeight` rounded to 2.5.
+ * `last` is the result of getLastPerformance (or null). Returns { weight, reps }; '' = unknown.
+ */
+export function prefillFor({ ex, last, setNumber, isDrop = false, workingWeight = 0, fallbackWeight = 0 }) {
+  if (isDrop) {
+    const drops = last?.drops || []
+    const d = drops.find((s) => s.setNumber === setNumber) || lastOf(drops)
+    if (d) return { weight: d.weight, reps: d.reps || '' }
+    const half = workingWeight > 0 ? roundToIncrement(workingWeight * 0.5, 2.5) : ''
+    const range = parseRepRange(ex?.dropReps)
+    return { weight: half, reps: range ? range.min : '' }
+  }
+  const working = last?.working || []
+  const s = working.find((x) => x.setNumber === setNumber) || lastOf(working)
+  if (s) return { weight: s.weight, reps: s.reps || '' }
+  return { weight: fallbackWeight > 0 ? fallbackWeight : '', reps: '' }
+}
