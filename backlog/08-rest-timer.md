@@ -1,6 +1,6 @@
 # 08 — Rest timer fixes
 
-**Status:** store done; RestTimer.jsx done; ActiveWorkout wiring pending
+**Status:** done (rest overlay rendered above every branch with lastLogged, onUndo, nextSet incl. warm-up ramp)
 
 
 ## Problems

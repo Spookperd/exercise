@@ -131,8 +131,51 @@ function ActiveSession({ session }) {
     }
   }
 
-  const { queue, queueIndex, parkedExercises, substitutions, logs, dropsetPhase, restingUntil } = session
+  const { queue, queueIndex, parkedExercises, substitutions, logs, dropsetPhase } = session
   const workout = WORKOUTS.find((w) => w.id === session.workoutId)
+
+  const handleUndo = () => {
+    const removed = undoLastSet()
+    setToast(null)
+    if (removed) {
+      keepNext.current = true
+      setWeight(String(removed.weight))
+      setReps(String(removed.reps))
+      setRpe(removed.rpe ? String(removed.rpe) : '')
+    }
+  }
+
+  // ─── Rest timer overlay (rendered above every branch, ticket 08) ──
+  const isResting = !!(session.restingUntil && session.restingUntil > Date.now()) && !session.endedEarly
+  let lastLogged = null
+  for (const entries of Object.values(session.logs)) {
+    for (const e of entries) if (!lastLogged || (e.timestamp || 0) >= (lastLogged.timestamp || 0)) lastLogged = e
+  }
+  let nextSetInfo
+  if (cur && curEx) {
+    const nTop = last?.working?.length ? Math.max(...last.working.map((x) => x.weight || 0)) : 0
+    const nRamp =
+      !session.dropsetPhase && cur.setNumber === 1 && !warmupAcknowledged[cur.exerciseId]
+        ? warmupRamp(curEx.warmupSets, nTop, curEx.increment || 2.5)
+        : []
+    nextSetInfo = {
+      name: titleFor(curEx, curSub),
+      setNumber: cur.setNumber,
+      totalSets: cur.totalSets,
+      weight: parseFloat(weight) > 0 ? fmtNum(parseFloat(weight)) : null,
+      reps: parseInt(reps) > 0 ? parseInt(reps) : null,
+      warmup: nRamp.length ? nRamp.map((r) => `${fmtNum(r.weight)} × ${r.reps}`).join(', ') : null,
+    }
+  }
+  const restOverlay = isResting && (
+    <RestTimer
+      restingUntil={session.restingUntil}
+      nextExerciseId={cur?.exerciseId}
+      lastLogged={lastLogged ? { weight: lastLogged.weight, reps: lastLogged.reps } : undefined}
+      onUndo={handleUndo}
+      nextSet={nextSetInfo}
+    />
+  )
 
   // ─── Workout Complete ────────────────────────────────────────
   if (session.endedEarly || (queueIndex >= queue.length && parkedExercises.length === 0)) {
@@ -191,6 +234,7 @@ function ActiveSession({ session }) {
             Finish without these
           </button>
         </div>
+        {restOverlay}
       </div>
     )
   }
@@ -210,13 +254,6 @@ function ActiveSession({ session }) {
     currentItem.setNumber === 1 &&
     !warmupAcknowledged[exerciseId]
 
-  // ─── Rest Timer ──────────────────────────────────────────────
-  const isResting = restingUntil && restingUntil > Date.now()
-
-  // Get next exercise for rest timer
-  const nextItem = queue[queueIndex]
-  const nextEx = nextItem ? EXERCISES[nextItem.exerciseId] : null
-
   // ─── Handlers ────────────────────────────────────────────────
   const handleAcknowledgeWarmup = () => {
     setWarmupAcknowledged((prev) => ({ ...prev, [exerciseId]: true }))
@@ -230,17 +267,10 @@ function ActiveSession({ session }) {
     const w = parseFloat(weight) || 0
     const rpeVal = parseFloat(rpe) || null
     logSet(w, repsValue, rpeVal)
-    setToast({ until: Date.now() + 5000, label: `${w > 0 ? `${w}kg` : 'BW'} × ${repsValue}` })
-  }
-
-  const handleUndo = () => {
-    const removed = undoLastSet()
-    setToast(null)
-    if (removed) {
-      keepNext.current = true
-      setWeight(String(removed.weight))
-      setReps(String(removed.reps))
-      setRpe(removed.rpe ? String(removed.rpe) : '')
+    // The rest overlay carries Undo when there is a rest; otherwise show a short toast.
+    const entersDrop = !dropsetPhase && ex.isDropset && (!ex.lastSetOnly || currentItem.setNumber === currentItem.totalSets)
+    if (currentItem.restAfter <= 0 || entersDrop) {
+      setToast({ until: Date.now() + 3000, label: `${w > 0 ? `${fmtNum(w)} kg` : 'BW'} × ${repsValue}` })
     }
   }
 
@@ -396,6 +426,7 @@ function ActiveSession({ session }) {
 
         {menu}
         {sheets}
+        {restOverlay}
         {showNotes && (
           <NotesPanel exercise={ex} onClose={() => setShowNotes(false)} />
         )}
@@ -579,12 +610,7 @@ function ActiveSession({ session }) {
         />
       )}
 
-      {isResting && (
-        <RestTimer
-          restingUntil={restingUntil}
-          nextExerciseId={nextEx?.id}
-        />
-      )}
+      {restOverlay}
 
       {showNotes && (
         <NotesPanel exercise={ex} onClose={() => setShowNotes(false)} />
