@@ -1724,3 +1724,30 @@ body {
 }
 .last-line { font-size: 14px; color: var(--text2); margin: -4px 0 4px; line-height: 1.4; }
 .last-line-label { color: var(--text); font-weight: 600; }
+.stepper-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.stepper-value { flex: 1; display: flex; align-items: baseline; justify-content: center; gap: 6px; min-width: 0; }
+.stepper-input {
+  width: 100%; max-width: 140px; min-width: 0; background: none; border: none; outline: none;
+  color: var(--text); font: inherit; font-size: 40px; font-weight: 760; font-stretch: 118%;
+  font-variant-numeric: tabular-nums; letter-spacing: -0.02em; text-align: right; padding: 0;
+}
+.stepper-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--radius-sm); }
+.stepper-unit { font-size: 17px; color: var(--text2); min-width: 40px; }
+.rpe-chips { display: flex; align-items: center; gap: 8px; }
+.rpe-chips-label { font-size: 15px; color: var(--text2); width: 44px; }
+.rpe-chip {
+  flex: 1; min-height: 48px; border-radius: var(--radius); border: 1.5px solid var(--line);
+  background: var(--surface2); color: var(--text); font: inherit; font-size: 20px; font-weight: 700; cursor: pointer;
+}
+.rpe-chip.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.undo-toast {
+  position: fixed; left: 16px; right: 16px; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 80;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: var(--text); color: var(--bg); padding: 4px 8px 4px 16px; border-radius: var(--radius);
+  font-size: 15px; box-shadow: var(--sheet-shadow);
+}
+.undo-toast button {
+  background: none; border: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer;
+  min-height: 48px; padding: 0 12px; display: flex; align-items: center; gap: 6px; text-decoration: underline;
+}
+.set-row-btn { width: 100%; background: none; border: none; color: inherit; font: inherit; text-align: left; cursor: pointer; min-height: 48px; }

@@ -1,6 +1,6 @@
 # 07 — Smarter steppers and set inputs
 
-**Status:** store done (UI pending)
+**Status:** done
 
 ## Stefan's feedback
 > Reps: if you click plus, it should go straight to the minimum of the rep range.

@@ -1,13 +1,14 @@
-import React, { useState, useEffect, useMemo } from 'react'
-import { ChevronLeft, ChevronDown, Ellipsis, Pause } from 'lucide-react'
+import React, { useState, useEffect, useMemo, useRef } from 'react'
+import { ChevronLeft, ChevronDown, Ellipsis, Pause, Undo2 } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import useStore from '../store/useStore.js'
 import { EXERCISES, WORKOUTS } from '../data/workouts.js'
-import { exerciseKey, getLastPerformance, prefillFor } from '../data/performance.js'
+import { exerciseKey, getLastPerformance, prefillFor, parseRepRange } from '../data/performance.js'
 import RestTimer from '../components/RestTimer.jsx'
 import NotesPanel from '../components/NotesPanel.jsx'
 import WorkoutComplete from '../components/WorkoutComplete.jsx'
 import WorkoutMenu from '../components/WorkoutMenu.jsx'
+import SetEditSheet from '../components/SetEditSheet.jsx'
 
 function fmtSet(s) {
   return `${s.weight > 0 ? `${s.weight}kg` : 'BW'} × ${s.reps}${s.rpe ? ` @${s.rpe}` : ''}`
@@ -35,6 +36,7 @@ export default function ActiveWorkout() {
 function ActiveSession({ session }) {
   const navigate = useNavigate()
   const logSet = useStore((s) => s.logSet)
+  const undoLastSet = useStore((s) => s.undoLastSet)
   const skipExercise = useStore((s) => s.skipExercise)
   const returnParked = useStore((s) => s.returnParked)
   const skipRestTimer = useStore((s) => s.skipRestTimer)
@@ -51,8 +53,17 @@ function ActiveSession({ session }) {
   const [showCue, setShowCue] = useState(false)
   const [showSkipConfirm, setShowSkipConfirm] = useState(false)
   const [showMenu, setShowMenu] = useState(false)
+  const [editing, setEditing] = useState(null) // { exerciseId, index }
+  const [toast, setToast] = useState(null) // { until }
+  const keepNext = useRef(false)
 
   const history = useStore((s) => s.history)
+
+  useEffect(() => {
+    if (!toast) return
+    const t = setTimeout(() => setToast(null), Math.max(0, toast.until - Date.now()))
+    return () => clearTimeout(t)
+  }, [toast])
 
   // ─── Prefill inputs from last performance (ticket 03) ────────
   const cur = session.queue[session.queueIndex]
@@ -66,18 +77,32 @@ function ActiveSession({ session }) {
   const [filledFor, setFilledFor] = useState('')
   if (fillKey && fillKey !== filledFor) {
     setFilledFor(fillKey)
+    const [prevEx, prevSub, , prevPhase] = filledFor.split('|')
+    const sameExercise = prevEx === cur.exerciseId && prevSub === String(curSub ?? '')
+    const phase = session.dropsetPhase ? 'd' : 'w'
     const done = (session.logs[cur.exerciseId] || []).filter((l) => !l.isDropset)
-    const p = prefillFor({
-      ex: curEx,
-      last,
-      setNumber: cur.setNumber,
-      isDrop: session.dropsetPhase,
-      workingWeight: done.length ? done[done.length - 1].weight : 0,
-      fallbackWeight: exerciseDefaults[cur.exerciseId]?.weight || 0,
-    })
-    setWeight(p.weight === '' ? '' : String(p.weight))
-    setReps(p.reps === '' ? '' : String(p.reps))
+    const lastWorking = done.length ? done[done.length - 1] : null
     setRpe('')
+    if (keepNext.current) {
+      // undo: the inputs were restored by the handler
+      keepNext.current = false
+    } else if (sameExercise && prevPhase === phase) {
+      // next set of the same exercise: keep what is in the inputs
+    } else if (sameExercise && phase === 'w' && lastWorking) {
+      setWeight(String(lastWorking.weight))
+      setReps(String(lastWorking.reps))
+    } else {
+      const p = prefillFor({
+        ex: curEx,
+        last,
+        setNumber: cur.setNumber,
+        isDrop: session.dropsetPhase,
+        workingWeight: lastWorking ? lastWorking.weight : 0,
+        fallbackWeight: exerciseDefaults[cur.exerciseId]?.weight || 0,
+      })
+      setWeight(p.weight === '' ? '' : String(p.weight))
+      setReps(p.reps === '' ? '' : String(p.reps))
+    }
   }
 
   const { queue, queueIndex, parkedExercises, substitutions, logs, dropsetPhase, restingUntil, completedAt } = session
@@ -192,20 +217,31 @@ function ActiveSession({ session }) {
     setWarmupAcknowledged((prev) => ({ ...prev, [exerciseId]: true }))
   }
 
+  const repsValue = parseInt(reps) || 0
+  const canLog = repsValue > 0
+
   const handleLogSet = () => {
-    if (!weight && !reps) return
+    if (!canLog) return
     const w = parseFloat(weight) || 0
-    const r = parseInt(reps) || 0
     const rpeVal = parseFloat(rpe) || null
-    logSet(w, r, rpeVal)
+    logSet(w, repsValue, rpeVal)
+    setToast({ until: Date.now() + 5000, label: `${w > 0 ? `${w}kg` : 'BW'} × ${repsValue}` })
+  }
+
+  const handleUndo = () => {
+    const removed = undoLastSet()
+    setToast(null)
+    if (removed) {
+      keepNext.current = true
+      setWeight(String(removed.weight))
+      setReps(String(removed.reps))
+      setRpe(removed.rpe ? String(removed.rpe) : '')
+    }
   }
 
   const handleSkip = () => {
     setShowSkipConfirm(false)
     skipExercise()
-    setWeight('')
-    setReps('')
-    setRpe('')
     setWarmupAcknowledged((prev) => ({ ...prev, [exerciseId]: false }))
   }
 
@@ -235,22 +271,24 @@ function ActiveSession({ session }) {
     />
   )
 
-  const adjustWeight = (delta) => {
-    const current = parseFloat(weight) || 0
-    const next = Math.max(0, Math.round((current + delta) * 10) / 10)
+  const increment = ex.increment || 2.5
+  const repRange = parseRepRange(dropsetPhase ? ex.dropReps : ex.reps)
+
+  const adjustWeight = (dir) => {
+    const typed = parseFloat(weight)
+    const loggedNow = (logs[exerciseId] || []).filter((l) => !l.isDropset)
+    const base = Number.isFinite(typed) ? typed : (loggedNow.length ? loggedNow[loggedNow.length - 1].weight : 0)
+    const next = Math.max(0, Math.round((base + dir * increment) * 100) / 100)
     setWeight(String(next))
   }
 
-  const adjustReps = (delta) => {
-    const current = parseInt(reps) || 0
-    const next = Math.max(0, current + delta)
-    setReps(String(next))
-  }
-
-  const adjustRpe = (delta) => {
-    const current = parseFloat(rpe) || 5
-    const next = Math.max(1, Math.min(10, Math.round((current + delta) * 2) / 2))
-    setRpe(String(next))
+  const adjustReps = (dir) => {
+    if (reps === '' || repsValue === 0) {
+      if (dir > 0) setReps(String(repRange ? repRange.min : 1))
+      else if (repRange) setReps(String(repRange.max))
+      return
+    }
+    setReps(String(Math.max(0, repsValue + dir)))
   }
 
   // ─── Warmup Screen ───────────────────────────────────────────
@@ -400,16 +438,17 @@ function ActiveSession({ session }) {
           <div className="input-group">
             <div className="input-label">Weight (kg)</div>
             <div className="big-input-wrapper">
-              <button className="stepper-btn" onClick={() => adjustWeight(-2.5)}>−</button>
+              <button className="stepper-btn" onClick={() => adjustWeight(-1)} aria-label="Less weight">−</button>
               <input
                 className="big-input"
                 type="number"
                 inputMode="decimal"
                 placeholder="0"
                 value={weight}
+                onFocus={(e) => e.target.select()}
                 onChange={(e) => setWeight(e.target.value)}
               />
-              <button className="stepper-btn" onClick={() => adjustWeight(2.5)}>+</button>
+              <button className="stepper-btn" onClick={() => adjustWeight(1)} aria-label="More weight">+</button>
             </div>
           </div>
 
@@ -417,38 +456,35 @@ function ActiveSession({ session }) {
           <div className="input-group">
             <div className="input-label">Reps</div>
             <div className="big-input-wrapper">
-              <button className="stepper-btn" onClick={() => adjustReps(-1)}>−</button>
+              <button className="stepper-btn" onClick={() => adjustReps(-1)} aria-label="Fewer reps">−</button>
               <input
                 className="big-input"
                 type="number"
                 inputMode="numeric"
                 placeholder="0"
                 value={reps}
+                onFocus={(e) => e.target.select()}
                 onChange={(e) => setReps(e.target.value)}
               />
-              <button className="stepper-btn" onClick={() => adjustReps(1)}>+</button>
+              <button className="stepper-btn" onClick={() => adjustReps(1)} aria-label="More reps">+</button>
             </div>
           </div>
         </div>
 
         {/* RPE */}
         <div className="rpe-section">
-          <div className="input-label" style={{ marginBottom: 8 }}>RPE (optional)</div>
-          <div className="rpe-row">
-            <button className="stepper-btn btn-sm" style={{ width: 36, height: 36 }} onClick={() => adjustRpe(-0.5)}>−</button>
-            <input
-              className="rpe-input-small"
-              type="number"
-              inputMode="decimal"
-              min="1"
-              max="10"
-              step="0.5"
-              placeholder={ex.rpe}
-              value={rpe}
-              onChange={(e) => setRpe(e.target.value)}
-            />
-            <button className="stepper-btn btn-sm" style={{ width: 36, height: 36 }} onClick={() => adjustRpe(0.5)}>+</button>
-            <span style={{ fontSize: 13, color: 'var(--text3)', marginLeft: 8 }}>Target: {ex.rpe}</span>
+          <div className="rpe-chips" role="group" aria-label="RPE, optional">
+            <span className="rpe-chips-label">RPE</span>
+            {[7, 8, 9, 10].map((v) => (
+              <button
+                key={v}
+                className={`rpe-chip${String(v) === rpe ? ' active' : ''}`}
+                aria-pressed={String(v) === rpe}
+                onClick={() => setRpe(String(v) === rpe ? '' : String(v))}
+              >
+                {v}
+              </button>
+            ))}
           </div>
         </div>
 
@@ -458,7 +494,7 @@ function ActiveSession({ session }) {
             <div className="section-title" style={{ marginTop: 0 }}>This session</div>
             <div className="card" style={{ padding: '8px 12px' }}>
               {logs[exerciseId].map((s, i) => (
-                <div key={i} className="set-row">
+                <button key={i} className="set-row set-row-btn" onClick={() => setEditing({ exerciseId, index: i })} aria-label={`Edit set ${i + 1}`}>
                   <span className="set-num">#{i + 1}</span>
                   <span className="set-weight">
                     {s.weight > 0 ? `${s.weight}kg` : 'BW'}
@@ -466,7 +502,7 @@ function ActiveSession({ session }) {
                   <span className="set-reps">× {s.reps} reps</span>
                   {s.rpe && <span className="set-rpe">RPE {s.rpe}</span>}
                   {s.isDropset && <span className="set-dropset-badge">Drop</span>}
-                </div>
+                </button>
               ))}
             </div>
           </div>
@@ -477,6 +513,7 @@ function ActiveSession({ session }) {
           <button
             className="btn btn-primary btn-full"
             onClick={handleLogSet}
+            disabled={!canLog}
           >
             {dropsetPhase ? 'Log drop set' : 'Log set'}
           </button>
@@ -531,6 +568,23 @@ function ActiveSession({ session }) {
       )}
 
       {menu}
+
+      {toast && toast.until > Date.now() && (
+        <div className="undo-toast" role="status">
+          <span>Logged {toast.label}</span>
+          <button onClick={handleUndo}><Undo2 size={18} strokeWidth={1.75} aria-hidden="true" />Undo</button>
+        </div>
+      )}
+
+      {editing && logs[editing.exerciseId]?.[editing.index] && (
+        <SetEditSheet
+          exerciseId={editing.exerciseId}
+          index={editing.index}
+          entry={logs[editing.exerciseId][editing.index]}
+          increment={EXERCISES[editing.exerciseId]?.increment || 2.5}
+          onClose={() => setEditing(null)}
+        />
+      )}
 
       {/* Notes Panel */}
       {showNotes && (
