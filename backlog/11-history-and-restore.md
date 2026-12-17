@@ -18,3 +18,5 @@
 ## Done when
 - Clearing site data and tapping Restore brings back full history, and prefill works again.
 - Any exercise's progress over time is visible in two taps.
+
+done by D: UI parts (device-locale dates, Export CSV, Restore button if store action exists, skipped shown). Exercises tab not done.

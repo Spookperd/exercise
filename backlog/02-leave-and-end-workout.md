@@ -23,3 +23,5 @@
 - Home works mid-workout, and Resume brings you back to the same set.
 - A workout can be finished or discarded at any point.
 - A workout with skipped exercises can be finished without doing them.
+
+done by D: Home only redirects on cold start (module flag).

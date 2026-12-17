@@ -1469,3 +1469,55 @@ body {
   background-color: var(--accent);
   color: var(--on-accent);
 }
+
+/* ===== Home/Settings/History (ticket D) ===== */
+.home-d-header { display: flex; align-items: center; justify-content: space-between; padding-right: 8px; }
+.home-d-actions { display: flex; gap: 0; }
+.home-d-card { padding: 8px 0; }
+.home-d-name { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
+.home-d-meta { font-size: 15px; color: var(--text2); margin-top: 4px; }
+.home-d-list { margin-top: 16px; }
+.home-d-item { padding: 12px 0; border-top: 1px solid var(--line); font-size: 15px; color: var(--text); }
+.resume-banner {
+  display: flex; align-items: center; justify-content: space-between; width: 100%;
+  min-height: 48px; padding: 12px 16px; margin-bottom: 12px; text-align: left;
+  background: var(--accent-soft); border: 1px solid var(--accent); border-radius: var(--radius);
+  color: var(--text); font-family: inherit; cursor: pointer;
+}
+.resume-banner-title { display: block; font-size: 15px; font-weight: 600; }
+.resume-banner-meta { display: block; font-size: 13px; color: var(--text2); margin-top: 2px; }
+.resume-banner-action { font-size: 15px; font-weight: 600; color: var(--accent); }
+.settings-d-gap { margin-top: 16px; }
+.settings-d-btn {
+  width: 100%; min-height: 48px; border: none; border-radius: 0; font-family: inherit;
+  text-align: left; color: var(--text); cursor: pointer;
+}
+.settings-d-btn:disabled { opacity: 0.5; cursor: default; }
+.switch {
+  position: relative; width: 52px; height: 32px; border: none; border-radius: var(--radius-pill);
+  background: var(--surface2); cursor: pointer; padding: 0; flex-shrink: 0;
+}
+.switch.on { background: var(--accent); }
+.switch-knob {
+  position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--surface); transition: transform 0.15s;
+}
+.switch.on .switch-knob { transform: translateX(20px); background: var(--on-accent); }
+.history-d-chevron { color: var(--text3); transition: transform 0.15s; flex-shrink: 0; }
+.history-d-chevron.open { transform: rotate(180deg); }
+.history-d-exname {
+  display: block; min-height: 48px; padding: 0; border: none; background: none; text-align: left;
+  font-family: inherit; font-size: 15px; font-weight: 600; color: var(--text); cursor: pointer;
+}
+.history-d-skipped { font-size: 14px; color: var(--warn); padding: 8px 0; }
+.history-d-delete {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px;
+  padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; color: var(--text2);
+}
+.history-d-textbtn {
+  min-height: 48px; padding: 0; border: none; background: none; font-family: inherit;
+  font-size: 15px; color: var(--danger); cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+  .history-d-chevron, .switch-knob { transition: none; }
+}

@@ -37,3 +37,5 @@ Source: the gym-floor UX review. Apply after ticket 13 (tokens). Each section is
 
 ## Done when
 Each bullet is done or explicitly dropped. Screenshots of each screen in both themes at 375×667.
+
+done by D: Home, History, Settings sections (Export CSV, restore button, skipped display, delete inside expanded session). Not done: Settings sync status row; Exercises tab/sparkline.

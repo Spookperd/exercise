@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { ChevronLeft } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import useStore from '../store/useStore.js'
+import { EXERCISES } from '../data/workouts.js'
 
 const ROTATION_NAMES = ['Full Body', 'Upper', 'Lower']
 
@@ -17,7 +18,45 @@ export default function Settings() {
 
   const [showClearConfirm, setShowClearConfirm] = useState(false)
 
-  const store = useStore.getState()
+  const restSound = useStore((s) => s.restSound)
+  const soundOn = restSound !== false
+  const canRestore = typeof useStore.getState().restoreFromSheet === 'function'
+  const [restoreMsg, setRestoreMsg] = useState('')
+  const [restoring, setRestoring] = useState(false)
+
+  const handleRestore = async () => {
+    setRestoring(true)
+    setRestoreMsg('')
+    try {
+      const res = await useStore.getState().restoreFromSheet()
+      const n = res?.added ?? 0
+      setRestoreMsg(n === 0 ? 'Nothing new to restore' : `Restored ${n} workout${n !== 1 ? 's' : ''}`)
+    } catch {
+      setRestoreMsg('Could not reach the sheet')
+    }
+    setRestoring(false)
+  }
+
+  const handleExport = () => {
+    const rows = [['date', 'workout', 'exercise', 'set', 'weight_kg', 'reps', 'rpe', 'dropset']]
+    const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`
+    for (const s of history) {
+      const date = new Date(s.startedAt || s.date || 0).toISOString()
+      for (const [exId, sets] of Object.entries(s.logs || {})) {
+        const ex = EXERCISES[exId]
+        const sub = s.substitutions?.[exId]
+        const nm = sub !== undefined && ex?.subs?.[sub] ? ex.subs[sub] : ex?.name || exId
+        sets.forEach((st, i) => rows.push([date, s.workoutId, nm, st.setNumber ?? i + 1, st.weight, st.reps, st.rpe, st.isDropset ? 'yes' : '']))
+      }
+    }
+    const csv = rows.map((r) => r.map(q).join(',')).join('\n')
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }))
+    const a = document.createElement('a')
+    a.href = url
+    a.download = 'poosh-history.csv'
+    a.click()
+    URL.revokeObjectURL(url)
+  }
 
   const handleResetRotation = () => {
     useStore.setState({ workoutRotation: 0 })
@@ -56,6 +95,21 @@ export default function Settings() {
               {label}
             </button>
           ))}
+        </div>
+
+        <div className="settings-section settings-d-gap">
+          <div className="settings-row">
+            <span className="settings-row-label">Rest timer sound</span>
+            <button
+              role="switch"
+              aria-checked={soundOn}
+              aria-label="Rest timer sound"
+              className={`switch${soundOn ? ' on' : ''}`}
+              onClick={() => useStore.setState({ restSound: !soundOn })}
+            >
+              <span className="switch-knob" />
+            </button>
+          </div>
         </div>
 
         {/* Program Settings */}
@@ -110,6 +164,18 @@ export default function Settings() {
             <span className="settings-row-label">Workouts logged</span>
             <span className="settings-row-value">{history.length}</span>
           </div>
+
+          {canRestore && (
+            <button className="settings-row settings-d-btn" disabled={restoring} onClick={handleRestore}>
+              <span className="settings-row-label" style={{ color: 'var(--accent)' }}>
+                {restoring ? 'Restoring…' : 'Restore from Google Sheet'}
+              </span>
+              {restoreMsg && <span className="settings-row-value">{restoreMsg}</span>}
+            </button>
+          )}
+          <button className="settings-row settings-d-btn" disabled={history.length === 0} onClick={handleExport}>
+            <span className="settings-row-label" style={{ color: 'var(--accent)' }}>Export CSV</span>
+          </button>
 
           <div
             className="settings-row"
