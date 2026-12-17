@@ -2,6 +2,8 @@
 
 **Status:** todo
 
+Overview: done by C
+
 Source: the gym-floor UX review. Apply after ticket 13 (tokens). Each section is a separate file, so they can be split across agents.
 
 ## Home (`Home.jsx`)
