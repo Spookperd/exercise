@@ -99,7 +99,7 @@ export default function RestTimer({ restingUntil, nextExerciseId, lastLogged, on
     if (!ex) return ''
     const subIndex = session?.substitutions?.[ex.id]
     if (subIndex !== undefined && ex.subs?.[subIndex]) return ex.subs[subIndex]
-    return ex.name
+    return `${ex.name}${ex.variant ? ` (${ex.variant})` : ''}`
   }
 
   const shown = stale.current ? 0 : remaining
@@ -113,7 +113,8 @@ export default function RestTimer({ restingUntil, nextExerciseId, lastLogged, on
         `Set ${nextSet.setNumber}/${nextSet.totalSets}`,
         nextSet.weight != null && nextSet.reps != null
           ? `${nextSet.weight} kg × ${nextSet.reps}`
-          : nextSet.reps != null ? `${nextSet.reps} reps` : null,
+          : nextSet.reps != null ? `${nextSet.reps} reps`
+          : nextSet.repRange ? `${nextSet.repRange} reps` : null,
       ].filter(Boolean).join(' · ')
     : null
 

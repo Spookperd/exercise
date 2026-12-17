@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 
 const W = 320
 const H = 180
-const PAD = { l: 8, r: 8, t: 34, b: 26 }
+const PAD = { l: 48, r: 8, t: 34, b: 26 }
 
 const fmt = (n) => (Number.isInteger(n) ? String(n) : String(+n.toFixed(2)))
 
@@ -17,7 +17,7 @@ export function shapeChartPoints(sessions, width = W, height = H, pad = PAD) {
   const ih = height - pad.t - pad.b
   const n = sessions.length
   const points = sessions.map((s, i) => ({
-    x: pad.l + (n === 1 ? iw / 2 : (i / (n - 1)) * iw),
+    x: n === 1 ? width / 2 : pad.l + (i / (n - 1)) * iw,
     y: max === min ? pad.t + ih / 2 : pad.t + ih - ((s.topWeight - min) / span) * ih,
     session: s,
     n: i + 1,
@@ -58,9 +58,9 @@ export default function ProgressChart({ sessions }) {
     >
       <polygon className="progress-chart-area" points={area} />
       {points.length > 1 && <polyline className="progress-chart-line" points={line} />}
-      <text className="progress-chart-label" x={PAD.l} y={PAD.t - 8}>{fmt(max)} kg</text>
+      <text className="progress-chart-label" x={4} y={PAD.t + 4}>{fmt(max)} kg</text>
       {min !== max && (
-        <text className="progress-chart-label" x={PAD.l} y={base - 6}>{fmt(min)} kg</text>
+        <text className="progress-chart-label" x={4} y={base + 4}>{fmt(min)} kg</text>
       )}
       {labelIdx.map((i) => (
         <text key={i} className="progress-chart-label" x={points[i].x} y={H - 8} textAnchor="middle">

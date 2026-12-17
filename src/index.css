@@ -1772,7 +1772,7 @@ body {
 }
 /* bigger hit area without changing layout */
 .tap { position: relative; }
-.tap::after { content: ''; position: absolute; inset: -12px -4px; }
+.tap::after { content: ''; position: absolute; inset: -14px -4px; }
 .set-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .set-name {
   background: none; border: none; padding: 0; color: var(--text); font: inherit;
@@ -1880,3 +1880,4 @@ button.hero-row { cursor: pointer; }
 }
 .settings-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .exlist-meta { display: block; font-size: 13px; color: var(--text3); margin-top: 2px; }
+.switch::after { content: ''; position: absolute; inset: -8px 0; }

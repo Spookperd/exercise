@@ -219,6 +219,7 @@ function ActiveSession({ session, onSave }) {
       totalSets: cur.totalSets,
       weight: parseFloat(weight) > 0 ? fmtNum(parseFloat(weight)) : null,
       reps: parseInt(reps) > 0 ? parseInt(reps) : null,
+      repRange: session.dropsetPhase ? curEx.dropReps : curEx.reps,
       warmup: nRamp.length ? nRamp.map((r) => `${fmtNum(r.weight)} × ${r.reps}`).join(', ') : null,
     }
   }
