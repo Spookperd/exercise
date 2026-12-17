@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { exerciseKey, getLastPerformance, getExerciseHistory, parseRepRange, roundToIncrement, prefillFor } from './performance.js'
+import { exerciseKey, getLastPerformance, getExerciseHistory, parseRepRange, roundToIncrement, prefillFor, getTarget, targetForSet } from './performance.js'
 
 const EX = {
   'press-b1': { id: 'press-b1', name: 'Incline DB Press', variant: null, subs: ['Machine Press', { name: 'Push-up' }] },
@@ -108,5 +108,48 @@ describe('prefillFor', () => {
   })
   it('halves the working weight for a drop with no history, rounded to 2.5', () => {
     expect(prefillFor({ ex, last: null, setNumber: 1, isDrop: true, workingWeight: 32.5 })).toEqual({ weight: 17.5, reps: 8 })
+  })
+})
+
+describe('getTarget (double progression)', () => {
+  const ex = { reps: '4-6', rpe: '8-9' }
+  const w = (...sets) => ({ working: sets, drops: [] })
+  const s = (setNumber, weight, reps, rpe) => ({ setNumber, weight, reps, rpe })
+
+  it('returns null with no history', () => {
+    expect(getTarget({ ex, last: null })).toBeNull()
+    expect(getTarget({ ex, last: w() })).toBeNull()
+  })
+  it('adds the increment and resets reps when every set hit the top', () => {
+    const t = getTarget({ ex, last: w(s(1, 80, 6, 8), s(2, 80, 6, 9)), increment: 2.5 })
+    expect(t.progressed).toBe(true)
+    expect(t.weight).toBe(82.5)
+    expect(t.sets).toEqual([{ weight: 82.5, reps: 4 }, { weight: 82.5, reps: 4 }])
+    expect(t.reason).toMatch(/Up 2.5 kg/)
+  })
+  it('keeps the weight and adds a rep on sets that fell short', () => {
+    const t = getTarget({ ex, last: w(s(1, 80, 6), s(2, 80, 5)) })
+    expect(t.progressed).toBe(false)
+    expect(t.weight).toBe(80)
+    expect(t.sets).toEqual([{ weight: 80, reps: 6 }, { weight: 80, reps: 6 }])
+  })
+  it('does not progress when RPE was above target', () => {
+    const t = getTarget({ ex, last: w(s(1, 80, 6, 10)) })
+    expect(t.progressed).toBe(false)
+  })
+  it('never progresses a bodyweight set by weight', () => {
+    const t = getTarget({ ex: { reps: '10-12', rpe: '8-9' }, last: w(s(1, 0, 12)) })
+    expect(t.progressed).toBe(false)
+    expect(t.weight).toBe(0)
+  })
+  it('respects a custom increment', () => {
+    const t = getTarget({ ex: { reps: '8-10', rpe: '9' }, last: w(s(1, 30, 10)), increment: 2 })
+    expect(t.weight).toBe(32)
+  })
+  it('targetForSet falls back to the last set', () => {
+    const t = getTarget({ ex, last: w(s(1, 80, 6), s(2, 77.5, 4)) })
+    expect(targetForSet(t, 2)).toEqual({ weight: 77.5, reps: 5 })
+    expect(targetForSet(t, 5)).toEqual({ weight: 77.5, reps: 5 })
+    expect(targetForSet(null, 1)).toBeNull()
   })
 })

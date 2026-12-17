@@ -1,6 +1,6 @@
 # 06 — Warm-up with real numbers, and next week's target
 
-**Status:** todo
+**Status:** done (rule in `data/performance.js` `getTarget`, tested; `increment` already in workouts.js; Today line on set screen, warm-up shows it via ticket 15; Settings override of increment not done)
 
 > **Update:** the warm-up *screen* and its simpler starting-weight rule now live in **ticket 15**. Stefan asked for simple: no tick boxes, nothing tracked. Use 15's ramp table, not the one below. This ticket keeps: the **"Today" target / progression rule**, the per-exercise **`increment`** field, and the **drop-set weight**.
 

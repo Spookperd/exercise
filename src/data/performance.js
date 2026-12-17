@@ -125,3 +125,66 @@ export function prefillFor({ ex, last, setNumber, isDrop = false, workingWeight 
   if (s) return { weight: s.weight, reps: s.reps || '' }
   return { weight: fallbackWeight > 0 ? fallbackWeight : '', reps: '' }
 }
+
+const round2 = (n) => Math.round(n * 100) / 100
+
+/** Upper bound of an RPE target like '8-9' (or '9'). null if none. */
+function rpeCeiling(str) {
+  const m = String(str ?? '').match(/(\d+(?:\.\d+)?)(?:\s*[-–—]\s*(\d+(?:\.\d+)?))?/)
+  if (!m) return null
+  return Math.max(parseFloat(m[1]), m[2] ? parseFloat(m[2]) : 0)
+}
+
+/**
+ * Double progression (ticket 06). Pure.
+ *  - Every working set hit the top of the rep range at or below the target RPE
+ *    -> every set goes up by `increment`, reps back to the bottom of the range.
+ *  - Otherwise -> same weights, +1 rep (capped at the top) on the sets that fell short.
+ * Returns null with no history or no rep range. Otherwise:
+ *  { weight, repsMin, repsMax, progressed, reason, sets: [{ weight, reps }] }
+ * `weight` is the heaviest target set; `sets` lines up with last time's working sets.
+ */
+export function getTarget({ ex, last, increment = 2.5 }) {
+  const range = parseRepRange(ex?.reps)
+  const working = last?.working || []
+  if (!range || !working.length) return null
+  const rpeMax = rpeCeiling(ex?.rpe)
+  const top = Math.max(...working.map((s) => s.weight || 0))
+
+  const hitAll = working.every(
+    (s) => s.reps >= range.max && (s.rpe == null || rpeMax == null || s.rpe <= rpeMax)
+  )
+
+  if (hitAll && top > 0) {
+    const sets = working.map((s) => ({ weight: round2((s.weight || 0) + increment), reps: range.min }))
+    return {
+      weight: round2(top + increment),
+      repsMin: range.min,
+      repsMax: range.max,
+      progressed: true,
+      reason: `Up ${round2(increment)} kg: you hit ${range.max} reps on every set last time`,
+      sets,
+    }
+  }
+
+  const sets = working.map((s) => ({
+    weight: s.weight || 0,
+    reps: s.reps >= range.max ? range.max : Math.max(range.min, (s.reps || 0) + 1),
+  }))
+  return {
+    weight: top,
+    repsMin: range.min,
+    repsMax: range.max,
+    progressed: false,
+    reason: hitAll
+      ? 'Same weight: add reps or weight if it felt easy'
+      : 'Same weight: aim for 1 more rep on the sets that fell short',
+    sets,
+  }
+}
+
+/** The { weight, reps } to prefill for set n of a target (falls back to its last set). */
+export function targetForSet(target, setNumber) {
+  if (!target?.sets?.length) return null
+  return target.sets[setNumber - 1] || target.sets[target.sets.length - 1]
+}

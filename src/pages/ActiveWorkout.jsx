@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronDown, Ellipsis, Pause, Undo2 } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import useStore from '../store/useStore.js'
 import { EXERCISES, WORKOUTS } from '../data/workouts.js'
-import { exerciseKey, getLastPerformance, prefillFor, parseRepRange } from '../data/performance.js'
+import { exerciseKey, getLastPerformance, prefillFor, parseRepRange, getTarget, targetForSet } from '../data/performance.js'
 import RestTimer from '../components/RestTimer.jsx'
 import NotesPanel from '../components/NotesPanel.jsx'
 import WorkoutComplete from '../components/WorkoutComplete.jsx'
@@ -71,6 +71,10 @@ function ActiveSession({ session }) {
   const curSub = cur ? session.substitutions[cur.exerciseId] : undefined
   const curKey = curEx ? exerciseKey(curEx, curSub) : ''
   const last = useMemo(() => (curKey ? getLastPerformance(history, curKey) : null), [history, curKey])
+  const target = useMemo(
+    () => (curEx ? getTarget({ ex: curEx, last, increment: curEx.increment || 2.5 }) : null),
+    [curEx, last]
+  )
   const fillKey = cur
     ? `${cur.exerciseId}|${curSub ?? ''}|${cur.setNumber}|${session.dropsetPhase ? 'd' : 'w'}`
     : ''
@@ -92,7 +96,8 @@ function ActiveSession({ session }) {
       setWeight(String(lastWorking.weight))
       setReps(String(lastWorking.reps))
     } else {
-      const p = prefillFor({
+      const ts = phase === 'w' ? targetForSet(target, cur.setNumber) : null
+      const p = ts ? { weight: ts.weight, reps: ts.reps } : prefillFor({
         ex: curEx,
         last,
         setNumber: cur.setNumber,
@@ -431,6 +436,18 @@ function ActiveSession({ session }) {
               : last.working.map(fmtSet).join(', ')}
           </div>
         )}
+
+        {/* Today's target (double progression) */}
+        {target && !dropsetPhase && (() => {
+          const ts = targetForSet(target, currentItem.setNumber)
+          return (
+            <div className="today-line">
+              <span className="last-line-label">Today</span>{' '}
+              {ts.weight > 0 ? `${ts.weight}kg` : 'BW'} × {target.repsMin === target.repsMax ? target.repsMin : `${target.repsMin}-${target.repsMax}`}
+              <div className="today-reason">{target.reason}</div>
+            </div>
+          )
+        })()}
 
         {/* Inputs */}
         <div className="input-row" style={{ marginTop: 16 }}>
