@@ -1879,3 +1879,4 @@ button.hero-row { cursor: pointer; }
   border: 1px solid var(--line); border-radius: var(--radius-sm); font: inherit; font-size: 16px;
 }
 .settings-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.exlist-meta { display: block; font-size: 13px; color: var(--text3); margin-top: 2px; }

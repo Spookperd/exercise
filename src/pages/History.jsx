@@ -1,9 +1,31 @@
-import React, { useState } from 'react'
-import { ChevronLeft, ChevronDown, ArrowDown } from 'lucide-react'
+import React, { useState, useMemo } from 'react'
+import { ChevronLeft, ChevronDown, ChevronRight, ArrowDown } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import useStore from '../store/useStore.js'
 import { EXERCISES, WORKOUTS } from '../data/workouts.js'
 import { exerciseKey } from '../data/performance.js'
+
+/** One row per movement (via exerciseKey) found in history, most recently done first. */
+function listExercises(history) {
+  const map = new Map()
+  for (const session of history) {
+    const t = session.completedAt || session.startedAt || 0
+    for (const [exId, sets] of Object.entries(session.logs || {})) {
+      const ex = EXERCISES[exId]
+      if (!ex || !sets?.length) continue
+      const sub = session.substitutions?.[exId]
+      const key = exerciseKey(ex, sub)
+      const name = sub !== undefined && ex.subs?.[sub]
+        ? (typeof ex.subs[sub] === 'string' ? ex.subs[sub] : ex.subs[sub].name)
+        : `${ex.name}${ex.variant ? ` (${ex.variant})` : ''}`
+      const row = map.get(key) || { key, name, sessions: new Set(), last: 0, muscle: ex.muscle }
+      row.sessions.add(session.id)
+      row.last = Math.max(row.last, t)
+      map.set(key, row)
+    }
+  }
+  return [...map.values()].sort((a, b) => b.last - a.last)
+}
 
 function formatDate(ts) {
   const d = new Date(ts)
@@ -34,6 +56,8 @@ export default function History() {
   const navigate = useNavigate()
   const history = useStore((s) => s.history)
   const deleteSession = useStore((s) => s.deleteSession)
+  const [tab, setTab] = useState('workouts')
+  const exercises = useMemo(() => listExercises(history), [history])
   const [expandedIds, setExpandedIds] = useState(new Set())
   const [confirmDeleteId, setConfirmDeleteId] = useState(null)
 
@@ -67,6 +91,39 @@ export default function History() {
           </div>
         ) : (
           <>
+            <div className="segmented" role="tablist" aria-label="History view" style={{ marginBottom: 16 }}>
+              {[['workouts', 'Workouts'], ['exercises', 'Exercises']].map(([value, label]) => (
+                <button
+                  key={value}
+                  role="tab"
+                  aria-selected={tab === value}
+                  className={`segmented-btn${tab === value ? ' selected' : ''}`}
+                  onClick={() => setTab(value)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+
+            {tab === 'exercises' && (
+              <div className="settings-section">
+                {exercises.map((e) => (
+                  <button
+                    key={e.key}
+                    className="settings-row settings-d-btn"
+                    onClick={() => navigate('/exercise/' + encodeURIComponent(e.key))}
+                  >
+                    <span className="settings-step-name">
+                      {e.name}
+                      <span className="exlist-meta">{e.sessions.size} session{e.sessions.size !== 1 ? 's' : ''} · last {formatDate(e.last)}</span>
+                    </span>
+                    <ChevronRight size={20} strokeWidth={1.75} className="history-d-chevron" aria-hidden="true" />
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {tab === 'workouts' && <>
             <div style={{ fontSize: 13, color: 'var(--text3)', marginBottom: 16 }}>
               {history.length} workout{history.length !== 1 ? 's' : ''} completed
             </div>
@@ -174,6 +231,7 @@ export default function History() {
                 </div>
               )
             })}
+            </>}
           </>
         )}
         <div style={{ height: 32 }} />
