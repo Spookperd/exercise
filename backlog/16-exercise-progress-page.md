@@ -1,6 +1,6 @@
 # 16 — Exercise progress page (one graph)
 
-**Status:** todo
+**Status:** done
 
 ## Stefan's brief
 > On an exercise, I'd love to navigate to a small analytics page, literally a single graph showing progress. Don't overcomplicate it.
