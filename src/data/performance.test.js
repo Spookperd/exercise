@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { exerciseKey, getLastPerformance, getExerciseHistory, parseRepRange, roundToIncrement, prefillFor, getTarget, targetForSet, warmupRamp } from './performance.js'
+import { exerciseKey, getLastPerformance, getExerciseHistory, parseRepRange, roundToIncrement, prefillFor, getTarget, targetForSet, warmupRamp, compareToLast } from './performance.js'
 
 const EX = {
   'press-b1': { id: 'press-b1', name: 'Incline DB Press', variant: null, subs: ['Machine Press', { name: 'Push-up' }] },
@@ -171,5 +171,22 @@ describe('warmupRamp', () => {
     expect(warmupRamp('0', 80)).toEqual([])
     expect(warmupRamp('2', 0)).toEqual([])
     expect(warmupRamp('2', null)).toEqual([])
+  })
+})
+
+describe('compareToLast', () => {
+  const lastW = [set(1, 30, 9), set(2, 30, 8)]
+  it('is null without both sides', () => {
+    expect(compareToLast([], lastW)).toBeNull()
+    expect(compareToLast([set(1, 30, 9)], [])).toBeNull()
+  })
+  it('counts heavier or more reps as a beat', () => {
+    expect(compareToLast([set(1, 30, 10), set(2, 32.5, 6)], lastW)).toEqual({ trend: 'up', beats: 2, below: 0 })
+  })
+  it('equal sets are the same', () => {
+    expect(compareToLast([set(1, 30, 9), set(2, 30, 8)], lastW).trend).toBe('same')
+  })
+  it('lighter or fewer reps is down; drop sets are ignored', () => {
+    expect(compareToLast([set(1, 30, 8), set(2, 30, 7), set(2, 10, 20, true)], lastW)).toEqual({ trend: 'down', beats: 0, below: 2 })
   })
 })

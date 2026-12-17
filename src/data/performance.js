@@ -208,3 +208,21 @@ export function warmupRamp(warmupSets, topWeight, increment = 2.5) {
     reps,
   }))
 }
+
+/**
+ * Compare today's working sets with last time's, set by set (same set number, else last set).
+ * Beat = heavier, or same weight with more reps. Returns null if either side is empty.
+ * { trend: 'up' | 'same' | 'down', beats, below }
+ */
+export function compareToLast(today, lastWorking) {
+  const t = (today || []).filter((s) => !s.isDropset)
+  if (!t.length || !lastWorking?.length) return null
+  let beats = 0
+  let below = 0
+  t.forEach((s, i) => {
+    const l = lastWorking.find((x) => x.setNumber === s.setNumber) || lastWorking[Math.min(i, lastWorking.length - 1)]
+    if (s.weight > l.weight || (s.weight === l.weight && s.reps > l.reps)) beats++
+    else if (s.weight < l.weight || (s.weight === l.weight && s.reps < l.reps)) below++
+  })
+  return { trend: beats > below ? 'up' : below > beats ? 'down' : 'same', beats, below }
+}

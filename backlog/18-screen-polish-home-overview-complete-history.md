@@ -1,6 +1,6 @@
 # 18 — Screen polish: Home, Overview, Complete, History
 
-**Status:** todo
+**Status:** done (Overview by C, Home/History/Settings by D, Workout complete by the active-workout lane)
 
 Overview: done by C
 

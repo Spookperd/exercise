@@ -281,6 +281,13 @@ const useStore = create(
         })
       },
 
+      /** Remember that the warm-up screen was passed, so a reload does not show it again. */
+      markWarmupDone: (exerciseId) => {
+        const { session } = get()
+        if (!session) return
+        set({ session: { ...session, warmupDone: { ...(session.warmupDone || {}), [exerciseId]: true } } })
+      },
+
       /** End now: mark completed, keep logs. Session stays active until finishWorkout(). */
       finishWorkoutEarly: () => {
         const { session } = get()

@@ -6,7 +6,7 @@ import { EXERCISES, WORKOUTS, getExerciseInfo } from '../data/workouts.js'
 import { exerciseKey, getLastPerformance, prefillFor, parseRepRange, getTarget, targetForSet, warmupRamp } from '../data/performance.js'
 import RestTimer from '../components/RestTimer.jsx'
 import NotesPanel from '../components/NotesPanel.jsx'
-import WorkoutComplete from '../components/WorkoutComplete.jsx'
+import WorkoutComplete, { WorkoutSaved } from '../components/WorkoutComplete.jsx'
 import WorkoutMenu from '../components/WorkoutMenu.jsx'
 import SetEditSheet from '../components/SetEditSheet.jsx'
 import SkipSheet from '../components/SkipSheet.jsx'
@@ -43,17 +43,67 @@ function lastLabel(date) {
 export default function ActiveWorkout() {
   const navigate = useNavigate()
   const session = useStore((s) => s.session)
+  const finishWorkout = useStore((s) => s.finishWorkout)
+  const [savedId, setSavedId] = useState(null)
 
-  // Redirect if no session
+  // Redirect if no session (unless we just saved and are showing the result)
   useEffect(() => {
-    if (!session) navigate('/')
-  }, [session, navigate])
+    if (!session && !savedId) navigate('/')
+  }, [session, savedId, navigate])
 
-  if (!session) return null
-  return <ActiveSession session={session} />
+  // Keep the screen awake during a workout
+  useWakeLock(!!session)
+
+  if (!session) {
+    if (!savedId) return null
+    return (
+      <div className="page complete-page">
+        <div className="nav-bar">
+          <div className="nav-spacer" />
+          <div className="nav-title">Workout</div>
+          <div className="nav-spacer" />
+        </div>
+        <WorkoutSaved sessionId={savedId} onDone={() => navigate('/')} />
+      </div>
+    )
+  }
+
+  const handleSave = () => {
+    setSavedId(session.id)
+    finishWorkout()
+  }
+  return <ActiveSession session={session} onSave={handleSave} />
 }
 
-function ActiveSession({ session }) {
+/** Screen Wake Lock: keep the phone awake while a workout is open. Best effort. */
+function useWakeLock(active) {
+  useEffect(() => {
+    if (!active || typeof navigator === 'undefined' || !navigator.wakeLock) return
+    let lock = null
+    let cancelled = false
+    const acquire = async () => {
+      try {
+        const l = await navigator.wakeLock.request('screen')
+        if (cancelled) l.release().catch(() => {})
+        else lock = l
+      } catch {
+        // denied or unsupported: ignore
+      }
+    }
+    const onVisible = () => {
+      if (document.visibilityState === 'visible' && (!lock || lock.released)) acquire()
+    }
+    acquire()
+    document.addEventListener('visibilitychange', onVisible)
+    return () => {
+      cancelled = true
+      document.removeEventListener('visibilitychange', onVisible)
+      if (lock) lock.release().catch(() => {})
+    }
+  }, [active])
+}
+
+function ActiveSession({ session, onSave }) {
   const navigate = useNavigate()
   const logSet = useStore((s) => s.logSet)
   const undoLastSet = useStore((s) => s.undoLastSet)
@@ -68,7 +118,8 @@ function ActiveSession({ session }) {
   const [weight, setWeight] = useState('')
   const [reps, setReps] = useState('')
   const [rpe, setRpe] = useState('')
-  const [warmupAcknowledged, setWarmupAcknowledged] = useState({}) // { exerciseId: true }
+  const markWarmupDone = useStore((s) => s.markWarmupDone)
+  const warmupAcknowledged = session.warmupDone || {}
   const [showNotes, setShowNotes] = useState(false)
   const [showReason, setShowReason] = useState(false)
   const [showSkip, setShowSkip] = useState(false)
@@ -180,15 +231,15 @@ function ActiveSession({ session }) {
   // ─── Workout Complete ────────────────────────────────────────
   if (session.endedEarly || (queueIndex >= queue.length && parkedExercises.length === 0)) {
     return (
-      <div className="page" style={{ overflowY: 'auto' }}>
+      <div className="page complete-page">
         <div className="nav-bar">
-          <div className="nav-spacer" />
+          <button className="nav-back" onClick={() => navigate('/')} aria-label="Home">
+            <ChevronLeft className="nav-back-icon" size={26} strokeWidth={1.75} />
+          </button>
           <div className="nav-title">Workout</div>
           <div className="nav-spacer" />
         </div>
-        <div className="page-content">
-          <WorkoutComplete session={session} />
-        </div>
+        <WorkoutComplete session={session} onSave={onSave} />
       </div>
     )
   }
@@ -197,7 +248,7 @@ function ActiveSession({ session }) {
   if (!currentItem) {
     // Queue exhausted but parked exercises remain — show option to return them
     return (
-      <div className="page">
+      <div className="page complete-page">
         <div className="nav-bar">
           <button className="nav-back" onClick={() => navigate('/')}>
             <ChevronLeft className="nav-back-icon" size={22} strokeWidth={1.75} />
@@ -256,7 +307,7 @@ function ActiveSession({ session }) {
 
   // ─── Handlers ────────────────────────────────────────────────
   const handleAcknowledgeWarmup = () => {
-    setWarmupAcknowledged((prev) => ({ ...prev, [exerciseId]: true }))
+    markWarmupDone(exerciseId)
   }
 
   const repsValue = parseInt(reps) || 0

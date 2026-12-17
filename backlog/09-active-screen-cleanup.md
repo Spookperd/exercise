@@ -1,6 +1,6 @@
 # 09 — Active-workout screen cleanup
 
-**Status:** todo
+**Status:** done (items 1-9 via ticket 17; 6 dropped, dots removed; 8: `session.warmupDone` + `markWarmupDone` store action; 10: wake lock in ActiveWorkout.jsx, untested in the iOS home-screen PWA; 2 and 3: info and swap in NotesPanel, opened from the ⋯ menu and the what line)
 
 Smaller issues found while walking through a workout. Each is a quick change.
 
