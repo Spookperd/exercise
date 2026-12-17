@@ -24,6 +24,10 @@ export const EXERCISES = {
     subs: ['Machine Squat', 'Leg Press'],
     notes: 'Focus on strength here. Each week add weight or reps. Keep form consistent.',
     muscle: 'Quads',
+    what: 'Machine squat with your back on an angled pad and feet on a platform.',
+    cues: ['Back flat on the pad', 'Feet shoulder-width, mid-platform', 'Sink as deep as you can control', 'Drive through the whole foot'],
+    video: null,
+    increment: 2.5,
   },
   'hack-squat-backoff': {
     id: 'hack-squat-backoff',
@@ -42,6 +46,10 @@ export const EXERCISES = {
     subs: ['Machine Squat', 'Leg Press'],
     notes: 'Drop the weight back and focus on controlling the negative. Smooth and consistent rep tempo.',
     muscle: 'Quads',
+    what: 'Machine squat with your back on an angled pad and feet on a platform.',
+    cues: ['Back flat on the pad', 'Feet shoulder-width, mid-platform', 'Sink as deep as you can control', 'Drive through the whole foot'],
+    video: null,
+    increment: 2.5,
   },
   'incline-db-press-b1': {
     id: 'incline-db-press-b1',
@@ -60,6 +68,10 @@ export const EXERCISES = {
     subs: ['Incline Machine Press', 'Incline Smith Machine Press'],
     notes: 'Sink the dumbbells as low as you comfortably can.',
     muscle: 'Chest',
+    what: 'Press dumbbells up from your chest on a bench set to a slight incline.',
+    cues: ['Shoulder blades pinched back', 'Sink the weights low', 'Press up and slightly in', 'Control the descent'],
+    video: 'https://www.youtube.com/watch?v=OC7Qs_SAO2E',
+    increment: 2,
   },
   'seated-ham-curl-b1': {
     id: 'seated-ham-curl-b1',
@@ -78,6 +90,10 @@ export const EXERCISES = {
     subs: ['Nordic Ham Curl', 'Lying Leg Curl'],
     notes: 'Do seated if available. Otherwise do Lying Leg Curl or Nordic Ham Curl.',
     muscle: 'Hamstrings',
+    what: 'Seated machine, curl the pad under your legs toward your glutes.',
+    cues: ['Back flat against the pad', 'Curl and squeeze hamstrings', 'Lower slowly', 'Don\'t lift your hips'],
+    video: 'https://www.youtube.com/watch?v=YpMJzmkFy2E',
+    increment: 2.5,
   },
   't-bar-row-b1': {
     id: 't-bar-row-b1',
@@ -96,6 +112,10 @@ export const EXERCISES = {
     subs: ['Helms DB Row', 'Chest-Supported Machine Row'],
     notes: 'Squeeze your shoulder blades at the top, control the weight.',
     muscle: 'Back',
+    what: 'Row a loaded T-bar toward your torso from a bent-over stance.',
+    cues: ['Hinge with a flat back', 'Squeeze shoulder blades', 'Pull elbows back', 'Control the weight down'],
+    video: 'https://www.youtube.com/watch?v=DoptXhOg-XU',
+    increment: 2.5,
   },
   'bb-bicep-curl-b1': {
     id: 'bb-bicep-curl-b1',
@@ -114,6 +134,10 @@ export const EXERCISES = {
     subs: ['EZ-Bar Curl', 'Cable EZ Curl'],
     notes: 'Dropset: perform 12-15 reps, drop weight ~50%, additional 12-15 reps. Rest one at a time at the bottom and supinate (palms up) as you curl. Do both arms at the same time.',
     muscle: 'Biceps',
+    what: 'Standing barbell curl, palms up, lifting the bar to your shoulders.',
+    cues: ['Elbows pinned at your sides', 'Curl without swinging', 'Squeeze at the top', 'Lower slowly'],
+    video: 'https://www.youtube.com/shorts/OKDhR0d2Dxg',
+    increment: 2.5,
   },
   'db-lateral-raise-b1': {
     id: 'db-lateral-raise-b1',
@@ -132,6 +156,10 @@ export const EXERCISES = {
     subs: ['Cable Lateral Raise', 'Machine Lateral Raise'],
     notes: 'Dropset: perform 12-15 reps, drop weight ~50%, additional 12-15 reps. Raise the dumbbells maintaining slight elbow flexion throughout.',
     muscle: 'Shoulders',
+    what: 'Standing, raise dumbbells out to the sides up to shoulder height.',
+    cues: ['Slight bend in the elbows', 'Lead with your elbows', 'Stop at shoulder height', 'Lower slowly'],
+    video: 'https://www.youtube.com/shorts/f_OGBg2KxgY',
+    increment: 2,
   },
   'cable-crunch-b1': {
     id: 'cable-crunch-b1',
@@ -150,6 +178,10 @@ export const EXERCISES = {
     subs: ['Machine Crunch', 'Plate-weighted Crunch'],
     notes: 'Dropset: perform 12-15 reps, drop weight ~50%, additional 12-15 reps. Round your back as you crunch.',
     muscle: 'Abs',
+    what: 'Kneel facing a cable stack and curl your ribs toward your hips against the rope.',
+    cues: ['Hips stay still', 'Round your back as you crunch', 'Elbows toward your thighs', 'Squeeze abs at the bottom'],
+    video: 'https://www.youtube.com/watch?v=ToJeyhydUxU',
+    increment: 2.5,
   },
 
   // ─────────────────────────────────────────
@@ -172,6 +204,10 @@ export const EXERCISES = {
     subs: ['Machine Chest Press', 'Weighted Dip'],
     notes: 'Focus on strength here. Each week add weight or reps. Keep form consistent.',
     muscle: 'Chest',
+    what: 'Lying on a flat bench, press two dumbbells up from your chest.',
+    cues: ['Shoulder blades pinched back', 'Lower to a deep chest stretch', 'Press up and slightly in', 'Feet planted firmly'],
+    video: null,
+    increment: 2,
   },
   'flat-db-press-backoff': {
     id: 'flat-db-press-backoff',
@@ -190,6 +226,10 @@ export const EXERCISES = {
     subs: ['Machine Chest Press', 'Weighted Dip'],
     notes: 'Focus on mind-muscle connection with pecs. Drop the weight back and focus on stretch and squeeze!',
     muscle: 'Chest',
+    what: 'Lying on a flat bench, press two dumbbells up from your chest.',
+    cues: ['Shoulder blades pinched back', 'Lower to a deep chest stretch', 'Press up and slightly in', 'Feet planted firmly'],
+    video: null,
+    increment: 2,
   },
   '2grip-lat-pulldown-b1': {
     id: '2grip-lat-pulldown-b1',
@@ -208,6 +248,10 @@ export const EXERCISES = {
     subs: ['2-Grip Pull-up', 'Machine Pulldown'],
     notes: 'Do first set wide overhand (1.5x shoulder width), second set underhand (1x shoulder width)',
     muscle: 'Back',
+    what: 'Seated cable pulldown, bar to upper chest, using a wide then a close grip.',
+    cues: ['Lean back slightly, chest up', 'Pull elbows down and in', 'Pause with the bar at your chest', 'Control the bar on the way up'],
+    video: 'https://www.youtube.com/watch?v=O94yEoGXtBY',
+    increment: 2.5,
   },
   'seated-db-shoulder-press-b1': {
     id: 'seated-db-shoulder-press-b1',
@@ -226,6 +270,10 @@ export const EXERCISES = {
     subs: ['Machine Shoulder Press', 'Standing DB Arnold Press'],
     notes: 'Bring the dumbbells all the way down, keep your torso straight.',
     muscle: 'Shoulders',
+    what: 'Seated with back support, press dumbbells overhead.',
+    cues: ['Torso upright, back on the pad', 'Lower dumbbells all the way down', 'Press straight overhead', 'Don\'t flare ribs'],
+    video: 'https://www.youtube.com/watch?v=VS1kz0tnxtg',
+    increment: 2,
   },
   'seated-cable-row-b1': {
     id: 'seated-cable-row-b1',
@@ -244,6 +292,10 @@ export const EXERCISES = {
     subs: ['Incline Chest-Supported DB Row', 'Chest-Supported T-Bar Row'],
     notes: 'Focus on squeezing your shoulder blades together, drive your elbows down and back. Last set only do a dropset: additional 11-12 reps.',
     muscle: 'Back',
+    what: 'Seated at a low cable, row the handle to your torso.',
+    cues: ['Chest up, sit tall', 'Drive elbows down and back', 'Squeeze shoulder blades', 'Control the return'],
+    video: 'https://www.youtube.com/watch?v=UCXxvVItLoM',
+    increment: 2.5,
   },
   'ez-skull-crusher-b1': {
     id: 'ez-skull-crusher-b1',
@@ -262,6 +314,10 @@ export const EXERCISES = {
     subs: ['Overhead Cable Triceps Extension', 'DB French Press'],
     notes: 'Arc the bar behind your head; constant tension on triceps.',
     muscle: 'Triceps',
+    what: 'Lying on a bench, bend your elbows to lower an EZ bar behind your head, then press up.',
+    cues: ['Upper arms stay still', 'Arc the bar behind your head', 'Keep tension on the triceps', 'Extend fully at the top'],
+    video: 'https://www.youtube.com/watch?v=popGXI-qs98',
+    increment: 2.5,
   },
   'ez-bar-curl-b1': {
     id: 'ez-bar-curl-b1',
@@ -280,6 +336,10 @@ export const EXERCISES = {
     subs: ['DB Curl', 'Cable EZ Curl'],
     notes: 'Arc the bar "out" not "up", focus on squeezing your biceps.',
     muscle: 'Biceps',
+    what: 'Standing curl with an angled EZ bar, palms up.',
+    cues: ['Elbows pinned at your sides', 'Arc the bar out, not up', 'Squeeze your biceps', 'Lower slowly'],
+    video: 'https://www.youtube.com/watch?v=5p4fm_362yo',
+    increment: 2.5,
   },
 
   // ─────────────────────────────────────────
@@ -302,6 +362,10 @@ export const EXERCISES = {
     subs: ['DB Romanian Deadlift', '45° Hyperextension'],
     notes: 'Maintain a neutral lower back, sit your hips back, don\'t allow your spine to round.',
     muscle: 'Hamstrings',
+    what: 'Hinge at the hips with a barbell, lowering it down your legs and standing back up.',
+    cues: ['Push hips back, soft knees', 'Keep your lower back neutral', 'Feel the hamstring stretch', 'Drive hips forward to stand'],
+    video: 'https://www.youtube.com/watch?v=_oyxCn2iSjU',
+    increment: 2.5,
   },
   'leg-press-b1': {
     id: 'leg-press-b1',
@@ -320,6 +384,10 @@ export const EXERCISES = {
     subs: ['Goblet Squat', 'DB Walking Lunge'],
     notes: 'Medium width foot placement on the platform, don\'t allow your lower back to round.',
     muscle: 'Quads',
+    what: 'Push a weighted sled away with your feet while seated at an angle.',
+    cues: ['Feet medium width, mid-platform', 'Lower back stays on the pad', 'Go deep with control', 'Drive through the whole foot'],
+    video: null,
+    increment: 2.5,
   },
   'leg-extension-b1': {
     id: 'leg-extension-b1',
@@ -338,6 +406,10 @@ export const EXERCISES = {
     subs: ['DB Step-up', 'Goblet Squat'],
     notes: 'Dropset: perform 10-12 reps, drop weight ~50%, additional 10-12 reps. Focus on squeezing your quads to make the weight move.',
     muscle: 'Quads',
+    what: 'Seated machine, straighten your knees to lift the pad with your shins.',
+    cues: ['Back pressed into the seat', 'Squeeze quads at the top', 'Lower slowly', 'Don\'t swing the weight'],
+    video: null,
+    increment: 2.5,
   },
   'seated-calf-raise-b1': {
     id: 'seated-calf-raise-b1',
@@ -356,6 +428,10 @@ export const EXERCISES = {
     subs: ['Standing Calf Raise', 'Leg Press Toe Press'],
     notes: 'Press all the way up to your toes, stretch your calves at the bottom, don\'t bounce.',
     muscle: 'Calves',
+    what: 'Seated with pads on your thighs, raise your heels as high as you can.',
+    cues: ['Press all the way to your toes', 'Pause at the top', 'Stretch deep at the bottom', 'Don\'t bounce'],
+    video: 'https://www.youtube.com/watch?v=3ZRe_QpvRPg',
+    increment: 2.5,
   },
   'cable-crunch-b1-lower': {
     id: 'cable-crunch-b1-lower',
@@ -374,6 +450,10 @@ export const EXERCISES = {
     subs: ['Machine Crunch', 'Plate-Weighted Crunch'],
     notes: 'Round your back as you crunch.',
     muscle: 'Abs',
+    what: 'Kneel facing a cable stack and curl your ribs toward your hips against the rope.',
+    cues: ['Hips stay still', 'Round your back as you crunch', 'Elbows toward your thighs', 'Squeeze abs at the bottom'],
+    video: 'https://www.youtube.com/watch?v=ToJeyhydUxU',
+    increment: 2.5,
   },
 
   // ─────────────────────────────────────────
@@ -396,6 +476,10 @@ export const EXERCISES = {
     subs: ['Incline Smith Machine Press', 'Incline DB Press'],
     notes: '45° incline, focus on squeezing your chest.',
     muscle: 'Chest',
+    what: 'Machine chest press on an inclined seat, focusing on the upper chest.',
+    cues: ['Back flat on the pad', 'Press out, squeeze your chest', 'Don\'t lock out hard', 'Control the return'],
+    video: null,
+    increment: 2.5,
   },
   'single-leg-press-heavy': {
     id: 'single-leg-press-heavy',
@@ -414,6 +498,10 @@ export const EXERCISES = {
     subs: ['Machine Squat', 'Hack Squat'],
     notes: 'High and wide foot positioning, start with weaker leg.',
     muscle: 'Quads',
+    what: 'Leg press using one leg at a time.',
+    cues: ['High and wide foot position', 'Lower back stays on the pad', 'Go deep with control', 'Start with your weaker leg'],
+    video: null,
+    increment: 2.5,
   },
   'single-leg-press-backoff': {
     id: 'single-leg-press-backoff',
@@ -432,6 +520,10 @@ export const EXERCISES = {
     subs: ['Machine Squat', 'Hack Squat'],
     notes: 'High and wide foot positioning, start with weaker leg.',
     muscle: 'Quads',
+    what: 'Leg press using one leg at a time.',
+    cues: ['High and wide foot position', 'Lower back stays on the pad', 'Go deep with control', 'Start with your weaker leg'],
+    video: null,
+    increment: 2.5,
   },
   'pendlay-row-b2': {
     id: 'pendlay-row-b2',
@@ -450,6 +542,10 @@ export const EXERCISES = {
     subs: ['T-Bar Row', 'Seated Cable Row'],
     notes: 'Initiate the movement by squeezing your shoulder blades together, pull to your lower chest, avoid using momentum.',
     muscle: 'Back',
+    what: 'Barbell row from the floor each rep, torso parallel to the ground.',
+    cues: ['Back flat, torso parallel', 'Squeeze shoulder blades first', 'Pull bar to your lower chest', 'Reset on the floor each rep'],
+    video: 'https://www.youtube.com/watch?v=axoeDmW0oAY',
+    increment: 2.5,
   },
   'glute-ham-raise-b2': {
     id: 'glute-ham-raise-b2',
@@ -468,6 +564,10 @@ export const EXERCISES = {
     subs: ['Nordic Ham Curl', 'Lying Leg Curl'],
     notes: 'Keep your hips straight, do Nordic Ham Curls if no GHR available.',
     muscle: 'Hamstrings',
+    what: 'On a GHR bench, lower your torso and curl back up using your hamstrings.',
+    cues: ['Keep hips straight, no bending', 'Lower with control', 'Pull up with hamstrings', 'Squeeze glutes at the top'],
+    video: 'https://www.youtube.com/watch?v=GLrn2pN6WVE',
+    increment: 2.5,
   },
   'spider-curl-b2': {
     id: 'spider-curl-b2',
@@ -486,6 +586,10 @@ export const EXERCISES = {
     subs: ['DB Preacher Curl', 'Romanian Cable Curl'],
     notes: 'Dropset: perform 12-15 reps, drop weight ~50%, additional 12-15 reps. Lean over bench, curl with your elbows slightly in front of you.',
     muscle: 'Biceps',
+    what: 'Lying chest-down on an incline bench, curl with arms hanging straight down.',
+    cues: ['Chest on the bench', 'Arms hang straight down', 'Curl and squeeze hard', 'Lower to a full stretch'],
+    video: 'https://www.youtube.com/watch?v=FkxFvQrH2kI',
+    increment: 2.5,
   },
   'cable-lateral-raise-b2': {
     id: 'cable-lateral-raise-b2',
@@ -504,6 +608,10 @@ export const EXERCISES = {
     subs: ['Machine Lateral Raise', 'DB Lateral Raise'],
     notes: 'Dropset: perform 12-15 reps, drop weight ~50%, additional 12-15 reps. Lean away from the cable.',
     muscle: 'Shoulders',
+    what: 'Raise one arm out to the side against a low cable, to shoulder height.',
+    cues: ['Slight bend in the elbow', 'Lead with your elbow', 'Stop at shoulder height', 'Lower slowly'],
+    video: 'https://www.youtube.com/watch?v=-CAGLnWUkWA',
+    increment: 2.5,
   },
   'hanging-leg-raise-b2': {
     id: 'hanging-leg-raise-b2',
@@ -522,6 +630,10 @@ export const EXERCISES = {
     subs: ['Roman Chair Crunch', 'Reverse Crunch'],
     notes: 'Knees to chest, controlled reps, straighten legs more to increase difficulty.',
     muscle: 'Abs',
+    what: 'Hang from a bar and lift your legs, curling the hips toward your chest.',
+    cues: ['Hang with shoulders active', 'Knees toward your chest', 'Curl your pelvis up', 'Lower with no swinging'],
+    video: 'https://www.youtube.com/watch?v=Pr1ieGZ5atk',
+    increment: 2.5,
   },
 
   // ─────────────────────────────────────────
@@ -544,6 +656,10 @@ export const EXERCISES = {
     subs: ['Machine Pulldown', '2-Grip Lat Pulldown'],
     notes: 'First set 1.5x shoulder width grip. Second set 1.0x shoulder width grip.',
     muscle: 'Back',
+    what: 'Bodyweight pull-up, first a wide overhand grip, then a closer grip.',
+    cues: ['Start from a full hang', 'Drive elbows down to your ribs', 'Chin clears the bar', 'Lower under control'],
+    video: 'https://www.youtube.com/watch?v=Hdc7Mw6BIEE',
+    increment: 2.5,
   },
   'weighted-dip-heavy': {
     id: 'weighted-dip-heavy',
@@ -562,6 +678,10 @@ export const EXERCISES = {
     subs: ['Machine Chest Press', 'Flat DB Press'],
     notes: 'Tuck your elbows at 45°, lean your torso forward 15°, shoulder width or slightly wide grip.',
     muscle: 'Chest',
+    what: 'Dip between parallel bars with added weight, leaning slightly forward.',
+    cues: ['Elbows tucked about 45°', 'Lean torso forward ~15°', 'Lower to a deep stretch', 'Press up, don\'t lock hard'],
+    video: 'https://www.youtube.com/watch?v=yN6Q1UI_xkE',
+    increment: 2.5,
   },
   'weighted-dip-backoff': {
     id: 'weighted-dip-backoff',
@@ -580,6 +700,10 @@ export const EXERCISES = {
     subs: ['Machine Chest Press', 'Flat DB Press'],
     notes: 'Tuck your elbows at 45°, lean your torso forward 15°, shoulder width or slightly wide grip.',
     muscle: 'Chest',
+    what: 'Dip between parallel bars with added weight, leaning slightly forward.',
+    cues: ['Elbows tucked about 45°', 'Lean torso forward ~15°', 'Lower to a deep stretch', 'Press up, don\'t lock hard'],
+    video: 'https://www.youtube.com/watch?v=yN6Q1UI_xkE',
+    increment: 2.5,
   },
   'incline-cs-db-row-b2': {
     id: 'incline-cs-db-row-b2',
@@ -598,6 +722,10 @@ export const EXERCISES = {
     subs: ['Chest-Supported T-Bar Row', 'Seated Cable Row'],
     notes: 'Keep elbows at ~30° angle from torso. Pull the weight towards your waist.',
     muscle: 'Back',
+    what: 'Lying chest-down on an incline bench, row dumbbells toward your waist.',
+    cues: ['Chest stays on the bench', 'Elbows about 30° from your torso', 'Pull toward your waist', 'Squeeze shoulder blades'],
+    video: 'https://www.youtube.com/shorts/jrxqkoY7OC0',
+    increment: 2,
   },
   'arnold-press-b2': {
     id: 'arnold-press-b2',
@@ -616,6 +744,10 @@ export const EXERCISES = {
     subs: ['Machine Shoulder Press', 'Seated DB Shoulder Press'],
     notes: 'Start with your elbows in front of you and palms facing in. Rotate the dumbbells so that your palms face forward as you press.',
     muscle: 'Shoulders',
+    what: 'Standing dumbbell press that rotates your palms from facing you to facing forward.',
+    cues: ['Start elbows in front, palms in', 'Rotate palms out as you press', 'Brace abs, don\'t arch', 'Reverse the rotation going down'],
+    video: 'https://www.youtube.com/watch?v=3VZGReJoRAM',
+    increment: 2,
   },
   'db-incline-curl-b2': {
     id: 'db-incline-curl-b2',
@@ -634,6 +766,10 @@ export const EXERCISES = {
     subs: ['Cable EZ Curl', 'EZ Bar Curl'],
     notes: 'Brace upper back against bench. 45 degree incline. Keep shoulders back as you curl.',
     muscle: 'Biceps',
+    what: 'Seated on a bench set at 45 degrees, curl dumbbells with arms hanging back.',
+    cues: ['Back braced against the bench', 'Let arms hang behind the body', 'Curl without swinging', 'Full stretch at the bottom'],
+    video: 'https://www.youtube.com/watch?v=DCe8f6vMe9A',
+    increment: 2,
   },
   'db-french-press-b2': {
     id: 'db-french-press-b2',
@@ -652,6 +788,10 @@ export const EXERCISES = {
     subs: ['Overhead Cable Triceps Extension', 'EZ Bar Skull Crusher'],
     notes: 'Can perform seated or standing. Press the dumbbell straight up and down behind your head.',
     muscle: 'Triceps',
+    what: 'Press one dumbbell overhead with both hands, lowering it behind your head.',
+    cues: ['Elbows point forward', 'Lower behind your head', 'Press straight up', 'Keep upper arms still'],
+    video: 'https://www.youtube.com/watch?v=GFdbiVdBdCg',
+    increment: 2,
   },
 
   // ─────────────────────────────────────────
@@ -674,6 +814,10 @@ export const EXERCISES = {
     subs: ['Goblet Squat', 'Leg Press'],
     notes: 'Start with your weaker leg. Squat deep.',
     muscle: 'Quads',
+    what: 'One-legged squat with the rear foot on a bench and a barbell on your back.',
+    cues: ['Rear foot up on the bench', 'Lean the torso slightly forward', 'Drop straight down, front knee tracking toes', 'Drive through the front heel'],
+    video: null,
+    increment: 2.5,
   },
   'db-romanian-deadlift-b2': {
     id: 'db-romanian-deadlift-b2',
@@ -692,6 +836,10 @@ export const EXERCISES = {
     subs: ['Romanian Deadlift', '45° Hyperextension'],
     notes: 'Emphasize the stretch in your hamstrings, prevent your lower back from rounding.',
     muscle: 'Hamstrings',
+    what: 'Hinge at the hips with dumbbells, lowering them down your legs and standing back up.',
+    cues: ['Push hips back, soft knees', 'Keep your lower back neutral', 'Feel the hamstring stretch', 'Drive hips forward to stand'],
+    video: 'https://www.youtube.com/watch?v=zIJ2E001FgI',
+    increment: 2,
   },
   'goblet-squat-b2': {
     id: 'goblet-squat-b2',
@@ -710,6 +858,10 @@ export const EXERCISES = {
     subs: ['Leg Extension', 'Step-Up'],
     notes: 'Hold the dumbbell underneath your chin, sit back and down, push your knees out laterally.',
     muscle: 'Quads',
+    what: 'Squat while holding one dumbbell against your chest.',
+    cues: ['Dumbbell tucked under your chin', 'Sit back and down', 'Knees track over toes', 'Stand tall and drive up'],
+    video: null,
+    increment: 2,
   },
   'leg-press-toe-press-b2': {
     id: 'leg-press-toe-press-b2',
@@ -728,6 +880,10 @@ export const EXERCISES = {
     subs: ['Standing Calf Raise', 'Seated Calf Raise'],
     notes: 'Press all the way up to your toes, stretch your calves at the bottom, don\'t bounce.',
     muscle: 'Calves',
+    what: 'On the leg press, push the sled with just your toes to work the calves.',
+    cues: ['Balls of feet on the platform', 'Press all the way to your toes', 'Stretch deep at the bottom', 'Knees stay nearly straight'],
+    video: 'https://www.youtube.com/watch?v=3tZriCdexbA',
+    increment: 2.5,
   },
   'machine-crunch-b2': {
     id: 'machine-crunch-b2',
@@ -746,6 +902,10 @@ export const EXERCISES = {
     subs: ['Plate-Weighted Crunch', 'Cable Crunch'],
     notes: 'Squeeze your abs to move the weight, don\'t use your arms to help.',
     muscle: 'Abs',
+    what: 'Seated ab machine, curl your torso forward against the pad.',
+    cues: ['Use your abs, not your arms', 'Round your spine as you curl', 'Squeeze at the bottom', 'Return slowly'],
+    video: null,
+    increment: 2.5,
   },
 
   // ─────────────────────────────────────────
@@ -768,6 +928,10 @@ export const EXERCISES = {
     subs: ['Hack Squat', 'Leg Press'],
     notes: 'Focus on strength here. Each week add weight or reps. Keep form consistent.',
     muscle: 'Quads',
+    what: 'Squat on a loaded machine with shoulder pads and a fixed path.',
+    cues: ['Feet shoulder-width', 'Sink as deep as you can control', 'Keep your chest tall', 'Drive through the whole foot'],
+    video: null,
+    increment: 2.5,
   },
   'machine-squat-backoff': {
     id: 'machine-squat-backoff',
@@ -786,6 +950,10 @@ export const EXERCISES = {
     subs: ['Hack Squat', 'Leg Press'],
     notes: 'Drop the weight back and focus on controlling the negative. Smooth and consistent rep tempo.',
     muscle: 'Quads',
+    what: 'Squat on a loaded machine with shoulder pads and a fixed path.',
+    cues: ['Feet shoulder-width', 'Sink as deep as you can control', 'Keep your chest tall', 'Drive through the whole foot'],
+    video: null,
+    increment: 2.5,
   },
   'arnold-press-b3': {
     id: 'arnold-press-b3',
@@ -804,6 +972,10 @@ export const EXERCISES = {
     subs: ['Seated DB Shoulder Press', 'Machine Shoulder Press'],
     notes: 'Start with your elbows in front of you and palms facing in. Rotate the dumbbells so that your palms face forward as you press.',
     muscle: 'Shoulders',
+    what: 'Standing dumbbell press that rotates your palms from facing you to facing forward.',
+    cues: ['Start elbows in front, palms in', 'Rotate palms out as you press', 'Brace abs, don\'t arch', 'Reverse the rotation going down'],
+    video: 'https://www.youtube.com/watch?v=3VZGReJoRAM',
+    increment: 2,
   },
   'nordic-ham-curl-b3': {
     id: 'nordic-ham-curl-b3',
@@ -822,6 +994,10 @@ export const EXERCISES = {
     subs: ['Lying Leg Curl', 'Glute-Ham Raise'],
     notes: 'Keep your hips as straight as you can, can sub for lying leg curl.',
     muscle: 'Hamstrings',
+    what: 'Kneel with feet anchored, lower your torso forward slowly, then pull back up.',
+    cues: ['Hips stay straight', 'Lower as slowly as you can', 'Catch yourself with your hands', 'Pull up with hamstrings'],
+    video: 'https://www.youtube.com/watch?v=8-oixlAWXC4',
+    increment: 2.5,
   },
   'meadows-row-b3': {
     id: 'meadows-row-b3',
@@ -840,6 +1016,10 @@ export const EXERCISES = {
     subs: ['Single-Arm DB Row', 'Pendlay Row'],
     notes: 'Brace with your non-working hand against your knee, stay tight, minimize body movement.',
     muscle: 'Back',
+    what: 'One-arm landmine barbell row, standing side-on to the bar.',
+    cues: ['Brace your free hand on your knee', 'Stay tight, no twisting', 'Pull elbow toward your hip', 'Lower with control'],
+    video: 'https://www.youtube.com/watch?v=EsmIWi_0lio',
+    increment: 2.5,
   },
   'inverse-zottman-curl-b3': {
     id: 'inverse-zottman-curl-b3',
@@ -858,6 +1038,10 @@ export const EXERCISES = {
     subs: ['Hammer Curl', 'BB Curl'],
     notes: 'Dropset: perform 10-12 reps, drop weight ~50%, additional 10-12 reps. Hammer curl on concentric, supinated curl (palms up) on the eccentric.',
     muscle: 'Biceps',
+    what: 'Curl dumbbells palms up, then lower them palms down.',
+    cues: ['Curl up with palms up', 'Rotate palms down at the top', 'Lower slowly, palms down', 'Elbows pinned at your sides'],
+    video: 'https://www.youtube.com/shorts/sreUMJsfyWU',
+    increment: 2.5,
   },
   'machine-lateral-raise-b3': {
     id: 'machine-lateral-raise-b3',
@@ -876,6 +1060,10 @@ export const EXERCISES = {
     subs: ['DB Lateral Raise', 'Cable Lateral Raise'],
     notes: 'Dropset: perform 10-12 reps, drop weight ~50%, additional 10-12 reps. Focus on squeezing your delts.',
     muscle: 'Shoulders',
+    what: 'Seated machine, push the pads out and up with your arms to the sides.',
+    cues: ['Lead with your elbows', 'Raise to shoulder height', 'Don\'t shrug', 'Lower slowly'],
+    video: null,
+    increment: 2.5,
   },
   'pec-deck-b3': {
     id: 'pec-deck-b3',
@@ -894,6 +1082,10 @@ export const EXERCISES = {
     subs: ['Cable Flye', 'DB Flye'],
     notes: 'Dropset: perform 10-12 reps, drop weight ~50%, additional 10-12 reps. Focus on bringing your inner elbows together - not your hands.',
     muscle: 'Chest',
+    what: 'Seated machine, bring the pads together in front of your chest with straight arms.',
+    cues: ['Chest up, shoulders down', 'Slight bend in the elbows', 'Squeeze chest at the middle', 'Open slowly'],
+    video: 'https://www.youtube.com/watch?v=ze4JaQCcGLg',
+    increment: 2.5,
   },
 
   // ─────────────────────────────────────────
@@ -916,6 +1108,10 @@ export const EXERCISES = {
     subs: ['Flat DB Press', 'Weighted Dip'],
     notes: 'Focus on squeezing your chest.',
     muscle: 'Chest',
+    what: 'Seated machine press, pushing the handles away from your chest.',
+    cues: ['Back flat on the pad', 'Press out, squeeze your chest', 'Don\'t lock out hard', 'Control the return'],
+    video: null,
+    increment: 2.5,
   },
   'machine-chest-press-backoff': {
     id: 'machine-chest-press-backoff',
@@ -934,6 +1130,10 @@ export const EXERCISES = {
     subs: ['Flat DB Press', 'Weighted Dip'],
     notes: 'Focus on squeezing your chest.',
     muscle: 'Chest',
+    what: 'Seated machine press, pushing the handles away from your chest.',
+    cues: ['Back flat on the pad', 'Press out, squeeze your chest', 'Don\'t lock out hard', 'Control the return'],
+    video: null,
+    increment: 2.5,
   },
   'machine-pulldown-b3': {
     id: 'machine-pulldown-b3',
@@ -952,6 +1152,10 @@ export const EXERCISES = {
     subs: ['2-Grip Lat Pulldown', 'Weighted Pullup'],
     notes: 'Think about pulling your elbows "down" and "in". Last set perform 10-12 reps, drop weight ~50%, additional 10-12 reps.',
     muscle: 'Back',
+    what: 'Seated machine pulldown, pulling the handles down toward your chest.',
+    cues: ['Pull elbows down and in', 'Chest up, slight lean back', 'Squeeze lats at the bottom', 'Control the way up'],
+    video: 'https://www.youtube.com/watch?v=l8SJLnEeMRw',
+    increment: 2.5,
   },
   'cable-shoulder-press-b3': {
     id: 'cable-shoulder-press-b3',
@@ -970,6 +1174,10 @@ export const EXERCISES = {
     subs: ['Machine Shoulder Press', 'Seated DB Shoulder Press'],
     notes: 'Stand in the center of a dual pulley, keep torso upright. Last set only: perform 12-15 reps, drop weight ~50%, additional 12-15 reps.',
     muscle: 'Shoulders',
+    what: 'Standing overhead press using two cable handles.',
+    cues: ['Stand upright between the pulleys', 'Brace abs and glutes', 'Press straight overhead', 'Lower to chin height'],
+    video: null,
+    increment: 2.5,
   },
   'helms-db-row-b3': {
     id: 'helms-db-row-b3',
@@ -988,6 +1196,10 @@ export const EXERCISES = {
     subs: ['Chest-Supported T-Bar Row', 'Machine Row'],
     notes: 'Be ultra strict with form, drive elbows down and back at 45 degree angle.',
     muscle: 'Back',
+    what: 'Chest-supported dumbbell row on an incline bench, elbows driving back.',
+    cues: ['Chest stays on the bench', 'Elbows drive down and back', 'Be strict, no body English', 'Squeeze shoulder blades'],
+    video: 'https://www.youtube.com/watch?v=axoeDmW0oAY',
+    increment: 2,
   },
   'overhead-cable-ext-b3': {
     id: 'overhead-cable-ext-b3',
@@ -1006,6 +1218,10 @@ export const EXERCISES = {
     subs: ['EZ Bar Skull Crusher', 'DB French Press'],
     notes: 'Do both arms at once, resist the negative.',
     muscle: 'Triceps',
+    what: 'Facing away from a cable, extend your arms overhead from behind your head.',
+    cues: ['Elbows point forward', 'Extend fully at the top', 'Keep upper arms still', 'Resist on the way back'],
+    video: 'https://www.youtube.com/watch?v=9Clx2Sf1ASA',
+    increment: 2.5,
   },
   'cable-ez-curl-b3': {
     id: 'cable-ez-curl-b3',
@@ -1024,6 +1240,10 @@ export const EXERCISES = {
     subs: ['EZ Bar Curl', 'DB Curl'],
     notes: 'Focus on squeezing your biceps. Control the negative.',
     muscle: 'Biceps',
+    what: 'Biceps curl using a short bar on a low cable, palms up.',
+    cues: ['Elbows stay at your sides', 'Curl up and squeeze', 'Keep tension on the way down', 'Don\'t lean back'],
+    video: null,
+    increment: 2.5,
   },
 
   // ─────────────────────────────────────────
@@ -1046,6 +1266,10 @@ export const EXERCISES = {
     subs: ['DB Romanian Deadlift', '45° Hyperextension'],
     notes: 'Maintain a neutral lower back, sit your hips back, don\'t allow your spine to round.',
     muscle: 'Hamstrings',
+    what: 'Hinge at the hips with a barbell, lowering it down your legs and standing back up.',
+    cues: ['Push hips back, soft knees', 'Keep your lower back neutral', 'Feel the hamstring stretch', 'Drive hips forward to stand'],
+    video: 'https://www.youtube.com/watch?v=_oyxCn2iSjU',
+    increment: 2.5,
   },
   'db-walking-lunge-b3': {
     id: 'db-walking-lunge-b3',
@@ -1064,6 +1288,10 @@ export const EXERCISES = {
     subs: ['DB Step-up', 'DB Bulgarian Split Squat'],
     notes: 'Take medium strides, minimize the amount you push off your rear leg.',
     muscle: 'Quads',
+    what: 'Walk forward in long lunges while holding dumbbells.',
+    cues: ['Medium strides', 'Torso tall, core braced', 'Back knee near the floor', 'Drive through the front foot'],
+    video: 'https://www.youtube.com/watch?v=eFWCn5iEbTU',
+    increment: 2,
   },
   'leg-extension-b3': {
     id: 'leg-extension-b3',
@@ -1082,6 +1310,10 @@ export const EXERCISES = {
     subs: ['Goblet Squat', 'DB Step-Up'],
     notes: 'Dropset: perform 12-15 reps, drop weight ~50%, additional 12-15 reps. Focus on squeezing your quads to make the weight move.',
     muscle: 'Quads',
+    what: 'Seated machine, straighten your knees to lift the pad with your shins.',
+    cues: ['Back pressed into the seat', 'Squeeze quads at the top', 'Lower slowly', 'Don\'t swing the weight'],
+    video: null,
+    increment: 2.5,
   },
   'standing-calf-raise-b3': {
     id: 'standing-calf-raise-b3',
@@ -1100,6 +1332,10 @@ export const EXERCISES = {
     subs: ['Seated Calf Raise', 'Leg Press Toe Press'],
     notes: 'Press all the way up to your toes, stretch your calves at the bottom, don\'t bounce.',
     muscle: 'Calves',
+    what: 'Standing with shoulders under pads, raise your heels as high as you can.',
+    cues: ['Press all the way to your toes', 'Pause at the top', 'Stretch deep at the bottom', 'Knees nearly straight'],
+    video: 'https://www.youtube.com/watch?v=WMDhmFQ84f0',
+    increment: 2.5,
   },
   'plate-weighted-crunch-b3': {
     id: 'plate-weighted-crunch-b3',
@@ -1118,7 +1354,109 @@ export const EXERCISES = {
     subs: ['Cable Crunch', 'Machine Crunch'],
     notes: 'Hold a plate or DB to your chest and crunch hard.',
     muscle: 'Abs',
+    what: 'Lying crunch while holding a weight plate against your chest.',
+    cues: ['Plate hugged to your chest', 'Curl your ribs to your hips', 'Squeeze abs hard at the top', 'Lower slowly'],
+    video: 'https://www.youtube.com/watch?v=1YSxi0qv3wg',
+    increment: 2.5,
   },
+}
+
+// ─────────────────────────────────────────
+// Substitution info — keyed by the names used in `subs`
+// ─────────────────────────────────────────
+export const SUB_INFO = {
+  '2-Grip Lat Pulldown': { what: 'Seated cable pulldown, bar to upper chest, using a wide then a close grip.', cues: ['Lean back slightly, chest up', 'Pull elbows down and in', 'Pause with the bar at your chest', 'Control the bar on the way up'], video: 'https://www.youtube.com/watch?v=O94yEoGXtBY' },
+  '2-Grip Pull-up': { what: 'Bodyweight pull-up, first a wide overhand grip, then a closer grip.', cues: ['Start from a full hang', 'Drive elbows down to your ribs', 'Chin clears the bar', 'Lower under control'], video: 'https://www.youtube.com/watch?v=Hdc7Mw6BIEE' },
+  '45° Hyperextension': { what: 'Hinge forward over an angled pad, then lift your torso back to straight.', cues: ['Hinge at the hips, back flat', 'Squeeze glutes to come up', 'Stop when body is in a line', 'Lower slowly for a deep stretch'], video: 'https://www.youtube.com/watch?v=G67phY3O-yk' },
+  'BB Curl': { what: 'Standing barbell curl, palms up, lifting the bar to your shoulders.', cues: ['Elbows pinned at your sides', 'Curl without swinging', 'Squeeze at the top', 'Lower slowly'], video: 'https://www.youtube.com/shorts/OKDhR0d2Dxg' },
+  'Cable Crunch': { what: 'Kneel facing a cable stack and curl your ribs toward your hips against the rope.', cues: ['Hips stay still', 'Round your back as you crunch', 'Elbows toward your thighs', 'Squeeze abs at the bottom'], video: 'https://www.youtube.com/watch?v=ToJeyhydUxU' },
+  'Cable EZ Curl': { what: 'Biceps curl using a short bar on a low cable, palms up.', cues: ['Elbows stay at your sides', 'Curl up and squeeze', 'Keep tension on the way down', 'Don\'t lean back'], video: null },
+  'Cable Flye': { what: 'Arms wide, hug the cable handles together in front of your chest.', cues: ['Slight bend in the elbows', 'Hug a big tree', 'Squeeze chest at the middle', 'Stretch wide on the way back'], video: null },
+  'Cable Lateral Raise': { what: 'Raise one arm out to the side against a low cable, to shoulder height.', cues: ['Slight bend in the elbow', 'Lead with your elbow', 'Stop at shoulder height', 'Lower slowly'], video: 'https://www.youtube.com/watch?v=-CAGLnWUkWA' },
+  'Chest-Supported Machine Row': { what: 'Row a machine handle to your torso while your chest rests on a pad.', cues: ['Chest stays on the pad', 'Pull elbows back, not up', 'Squeeze shoulder blades', 'Control the return'], video: 'https://www.youtube.com/watch?v=bzqBCcrI4EY' },
+  'Chest-Supported T-Bar Row': { what: 'Row a T-bar towards your waist while lying chest-down on an angled pad.', cues: ['Chest stays on the pad', 'Pull elbows toward your hips', 'Squeeze shoulder blades', 'Lower with control'], video: 'https://www.youtube.com/watch?v=lqW5XTNBVl4' },
+  'DB Bulgarian Split Squat': { what: 'One-legged squat with the rear foot on a bench, holding dumbbells.', cues: ['Rear foot up on the bench', 'Lean the torso slightly forward', 'Drop straight down, front knee tracking toes', 'Drive through the front heel'], video: 'https://www.youtube.com/watch?v=vLuhN_glFZ8' },
+  'DB Curl': { what: 'Standing or seated dumbbell curl, palms turning up as you lift.', cues: ['Elbows pinned at your sides', 'Turn palms up as you curl', 'Squeeze at the top', 'Lower slowly'], video: 'https://www.youtube.com/shorts/V1OsKulYEgQ' },
+  'DB Flye': { what: 'Lying on a bench, arc dumbbells out and together over your chest.', cues: ['Slight bend in the elbows', 'Open wide to a deep stretch', 'Hug the dumbbells together', 'Control the lowering'], video: 'https://www.youtube.com/watch?v=0JLYubXkx6E' },
+  'DB French Press': { what: 'Press one dumbbell overhead with both hands, lowering it behind your head.', cues: ['Elbows point forward', 'Lower behind your head', 'Press straight up', 'Keep upper arms still'], video: 'https://www.youtube.com/watch?v=GFdbiVdBdCg' },
+  'DB Lateral Raise': { what: 'Standing, raise dumbbells out to the sides up to shoulder height.', cues: ['Slight bend in the elbows', 'Lead with your elbows', 'Stop at shoulder height', 'Lower slowly'], video: 'https://www.youtube.com/shorts/f_OGBg2KxgY' },
+  'DB Preacher Curl': { what: 'Curl a dumbbell with your upper arm resting on a preacher pad.', cues: ['Armpit snug on the pad', 'Curl up and squeeze', 'Lower to a full stretch', 'No swinging'], video: 'https://www.youtube.com/watch?v=wIjvMreCQzE' },
+  'DB Romanian Deadlift': { what: 'Hinge at the hips with dumbbells, lowering them down your legs and standing back up.', cues: ['Push hips back, soft knees', 'Keep your lower back neutral', 'Feel the hamstring stretch', 'Drive hips forward to stand'], video: 'https://www.youtube.com/watch?v=zIJ2E001FgI' },
+  'DB Step-Up': { what: 'Step onto a bench or box holding dumbbells, then lower back down.', cues: ['Whole foot on the box', 'Drive through the top leg', 'Don\'t push off the back foot', 'Lower slowly'], video: 'https://www.youtube.com/watch?v=DxUNi119Qzs' },
+  'DB Step-up': { what: 'Step onto a bench or box holding dumbbells, then lower back down.', cues: ['Whole foot on the box', 'Drive through the top leg', 'Don\'t push off the back foot', 'Lower slowly'], video: 'https://www.youtube.com/watch?v=DxUNi119Qzs' },
+  'DB Walking Lunge': { what: 'Walk forward in long lunges while holding dumbbells.', cues: ['Medium strides', 'Torso tall, core braced', 'Back knee near the floor', 'Drive through the front foot'], video: 'https://www.youtube.com/watch?v=eFWCn5iEbTU' },
+  'EZ Bar Curl': { what: 'Standing curl with an angled EZ bar, palms up.', cues: ['Elbows pinned at your sides', 'Arc the bar out, not up', 'Squeeze your biceps', 'Lower slowly'], video: 'https://www.youtube.com/watch?v=5p4fm_362yo' },
+  'EZ Bar Skull Crusher': { what: 'Lying on a bench, bend your elbows to lower an EZ bar behind your head, then press up.', cues: ['Upper arms stay still', 'Arc the bar behind your head', 'Keep tension on the triceps', 'Extend fully at the top'], video: 'https://www.youtube.com/watch?v=popGXI-qs98' },
+  'EZ-Bar Curl': { what: 'Standing curl with an angled EZ bar, palms up.', cues: ['Elbows pinned at your sides', 'Arc the bar out, not up', 'Squeeze your biceps', 'Lower slowly'], video: 'https://www.youtube.com/watch?v=5p4fm_362yo' },
+  'Flat DB Press': { what: 'Lying on a flat bench, press two dumbbells up from your chest.', cues: ['Shoulder blades pinched back', 'Lower to a deep chest stretch', 'Press up and slightly in', 'Feet planted firmly'], video: null },
+  'Glute-Ham Raise': { what: 'On a GHR bench, lower your torso and curl back up using your hamstrings.', cues: ['Keep hips straight, no bending', 'Lower with control', 'Pull up with hamstrings', 'Squeeze glutes at the top'], video: 'https://www.youtube.com/watch?v=GLrn2pN6WVE' },
+  'Goblet Squat': { what: 'Squat while holding one dumbbell against your chest.', cues: ['Dumbbell tucked under your chin', 'Sit back and down', 'Knees track over toes', 'Stand tall and drive up'], video: null },
+  'Hack Squat': { what: 'Machine squat with your back on an angled pad and feet on a platform.', cues: ['Back flat on the pad', 'Feet shoulder-width, mid-platform', 'Sink as deep as you can control', 'Drive through the whole foot'], video: null },
+  'Hammer Curl': { what: 'Curl dumbbells with palms facing each other, thumbs up.', cues: ['Palms face each other', 'Elbows pinned at your sides', 'Squeeze at the top', 'Lower slowly'], video: 'https://www.youtube.com/watch?v=KZ_Fl2ajSxE' },
+  'Helms DB Row': { what: 'Chest-supported dumbbell row on an incline bench, elbows driving back.', cues: ['Chest stays on the bench', 'Elbows drive down and back', 'Be strict, no body English', 'Squeeze shoulder blades'], video: 'https://www.youtube.com/watch?v=axoeDmW0oAY' },
+  'Incline Chest-Supported DB Row': { what: 'Lying chest-down on an incline bench, row dumbbells toward your waist.', cues: ['Chest stays on the bench', 'Elbows about 30° from your torso', 'Pull toward your waist', 'Squeeze shoulder blades'], video: 'https://www.youtube.com/shorts/jrxqkoY7OC0' },
+  'Incline DB Press': { what: 'Press dumbbells up from your chest on a bench set to a slight incline.', cues: ['Shoulder blades pinched back', 'Sink the weights low', 'Press up and slightly in', 'Control the descent'], video: 'https://www.youtube.com/watch?v=OC7Qs_SAO2E' },
+  'Incline Machine Press': { what: 'Machine chest press on an inclined seat, focusing on the upper chest.', cues: ['Back flat on the pad', 'Press out, squeeze your chest', 'Don\'t lock out hard', 'Control the return'], video: null },
+  'Incline Smith Machine Press': { what: 'Bench press on a Smith machine with the bench set to an incline.', cues: ['Shoulder blades pinched back', 'Lower to your upper chest', 'Press straight up', 'Control the descent'], video: 'https://www.youtube.com/watch?v=PbROfDSbK4s' },
+  'Leg Extension': { what: 'Seated machine, straighten your knees to lift the pad with your shins.', cues: ['Back pressed into the seat', 'Squeeze quads at the top', 'Lower slowly', 'Don\'t swing the weight'], video: null },
+  'Leg Press': { what: 'Push a weighted sled away with your feet while seated at an angle.', cues: ['Feet medium width, mid-platform', 'Lower back stays on the pad', 'Go deep with control', 'Drive through the whole foot'], video: null },
+  'Leg Press Toe Press': { what: 'On the leg press, push the sled with just your toes to work the calves.', cues: ['Balls of feet on the platform', 'Press all the way to your toes', 'Stretch deep at the bottom', 'Knees stay nearly straight'], video: 'https://www.youtube.com/watch?v=3tZriCdexbA' },
+  'Lying Leg Curl': { what: 'Lying face-down, curl the pad toward your glutes with your hamstrings.', cues: ['Hips pressed into the pad', 'Curl up, squeeze hamstrings', 'Lower slowly', 'Don\'t arch your back'], video: 'https://www.youtube.com/watch?v=6y_GEg3YFC0' },
+  'Machine Chest Press': { what: 'Seated machine press, pushing the handles away from your chest.', cues: ['Back flat on the pad', 'Press out, squeeze your chest', 'Don\'t lock out hard', 'Control the return'], video: null },
+  'Machine Crunch': { what: 'Seated ab machine, curl your torso forward against the pad.', cues: ['Use your abs, not your arms', 'Round your spine as you curl', 'Squeeze at the bottom', 'Return slowly'], video: null },
+  'Machine Lateral Raise': { what: 'Seated machine, push the pads out and up with your arms to the sides.', cues: ['Lead with your elbows', 'Raise to shoulder height', 'Don\'t shrug', 'Lower slowly'], video: null },
+  'Machine Pulldown': { what: 'Seated machine pulldown, pulling the handles down toward your chest.', cues: ['Pull elbows down and in', 'Chest up, slight lean back', 'Squeeze lats at the bottom', 'Control the way up'], video: 'https://www.youtube.com/watch?v=l8SJLnEeMRw' },
+  'Machine Row': { what: 'Seated machine row, pulling the handles back to your torso.', cues: ['Chest up, sit tall', 'Pull elbows back', 'Squeeze shoulder blades', 'Control the return'], video: null },
+  'Machine Shoulder Press': { what: 'Seated machine press, pushing the handles overhead.', cues: ['Back flat on the pad', 'Press straight overhead', 'Don\'t shrug', 'Lower under control'], video: null },
+  'Machine Squat': { what: 'Squat on a loaded machine with shoulder pads and a fixed path.', cues: ['Feet shoulder-width', 'Sink as deep as you can control', 'Keep your chest tall', 'Drive through the whole foot'], video: null },
+  'Nordic Ham Curl': { what: 'Kneel with feet anchored, lower your torso forward slowly, then pull back up.', cues: ['Hips stay straight', 'Lower as slowly as you can', 'Catch yourself with your hands', 'Pull up with hamstrings'], video: 'https://www.youtube.com/watch?v=8-oixlAWXC4' },
+  'Overhead Cable Triceps Extension': { what: 'Facing away from a cable, extend your arms overhead from behind your head.', cues: ['Elbows point forward', 'Extend fully at the top', 'Keep upper arms still', 'Resist on the way back'], video: 'https://www.youtube.com/watch?v=9Clx2Sf1ASA' },
+  'Pendlay Row': { what: 'Barbell row from the floor each rep, torso parallel to the ground.', cues: ['Back flat, torso parallel', 'Squeeze shoulder blades first', 'Pull bar to your lower chest', 'Reset on the floor each rep'], video: 'https://www.youtube.com/watch?v=axoeDmW0oAY' },
+  'Plate-Weighted Crunch': { what: 'Lying crunch while holding a weight plate against your chest.', cues: ['Plate hugged to your chest', 'Curl your ribs to your hips', 'Squeeze abs hard at the top', 'Lower slowly'], video: 'https://www.youtube.com/watch?v=1YSxi0qv3wg' },
+  'Plate-weighted Crunch': { what: 'Lying crunch while holding a weight plate against your chest.', cues: ['Plate hugged to your chest', 'Curl your ribs to your hips', 'Squeeze abs hard at the top', 'Lower slowly'], video: 'https://www.youtube.com/watch?v=1YSxi0qv3wg' },
+  'Reverse Crunch': { what: 'Lying down, curl your knees and hips up toward your chest.', cues: ['Knees bent over your hips', 'Curl your pelvis off the floor', 'Don\'t swing your legs', 'Lower slowly'], video: 'https://www.youtube.com/watch?v=7VH0UB44RT0' },
+  'Roman Chair Crunch': { what: 'On a Roman chair, curl your torso forward from a slight lean back.', cues: ['Feet locked in, lean back', 'Round your spine as you curl', 'Squeeze abs at the top', 'Lower slowly'], video: 'https://www.youtube.com/watch?v=5XoJwv-lnU4' },
+  'Romanian Cable Curl': { what: 'Biceps curl on a low cable, letting your arm reach behind for a long stretch.', cues: ['Upper arm slightly behind you', 'Curl up and squeeze', 'Full stretch at the bottom', 'Don\'t swing'], video: null },
+  'Romanian Deadlift': { what: 'Hinge at the hips with a barbell, lowering it down your legs and standing back up.', cues: ['Push hips back, soft knees', 'Keep your lower back neutral', 'Feel the hamstring stretch', 'Drive hips forward to stand'], video: 'https://www.youtube.com/watch?v=_oyxCn2iSjU' },
+  'Seated Cable Row': { what: 'Seated at a low cable, row the handle to your torso.', cues: ['Chest up, sit tall', 'Drive elbows down and back', 'Squeeze shoulder blades', 'Control the return'], video: 'https://www.youtube.com/watch?v=UCXxvVItLoM' },
+  'Seated Calf Raise': { what: 'Seated with pads on your thighs, raise your heels as high as you can.', cues: ['Press all the way to your toes', 'Pause at the top', 'Stretch deep at the bottom', 'Don\'t bounce'], video: 'https://www.youtube.com/watch?v=3ZRe_QpvRPg' },
+  'Seated DB Shoulder Press': { what: 'Seated with back support, press dumbbells overhead.', cues: ['Torso upright, back on the pad', 'Lower dumbbells all the way down', 'Press straight overhead', 'Don\'t flare ribs'], video: 'https://www.youtube.com/watch?v=VS1kz0tnxtg' },
+  'Single-Arm DB Row': { what: 'One hand and knee on a bench, row a dumbbell up to your hip.', cues: ['Back flat, braced on the bench', 'Pull elbow toward your hip', 'Squeeze at the top', 'Lower to a full stretch'], video: 'https://www.youtube.com/watch?v=gfUg6qWohTk' },
+  'Standing Calf Raise': { what: 'Standing with shoulders under pads, raise your heels as high as you can.', cues: ['Press all the way to your toes', 'Pause at the top', 'Stretch deep at the bottom', 'Knees nearly straight'], video: 'https://www.youtube.com/watch?v=WMDhmFQ84f0' },
+  'Standing DB Arnold Press': { what: 'Standing dumbbell press that rotates your palms from facing you to facing forward.', cues: ['Start elbows in front, palms in', 'Rotate palms out as you press', 'Brace abs, don\'t arch', 'Reverse the rotation going down'], video: 'https://www.youtube.com/watch?v=3VZGReJoRAM' },
+  'Step-Up': { what: 'Step onto a bench or box with one leg, then lower back down.', cues: ['Whole foot on the box', 'Drive through the top leg', 'Don\'t push off the back foot', 'Lower slowly'], video: 'https://www.youtube.com/watch?v=DxUNi119Qzs' },
+  'T-Bar Row': { what: 'Row a loaded T-bar toward your torso from a bent-over stance.', cues: ['Hinge with a flat back', 'Squeeze shoulder blades', 'Pull elbows back', 'Control the weight down'], video: 'https://www.youtube.com/watch?v=DoptXhOg-XU' },
+  'Weighted Dip': { what: 'Dip between parallel bars with added weight, leaning slightly forward.', cues: ['Elbows tucked about 45°', 'Lean torso forward ~15°', 'Lower to a deep stretch', 'Press up, don\'t lock hard'], video: 'https://www.youtube.com/watch?v=yN6Q1UI_xkE' },
+  'Weighted Pullup': { what: 'Pull-up with extra weight on a belt, chin over the bar.', cues: ['Start from a full hang', 'Drive elbows down to your ribs', 'Chin clears the bar', 'No kipping or swinging'], video: 'https://www.youtube.com/watch?v=Hdc7Mw6BIEE' },
+}
+
+const YT_SEARCH = 'https://www.youtube.com/results?search_query='
+
+/** Direct demo URL when we have one, otherwise a YouTube search for the movement. */
+export function videoUrlFor(name, url) {
+  if (url) return url
+  return YT_SEARCH + encodeURIComponent('Jeff Nippard ' + name + ' technique')
+}
+
+/**
+ * Info to display for the active exercise or its substitution.
+ * subIndex: 0/1 = index into ex.subs; null/undefined = the exercise itself.
+ * Returns { name, what, cues, video, hasDirectVideo, notes }; `video` is always a usable URL.
+ */
+export function getExerciseInfo(ex, subIndex = null) {
+  if (!ex) return null
+  const subName = subIndex != null ? ex.subs?.[subIndex] : null
+  const src = subName ? SUB_INFO[subName] : ex
+  const name = subName || ex.name
+  const direct = src?.video || null
+  return {
+    name,
+    what: src?.what || '',
+    cues: src?.cues || [],
+    video: videoUrlFor(name, direct),
+    hasDirectVideo: !!direct,
+    notes: ex.notes || '',
+  }
 }
 
 // ============================================================

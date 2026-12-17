@@ -1,6 +1,8 @@
 # 14 — Exercise info: plain description, better cues, video links
 
-**Status:** todo
+**Status:** done
+
+**Note (deviation):** `subs` stays an array of strings. Sub details live in a new exported `SUB_INFO` map keyed by sub name (`{ what, cues, video }`), with helpers `getExerciseInfo(ex, subIndex)` and `videoUrlFor(name, url)` in `workouts.js`. `increment` (ticket 06) is also on every exercise. 40 of 60 exercises have a direct video; the rest use the search fallback.
 
 ## Stefan's brief
 > Sometimes I get confused about what the exercise names are, especially if I haven't trained in a while. The cues could be more descriptive. The PDF or his channel has YouTube links. Linking to the video is useful, so you can quickly revise form.
