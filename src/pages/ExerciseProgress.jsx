@@ -14,7 +14,7 @@ function safeDecode(s) {
 export function resolveExercise(key) {
   for (const ex of Object.values(EXERCISES)) {
     if (exerciseKey(ex) === key) {
-      return { name: ex.variant ? `${ex.name} (${ex.variant.toLowerCase()})` : ex.name, muscle: ex.muscle }
+      return { name: ex.variant ? `${ex.name} (${ex.variant})` : ex.name, muscle: ex.muscle }
     }
     for (let i = 0; i < (ex.subs || []).length; i++) {
       if (exerciseKey(ex, i) === key) {
