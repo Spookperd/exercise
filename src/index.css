@@ -664,10 +664,10 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 32px 24px;
-  padding-top: calc(env(safe-area-inset-top) + 32px);
-  padding-bottom: calc(env(safe-area-inset-bottom) + 32px);
+  justify-content: space-between;
+  padding: 16px 24px;
+  padding-top: calc(env(safe-area-inset-top) + 16px);
+  padding-bottom: calc(env(safe-area-inset-bottom) + 16px);
 }
 
 .rest-timer-label {
@@ -1519,3 +1519,89 @@ body {
 .progress-row-label { width: 64px; color: var(--text2); }
 .progress-row-value { flex: 1; color: var(--text); font-weight: 500; }
 .progress-row-date { font-size: 13px; color: var(--text2); }
+
+/* ===== Rest timer (ticket F) ===== */
+.rest-timer-logged {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 15px;
+  color: var(--text2);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+}
+.rest-timer-undo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 0 12px;
+  background: none;
+  border: none;
+  color: var(--text);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.rest-timer-main {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.rest-timer-adjust {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.rest-timer-adj-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 96px;
+  min-height: 48px;
+  padding: 0 16px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--surface2);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.rest-timer-adj-btn:active { background: var(--line); }
+.rest-timer-card {
+  width: 100%;
+  max-width: 360px;
+  text-align: left;
+  background: var(--surface);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+}
+.rest-timer-card .rest-timer-next-label {
+  text-align: left;
+  margin-bottom: 2px;
+}
+.rest-timer-next-name { font-size: 17px; font-weight: 600; color: var(--text); }
+.rest-timer-next-detail {
+  font-size: 15px;
+  color: var(--text2);
+  font-variant-numeric: tabular-nums;
+  margin-top: 2px;
+}
+.rest-timer-next-warmup { font-size: 13px; color: var(--text2); margin-top: 4px; }
+.rest-timer-start {
+  width: 100%;
+  min-height: 56px;
+  flex-shrink: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rest-timer-progress { transition: none; }
+}

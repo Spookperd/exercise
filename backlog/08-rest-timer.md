@@ -1,6 +1,7 @@
 # 08 — Rest timer fixes
 
-**Status:** store done (UI pending)
+**Status:** store done; RestTimer.jsx done; ActiveWorkout wiring pending
+
 
 ## Problems
 0. **The rest timer is hidden behind the warm-up screen (bug, found in the UX review).** `<RestTimer>` is only rendered in the set-logging branch of `ActiveWorkout.jsx` (~line 456), not in the warm-up branch (~198–246). Finishing the last set of one exercise jumps straight to the next exercise's warm-up screen with no timer, and tapping "Done Warming Up" then shows a ~3-minute rest. Fix: render the rest overlay above *every* branch, so rest happens first and the warm-up screen (ticket 15) comes after. The rest overlay's "Up next" card can preview the warm-up ramp.
@@ -21,3 +22,8 @@
 ## Store API (agent A)
 - Session fields `restStartedAt`, `restDuration` (set by `logSet`). `adjustRest(deltaSeconds)` updates `restingUntil` and `restDuration`; clears the rest if it drops to 0.
 - Settings: `restSound` (default true), `setRestSound(bool)`.
+
+## Done by F / left for active-workout lane
+**Done by F (RestTimer.jsx + CSS):** ring fix (total from `session.restDuration`, else captured once and grown on +30s), solid `--bg`, vibrate + WebAudio beep at 0 (skipped when `restSound === false`), -15s/+30s (`adjustRest` if present, else sets `session.restingUntil`), full-width "Start next set", "Rest done m:ss ago" when returning after expiry, reduced-motion. New optional props: `lastLogged {weight,reps}`, `onUndo`, `nextSet {name,setNumber,totalSets,weight,reps,warmup}`.
+
+**Left for active-workout lane:** render `<RestTimer>` above every branch (warm-up too); pass `lastLogged`/`onUndo`/`nextSet`; optionally set `restDuration` in the store when rest starts and add `adjustRest` / `restSound` setting (Settings toggle).
