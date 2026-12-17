@@ -1861,3 +1861,13 @@ button.hero-row { cursor: pointer; }
 .complete-skip-row { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; font-size: 15px; }
 .complete-skip-reason { color: var(--text2); text-align: right; }
 .complete-page { min-height: 100vh; min-height: 100dvh; padding-bottom: 0; }
+
+/* ===== Sync status (ticket 19) ===== */
+.nav-right { position: relative; display: flex; align-items: center; }
+.sync-status {
+  position: absolute; right: 40px; top: 50%; transform: translateY(-50%);
+  display: flex; align-items: center; color: var(--text3);
+}
+.sync-synced { color: var(--accent); }
+.sync-pending { color: var(--text3); }
+.sync-offline { color: var(--warn); }

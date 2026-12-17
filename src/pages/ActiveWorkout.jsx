@@ -10,6 +10,7 @@ import WorkoutComplete, { WorkoutSaved } from '../components/WorkoutComplete.jsx
 import WorkoutMenu from '../components/WorkoutMenu.jsx'
 import SetEditSheet from '../components/SetEditSheet.jsx'
 import SkipSheet from '../components/SkipSheet.jsx'
+import SyncStatus from '../components/SyncStatus.jsx'
 import ParkedSheet from '../components/ParkedSheet.jsx'
 
 const fmtNum = (n) => String(Math.round(n * 100) / 100)
@@ -415,9 +416,12 @@ function ActiveSession({ session, onSave }) {
             <ChevronLeft className="nav-back-icon" size={26} strokeWidth={1.75} />
           </button>
           <div className="nav-title">{wNumber} of {wList.length || '?'} · {workout?.name}</div>
-          <button className="nav-menu-btn" onClick={() => setShowMenu(true)} aria-label="Workout menu">
-            <Ellipsis size={24} strokeWidth={1.75} />
-          </button>
+          <div className="nav-right">
+            <SyncStatus sessionId={session.id} />
+            <button className="nav-menu-btn" onClick={() => setShowMenu(true)} aria-label="Workout menu">
+              <Ellipsis size={24} strokeWidth={1.75} />
+            </button>
+          </div>
         </div>
 
         <div className="page-content active-content warmup-content">
@@ -533,9 +537,12 @@ function ActiveSession({ session, onSave }) {
           <ChevronLeft className="nav-back-icon" size={26} strokeWidth={1.75} />
         </button>
         <div className="nav-title">{exNumber} of {exList.length || '?'} · {workout?.name}</div>
-        <button className="nav-menu-btn" onClick={() => setShowMenu(true)} aria-label="Workout menu">
-          <Ellipsis size={24} strokeWidth={1.75} />
-        </button>
+        <div className="nav-right">
+          <SyncStatus sessionId={session.id} />
+          <button className="nav-menu-btn" onClick={() => setShowMenu(true)} aria-label="Workout menu">
+            <Ellipsis size={24} strokeWidth={1.75} />
+          </button>
+        </div>
       </div>
 
       <div className="page-content active-content">
