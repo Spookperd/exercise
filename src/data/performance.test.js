@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { exerciseKey, getLastPerformance, getExerciseHistory, parseRepRange, roundToIncrement, prefillFor, getTarget, targetForSet } from './performance.js'
+import { exerciseKey, getLastPerformance, getExerciseHistory, parseRepRange, roundToIncrement, prefillFor, getTarget, targetForSet, warmupRamp } from './performance.js'
 
 const EX = {
   'press-b1': { id: 'press-b1', name: 'Incline DB Press', variant: null, subs: ['Machine Press', { name: 'Push-up' }] },
@@ -151,5 +151,25 @@ describe('getTarget (double progression)', () => {
     expect(targetForSet(t, 2)).toEqual({ weight: 77.5, reps: 5 })
     expect(targetForSet(t, 5)).toEqual({ weight: 77.5, reps: 5 })
     expect(targetForSet(null, 1)).toBeNull()
+  })
+})
+
+describe('warmupRamp', () => {
+  it('one set is half the weight', () => {
+    expect(warmupRamp('1', 80)).toEqual([{ weight: 40, reps: 8 }])
+  })
+  it('two sets, and "2-3", use 50% and 75%', () => {
+    expect(warmupRamp('2', 80)).toEqual([{ weight: 40, reps: 8 }, { weight: 60, reps: 4 }])
+    expect(warmupRamp('2-3', 80)).toEqual(warmupRamp('2', 80))
+  })
+  it('three sets use 40, 60, 80%, rounded to the increment', () => {
+    expect(warmupRamp('3', 82.5, 2.5)).toEqual([
+      { weight: 32.5, reps: 8 }, { weight: 50, reps: 5 }, { weight: 65, reps: 3 },
+    ])
+  })
+  it('returns nothing without sets or a weight', () => {
+    expect(warmupRamp('0', 80)).toEqual([])
+    expect(warmupRamp('2', 0)).toEqual([])
+    expect(warmupRamp('2', null)).toEqual([])
   })
 })

@@ -1,6 +1,6 @@
 # 15 — Warm-up screen: say what the exercise is, and how heavy to start
 
-**Status:** todo
+**Status:** done (warm-up branch; `warmupRamp` in performance.js with tests; checked at 375x667)
 
 **Replaces the UI part of ticket 06** (06 still owns the "today's target" progression rule).
 

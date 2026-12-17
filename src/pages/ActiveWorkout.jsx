@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react'
-import { ChevronLeft, ChevronRight, Ellipsis, Minus, Pause, Plus, Undo2 } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Ellipsis, Minus, Pause, PlayCircle, Plus, Undo2 } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import useStore from '../store/useStore.js'
 import { EXERCISES, WORKOUTS, getExerciseInfo } from '../data/workouts.js'
-import { exerciseKey, getLastPerformance, prefillFor, parseRepRange, getTarget, targetForSet } from '../data/performance.js'
+import { exerciseKey, getLastPerformance, prefillFor, parseRepRange, getTarget, targetForSet, warmupRamp } from '../data/performance.js'
 import RestTimer from '../components/RestTimer.jsx'
 import NotesPanel from '../components/NotesPanel.jsx'
 import WorkoutComplete from '../components/WorkoutComplete.jsx'
@@ -288,6 +288,8 @@ function ActiveSession({ session }) {
   const menu = showMenu && (
     <WorkoutMenu
       onClose={() => setShowMenu(false)}
+      parkedCount={parkedExercises.length}
+      onParked={() => { setShowMenu(false); setShowParked(true) }}
       onSwap={() => { setShowMenu(false); setShowNotes(true) }}
       onSkip={handleMenuSkip}
       onFinish={handleFinishNow}
@@ -315,43 +317,83 @@ function ActiveSession({ session }) {
     setReps(String(Math.max(0, repsValue + dir)))
   }
 
-  // ─── Warmup Screen ───────────────────────────────────────────
+  // ─── Warmup Screen (ticket 15) ───────────────────────────────
   if (needsWarmup) {
+    const wInfo = getExerciseInfo(ex, subIndex ?? null)
+    const wList = workout?.exercises || []
+    const wNumber = Math.max(1, wList.indexOf(exerciseId) + 1)
+    const wInc = ex.increment || 2.5
+    const topWeight = last?.working?.length ? Math.max(...last.working.map((x) => x.weight || 0)) : 0
+    const ramp = warmupRamp(ex.warmupSets, topWeight, wInc)
+    const nSets = parseInt(ex.warmupSets, 10) || 1
+    const wTs = targetForSet(target, 1)
     return (
-      <div className="page">
+      <div className="page active-page">
         <div className="nav-bar">
-          <button className="nav-back" onClick={() => navigate('/')}>
-            <ChevronLeft className="nav-back-icon" size={22} strokeWidth={1.75} />
-            Home
+          <button className="nav-back" onClick={() => navigate('/')} aria-label="Home">
+            <ChevronLeft className="nav-back-icon" size={26} strokeWidth={1.75} />
           </button>
-          <div className="nav-title">Warmup</div>
+          <div className="nav-title">{wNumber} of {wList.length || '?'} · {workout?.name}</div>
           <button className="nav-menu-btn" onClick={() => setShowMenu(true)} aria-label="Workout menu">
             <Ellipsis size={24} strokeWidth={1.75} />
           </button>
         </div>
 
-        <div className="warmup-screen">
-                    <div className="warmup-title">Warm up first</div>
-          <div className="warmup-exercise">{displayName}</div>
-          <div className="warmup-sets">
-            Perform <strong>{ex.warmupSets} warmup set{ex.warmupSets !== '1' ? 's' : ''}</strong> before
-            your working sets.
-            <br /><br />
-            Use light weight to prepare your joints and activate the target muscle.
+        <div className="page-content active-content warmup-content">
+          <div>
+            <button className="set-name tap" onClick={() => navigate('/exercise/' + encodeURIComponent(curKey))}>
+              {titleFor(ex, subIndex)}
+            </button>
+            <div className="warmup-muscle">{ex.muscle}</div>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 12, width: '100%', maxWidth: 320 }}>
-            <button className="btn btn-primary btn-full" onClick={handleAcknowledgeWarmup}>
-              Done warming up
-            </button>
-            <button
-              className="skip-btn"
-              onClick={() => setShowSkip(true)}
-            >
-              Skip exercise
-            </button>
+          {wInfo.what && <p className="warmup-what">{wInfo.what}</p>}
+          {wInfo.cues.length > 0 && (
+            <ul className="warmup-cues">
+              {wInfo.cues.slice(0, 4).map((c, i) => <li key={i}>{c}</li>)}
+            </ul>
+          )}
+          <a className="warmup-watch tap" href={wInfo.video} target="_blank" rel="noopener noreferrer">
+            <PlayCircle size={20} strokeWidth={1.75} aria-hidden="true" />
+            Watch form
+          </a>
+
+          <div className="warmup-card">
+            <div className="warmup-card-title">Warm up</div>
+            {ramp.length > 0 ? (
+              <>
+                <div className="warmup-card-sub">{ramp.length} {ramp.length === 1 ? 'set' : 'sets'}, then working weight</div>
+                <div className="warmup-ramp">
+                  {ramp.map((r, i) => (
+                    <React.Fragment key={i}>
+                      {i > 0 && <span className="warmup-arrow" aria-hidden="true">→</span>}
+                      <span className="warmup-step">{fmtNum(r.weight)} kg × {r.reps}</span>
+                    </React.Fragment>
+                  ))}
+                </div>
+                {wTs && (
+                  <div className="warmup-working">
+                    Working: {wTs.weight > 0 ? `${fmtNum(wTs.weight)} kg` : 'BW'} × {fmtRange(ex.reps)}
+                  </div>
+                )}
+              </>
+            ) : (
+              <div className="warmup-card-sub">
+                {last
+                  ? `${nSets} light ${nSets === 1 ? 'set' : 'sets'}, then your working weight.`
+                  : 'First time: warm up with an empty bar or the lightest setting, then pick a weight you could lift about 12 times.'}
+              </div>
+            )}
           </div>
         </div>
+
+        <div className="page-footer set-footer">
+          <button className="btn btn-primary btn-full btn-log" onClick={handleAcknowledgeWarmup}>
+            Start working sets
+          </button>
+          <button className="skip-btn" onClick={() => setShowSkip(true)}>Skip exercise</button>
+        </div>
+
         {menu}
         {sheets}
         {showNotes && (

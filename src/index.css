@@ -1810,3 +1810,20 @@ button.hero-row { cursor: pointer; }
 .btn-log { min-height: 64px; font-size: 20px; font-variant-numeric: tabular-nums; }
 .next-line { font-size: 13px; color: var(--text2); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .undo-toast { bottom: calc(124px + env(safe-area-inset-bottom)); }
+
+/* --- warm-up screen (ticket 15) --- */
+.warmup-content { gap: 12px; }
+.warmup-muscle { font-size: 14px; color: var(--text2); }
+.warmup-what { font-size: 15px; line-height: 1.4; color: var(--text); }
+.warmup-cues { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.5; color: var(--text2); }
+.warmup-watch {
+  display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
+  color: var(--accent); font-size: 15px; font-weight: 600; text-decoration: none;
+}
+.warmup-card { background: var(--surface); border-radius: var(--radius); padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.warmup-card-title { font-size: 13px; color: var(--text2); font-weight: 600; }
+.warmup-card-sub { font-size: 14px; color: var(--text2); line-height: 1.4; }
+.warmup-ramp { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.warmup-step { font-size: 22px; font-weight: 760; font-stretch: 112%; font-variant-numeric: tabular-nums; color: var(--text); }
+.warmup-arrow { color: var(--text2); }
+.warmup-working { font-size: 15px; font-weight: 600; color: var(--accent); }

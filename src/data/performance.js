@@ -188,3 +188,23 @@ export function targetForSet(target, setNumber) {
   if (!target?.sets?.length) return null
   return target.sets[setNumber - 1] || target.sets[target.sets.length - 1]
 }
+
+/**
+ * Warm-up ramp from last top weight (ticket 15). Deliberately simple:
+ *   1 set  -> 50% x 8
+ *   2 sets ('2' or '2-3') -> 50% x 8, 75% x 4
+ *   3 sets -> 40% x 8, 60% x 5, 80% x 3
+ * Rounded to `increment`. Returns [] when there are no warm-up sets or no weight to base it on.
+ */
+export function warmupRamp(warmupSets, topWeight, increment = 2.5) {
+  const n = parseInt(String(warmupSets ?? '0'), 10) || 0
+  if (n <= 0 || !(topWeight > 0)) return []
+  const plan =
+    n === 1 ? [[0.5, 8]]
+    : n === 2 ? [[0.5, 8], [0.75, 4]]
+    : [[0.4, 8], [0.6, 5], [0.8, 3]]
+  return plan.map(([pct, reps]) => ({
+    weight: Math.max(increment, roundToIncrement(topWeight * pct, increment)),
+    reps,
+  }))
+}

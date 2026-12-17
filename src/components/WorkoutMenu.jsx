@@ -1,11 +1,11 @@
 import React, { useState } from 'react'
-import { Flag, Trash2, SkipForward, Repeat } from 'lucide-react'
+import { Flag, Trash2, SkipForward, Repeat, Clock } from 'lucide-react'
 
 /**
  * The "..." menu in the workout nav: swap, skip, finish now, discard.
  * Discard asks for confirmation inside the same sheet.
  */
-export default function WorkoutMenu({ onClose, onSwap, onSkip, onFinish, onDiscard, canSkip = true }) {
+export default function WorkoutMenu({ onClose, onSwap, onSkip, onFinish, onDiscard, canSkip = true, parkedCount = 0, onParked }) {
   const [confirming, setConfirming] = useState(false)
 
   return (
@@ -34,6 +34,12 @@ export default function WorkoutMenu({ onClose, onSwap, onSkip, onFinish, onDisca
                   <span>Skip exercise</span>
                 </button>
               </>
+            )}
+            {parkedCount > 0 && (
+              <button className="sheet-item" onClick={onParked}>
+                <Clock size={22} strokeWidth={1.75} aria-hidden="true" />
+                <span>Skipped exercises ({parkedCount})</span>
+              </button>
             )}
             <button className="sheet-item" onClick={onFinish}>
               <Flag size={22} strokeWidth={1.75} aria-hidden="true" />
