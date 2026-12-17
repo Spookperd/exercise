@@ -1,0 +1,88 @@
+import { describe, it, expect } from 'vitest'
+import { exerciseKey, getLastPerformance, getExerciseHistory, parseRepRange, roundToIncrement } from './performance.js'
+
+const EX = {
+  'press-b1': { id: 'press-b1', name: 'Incline DB Press', variant: null, subs: ['Machine Press', { name: 'Push-up' }] },
+  'press-b2': { id: 'press-b2', name: 'Incline DB Press', variant: null, subs: ['Machine Press'] },
+  'curl': { id: 'curl', name: 'BB Curl', variant: 'Heavy', subs: [] },
+}
+const set = (setNumber, weight, reps, isDropset = false) => ({ setNumber, weight, reps, isDropset })
+const history = [
+  { id: 's3', completedAt: 3000, logs: { 'press-b2': [set(1, 30, 8), set(2, 30, 7)] }, substitutions: {} },
+  { id: 's2', completedAt: 2000, logs: { 'press-b1': [set(2, 27.5, 9), set(1, 27.5, 10)], curl: [set(1, 20, 6), set(1, 10, 12, true)] }, substitutions: {} },
+  { id: 's1', completedAt: 1000, logs: { 'press-b1': [set(1, 25, 10)] }, substitutions: { 'press-b1': 0 } },
+]
+
+describe('exerciseKey', () => {
+  it('normalises name and variant', () => {
+    expect(exerciseKey(EX.curl)).toBe('bb curl|heavy')
+    expect(exerciseKey(EX['press-b1'])).toBe('incline db press|')
+  })
+  it('is shared across blocks', () => {
+    expect(exerciseKey(EX['press-b1'])).toBe(exerciseKey(EX['press-b2']))
+  })
+  it('uses sub name for string or object subs', () => {
+    expect(exerciseKey(EX['press-b1'], 0)).toBe('machine press')
+    expect(exerciseKey(EX['press-b1'], 1)).toBe('push-up')
+  })
+  it('falls back to the original when sub is missing', () => {
+    expect(exerciseKey(EX['press-b1'], 5)).toBe('incline db press|')
+  })
+})
+
+describe('getLastPerformance', () => {
+  it('returns the newest session across blocks, sorted by set', () => {
+    const p = getLastPerformance(history, exerciseKey(EX['press-b1']), EX)
+    expect(p.sessionId).toBe('s3')
+    expect(p.working.map((s) => s.reps)).toEqual([8, 7])
+  })
+  it('separates drop sets', () => {
+    const p = getLastPerformance(history, 'bb curl|heavy', EX)
+    expect(p.working).toHaveLength(1)
+    expect(p.drops[0].weight).toBe(10)
+  })
+  it('keeps substituted history separate', () => {
+    const p = getLastPerformance(history, 'machine press', EX)
+    expect(p.sessionId).toBe('s1')
+  })
+  it('returns null when nothing matches', () => {
+    expect(getLastPerformance(history, 'nope|', EX)).toBeNull()
+    expect(getLastPerformance([], 'bb curl|heavy', EX)).toBeNull()
+  })
+})
+
+describe('getExerciseHistory', () => {
+  it('is oldest first with top working set', () => {
+    const h = getExerciseHistory(history, 'incline db press|', EX)
+    expect(h.map((e) => e.sessionId)).toEqual(['s2', 's3'])
+    expect(h[0]).toMatchObject({ topWeight: 27.5, topReps: 10 })
+  })
+  it('ignores drop sets for the top set', () => {
+    expect(getExerciseHistory(history, 'bb curl|heavy', EX)[0].topWeight).toBe(20)
+  })
+})
+
+describe('parseRepRange', () => {
+  it('parses ranges and singles', () => {
+    expect(parseRepRange('8-10')).toEqual({ min: 8, max: 10 })
+    expect(parseRepRange('12')).toEqual({ min: 12, max: 12 })
+    expect(parseRepRange('10–12')).toEqual({ min: 10, max: 12 })
+    expect(parseRepRange(6)).toEqual({ min: 6, max: 6 })
+  })
+  it('returns null for non-numeric', () => {
+    expect(parseRepRange('AMRAP')).toBeNull()
+    expect(parseRepRange(null)).toBeNull()
+  })
+})
+
+describe('roundToIncrement', () => {
+  it('rounds to 2.5 by default', () => {
+    expect(roundToIncrement(31)).toBe(30)
+  })
+})
+describe('roundToIncrement extra', () => {
+  it('supports custom increments', () => {
+    expect(roundToIncrement(31.3)).toBe(32.5)
+    expect(roundToIncrement(33, 5)).toBe(35)
+  })
+})

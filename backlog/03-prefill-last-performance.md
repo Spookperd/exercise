@@ -1,6 +1,6 @@
 # 03 — Prefill last week's weight and reps
 
-**Status:** todo
+**Status:** part 1 done
 
 ## Stefan's feedback
 > When I'm in an exercise, I don't think the data from previous workouts is showing. Ideally I want last week's sets and weight there as the default. Some may have it shown.
