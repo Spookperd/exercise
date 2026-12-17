@@ -1469,3 +1469,51 @@ body {
   background-color: var(--accent);
   color: var(--on-accent);
 }
+
+/* ===== Overview (ticket C) ===== */
+.overview-page {
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  padding-bottom: 0;
+}
+.overview-page .page-content {
+  overflow-y: auto;
+  min-height: 0;
+  padding-bottom: 16px;
+}
+.ov-title { font-size: 34px; font-weight: 700; margin: 0; line-height: 1.1; }
+.ov-subtitle { font-size: 13px; color: var(--text2); margin: 4px 0 16px; }
+.ov-list { margin-top: 8px; }
+.ov-row { border-bottom: 1px solid var(--line); }
+.ov-row-main { display: flex; align-items: stretch; }
+.ov-row-toggle {
+  flex: 1; min-width: 0; min-height: 48px;
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 0; background: none; border: none;
+  color: var(--text); text-align: left; font: inherit; cursor: pointer;
+}
+.ov-row-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ov-row-name { font-size: 17px; font-weight: 600; }
+.ov-row-variant { font-size: 13px; font-weight: 400; color: var(--text2); }
+.ov-row-what { font-size: 15px; color: var(--text); }
+.ov-row-detail { font-size: 13px; color: var(--text2); }
+.ov-row-last { display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0; }
+.ov-row-last-num { font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ov-row-last-label { font-size: 13px; color: var(--text2); }
+.ov-row-chart {
+  width: 48px; min-height: 48px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: none; border: none; color: var(--text2); cursor: pointer;
+}
+.ov-row-more { padding: 0 0 14px; font-size: 14px; color: var(--text2); line-height: 1.6; }
+.ov-row-more p { margin: 0 0 8px; }
+.ov-muted { color: var(--text2); }
+.ov-row-cues { margin: 0 0 10px; padding-left: 18px; color: var(--text); }
+.ov-row-link {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 48px;
+  color: var(--accent); font-size: 15px; font-weight: 600; text-decoration: none;
+}
+.ov-superset { border-left: 3px solid var(--accent); padding-left: 12px; }
+.ov-superset-label { font-size: 13px; color: var(--text2); padding-top: 12px; }
+.ov-superset .ov-row:last-child { border-bottom: 1px solid var(--line); }
