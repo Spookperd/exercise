@@ -22,6 +22,8 @@ export default function Home() {
   const currentWeek = useStore((s) => s.currentWeek)
   const workoutRotation = useStore((s) => s.workoutRotation)
   const session = useStore((s) => s.session)
+  const weekDone = useStore((s) => s.weekDone)
+  const advanceWeek = useStore((s) => s.advanceWeek)
 
   useEffect(() => {
     const wasCold = coldStart
@@ -63,6 +65,16 @@ export default function Home() {
               </span>
             </span>
             <span className="resume-banner-action">Resume</span>
+          </button>
+        )}
+
+        {weekDone && !session && currentWeek < 12 && (
+          <button className="resume-banner" onClick={advanceWeek}>
+            <span>
+              <span className="resume-banner-title">Week {currentWeek} done</span>
+              <span className="resume-banner-meta">All three workouts logged</span>
+            </span>
+            <span className="resume-banner-action">Start week {currentWeek + 1}</span>
           </button>
         )}
 
