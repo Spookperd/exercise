@@ -9,9 +9,19 @@ import NotesPanel from '../components/NotesPanel.jsx'
 import WorkoutComplete from '../components/WorkoutComplete.jsx'
 import WorkoutMenu from '../components/WorkoutMenu.jsx'
 import SetEditSheet from '../components/SetEditSheet.jsx'
+import SkipSheet from '../components/SkipSheet.jsx'
+import ParkedSheet from '../components/ParkedSheet.jsx'
 
 function fmtSet(s) {
   return `${s.weight > 0 ? `${s.weight}kg` : 'BW'} × ${s.reps}${s.rpe ? ` @${s.rpe}` : ''}`
+}
+
+/** "Hack Squat (Heavy)", or the sub's name when a substitution is active. */
+function titleFor(ex, subIndex) {
+  if (!ex) return ''
+  const sub = subIndex !== undefined && ex.subs?.[subIndex]
+  if (sub) return typeof sub === 'string' ? sub : sub.name
+  return ex.variant ? `${ex.name} (${ex.variant})` : ex.name
 }
 
 function lastLabel(date) {
@@ -51,7 +61,8 @@ function ActiveSession({ session }) {
   const [warmupAcknowledged, setWarmupAcknowledged] = useState({}) // { exerciseId: true }
   const [showNotes, setShowNotes] = useState(false)
   const [showCue, setShowCue] = useState(false)
-  const [showSkipConfirm, setShowSkipConfirm] = useState(false)
+  const [showSkip, setShowSkip] = useState(false)
+  const [showParked, setShowParked] = useState(false)
   const [showMenu, setShowMenu] = useState(false)
   const [editing, setEditing] = useState(null) // { exerciseId, index }
   const [toast, setToast] = useState(null) // { until }
@@ -244,15 +255,14 @@ function ActiveSession({ session }) {
     }
   }
 
-  const handleSkip = () => {
-    setShowSkipConfirm(false)
-    skipExercise()
-    setWarmupAcknowledged((prev) => ({ ...prev, [exerciseId]: false }))
+  const handleSkipChoice = (reason, note) => {
+    setShowSkip(false)
+    skipExercise(reason, note)
   }
 
   const handleMenuSkip = () => {
     setShowMenu(false)
-    handleSkip()
+    setShowSkip(true)
   }
 
   const handleFinishNow = () => {
@@ -265,6 +275,26 @@ function ActiveSession({ session }) {
     abandonWorkout()
     navigate('/')
   }
+
+  const sheets = (
+    <>
+      {showSkip && (
+        <SkipSheet
+          name={titleFor(ex, subIndex)}
+          onChoose={handleSkipChoice}
+          onClose={() => setShowSkip(false)}
+        />
+      )}
+      {showParked && (
+        <ParkedSheet
+          ids={parkedExercises}
+          displayName={(id) => titleFor(EXERCISES[id], substitutions[id])}
+          onPick={(id) => { setShowParked(false); returnParked(id) }}
+          onClose={() => setShowParked(false)}
+        />
+      )}
+    </>
+  )
 
   const menu = showMenu && (
     <WorkoutMenu
@@ -335,16 +365,14 @@ function ActiveSession({ session }) {
             </button>
             <button
               className="skip-btn"
-              onClick={() => {
-                setWarmupAcknowledged((prev) => ({ ...prev, [exerciseId]: true }))
-                setShowSkipConfirm(true)
-              }}
+              onClick={() => setShowSkip(true)}
             >
               Skip exercise
             </button>
           </div>
         </div>
         {menu}
+        {sheets}
         {showNotes && (
           <NotesPanel exercise={ex} onClose={() => setShowNotes(false)} />
         )}
@@ -540,37 +568,18 @@ function ActiveSession({ session }) {
             <div style={{ display: 'flex', justifyContent: 'center' }}>
               <div
                 className="parked-pill"
-                onClick={() => {
-                  const firstParked = parkedExercises[0]
-                  if (firstParked) returnParked(firstParked)
-                }}
+                onClick={() => setShowParked(true)}
               >
                 <span className="parked-pill-count">{parkedExercises.length}</span>
-                <span>Skipped — tap to add back</span>
+                <span>Skipped for later. Tap to add back</span>
               </div>
             </div>
           )}
 
           {/* Skip */}
-          {!showSkipConfirm ? (
-            <button className="skip-btn" onClick={() => setShowSkipConfirm(true)}>
-              Skip Exercise
-            </button>
-          ) : (
-            <div className="card" style={{ padding: 12 }}>
-              <div style={{ fontSize: 14, color: 'var(--text2)', marginBottom: 12, textAlign: 'center' }}>
-                Skip {displayName}?
-              </div>
-              <div style={{ display: 'flex', gap: 8 }}>
-                <button className="btn btn-sm btn-danger" style={{ flex: 1 }} onClick={handleSkip}>
-                  Skip
-                </button>
-                <button className="btn btn-sm btn-secondary" style={{ flex: 1 }} onClick={() => setShowSkipConfirm(false)}>
-                  Cancel
-                </button>
-              </div>
-            </div>
-          )}
+          <button className="skip-btn" onClick={() => setShowSkip(true)}>
+            Skip exercise
+          </button>
         </div>
 
         <div style={{ height: 40 }} />
@@ -585,6 +594,7 @@ function ActiveSession({ session }) {
       )}
 
       {menu}
+      {sheets}
 
       {toast && toast.until > Date.now() && (
         <div className="undo-toast" role="status">

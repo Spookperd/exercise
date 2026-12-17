@@ -1,6 +1,6 @@
 # 04 — Rework skipping exercises
 
-**Status:** store done (UI pending)
+**Status:** done (SkipSheet + ParkedSheet; skip lives in the ⋯ menu and on the warm-up screen)
 
 ## Stefan's feedback
 > Sometimes you skip it (not doing that today), and sometimes you're deferring it because the machine is full, or you have cramps or pain, so you want to skip it fully. The skip mechanism is weird: I had to skip twice.
