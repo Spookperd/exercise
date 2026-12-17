@@ -5,6 +5,7 @@ import WorkoutOverview from './pages/WorkoutOverview.jsx'
 import ActiveWorkout from './pages/ActiveWorkout.jsx'
 import History from './pages/History.jsx'
 import Settings from './pages/Settings.jsx'
+import ExerciseProgress from './pages/ExerciseProgress.jsx'
 import useStore from './store/useStore.js'
 
 export default function App() {
@@ -25,6 +26,7 @@ export default function App() {
         <Route path="/workout" element={<ActiveWorkout />} />
         <Route path="/history" element={<History />} />
         <Route path="/settings" element={<Settings />} />
+        <Route path="/exercise/:key" element={<ExerciseProgress />} />
       </Routes>
     </HashRouter>
   )

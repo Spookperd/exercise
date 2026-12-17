@@ -1469,3 +1469,53 @@ body {
   background-color: var(--accent);
   color: var(--on-accent);
 }
+
+/* ===== Progress (ticket E) ===== */
+.progress-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0;
+}
+.progress-muscle {
+  font-size: 13px;
+  color: var(--text2);
+  margin-top: 2px;
+}
+.progress-empty {
+  font-size: 15px;
+  color: var(--text2);
+  margin: 24px 0;
+}
+.progress-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 16px;
+  overflow: visible;
+}
+.progress-chart-area { fill: var(--accent-soft); }
+.progress-chart-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.progress-chart-dot { fill: var(--accent); stroke: var(--bg); stroke-width: 1.5; }
+.progress-chart-label { fill: var(--text2); font-size: 11px; }
+.progress-chart g[role="button"] { cursor: pointer; outline: none; }
+.progress-chart-tip rect { fill: var(--surface2); }
+.progress-chart-tip text { fill: var(--text); font-size: 11px; }
+.progress-rows { margin-top: 16px; }
+.progress-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+.progress-row-label { width: 64px; color: var(--text2); }
+.progress-row-value { flex: 1; color: var(--text); font-weight: 500; }
+.progress-row-date { font-size: 13px; color: var(--text2); }
