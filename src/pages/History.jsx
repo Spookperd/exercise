@@ -124,7 +124,7 @@ export default function History() {
                           const displayName =
                             subIndex !== undefined && ex?.subs?.[subIndex]
                               ? ex.subs[subIndex]
-                              : ex?.name || exId
+                              : ex ? `${ex.name}${ex.variant ? ` (${ex.variant})` : ''}` : exId
 
                           return (
                             <div key={exId} className="history-exercise">
@@ -149,7 +149,7 @@ export default function History() {
                       )}
                       {Object.entries(session.skipped || {}).map(([exId, sk]) => (
                         <div key={exId} className="history-d-skipped">
-                          {EXERCISES[exId]?.name || exId} — skipped{sk?.reason ? ` (${sk.reason})` : ''}
+                          {EXERCISES[exId] ? `${EXERCISES[exId].name}${EXERCISES[exId].variant ? ` (${EXERCISES[exId].variant})` : ''}` : exId} — skipped{sk?.reason ? ` (${sk.reason})` : ''}
                         </div>
                       ))}
                       <div className="history-d-delete">
